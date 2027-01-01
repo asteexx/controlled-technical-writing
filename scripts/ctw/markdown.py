@@ -103,7 +103,6 @@ class Document:
         self.text = text
         self.line_starts = [0] + [match.end() for match in re.finditer("\n", text)]
         base = list(text)
-        self.ignored_lines: set[int] = set()
         # Blocks that are opened but not closed: (kind, offset of the opening). Kinds: fence, ignore, comment.
         self.unclosed: list[tuple[str, int]] = []
         # Spans between ctw-ignore-start and ctw-ignore-end (or the end of the text).

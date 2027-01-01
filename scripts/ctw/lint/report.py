@@ -25,6 +25,7 @@ class Finding:
     start: int = field(default=-1, repr=False)
     end: int = field(default=-1, repr=False)
     context: str = field(default="", repr=False)  # The text of the line, for the baseline
+    word_list: bool = field(default=False, repr=False)  # A match of a word list. A longer match can cover it.
 
     def as_dict(self) -> dict:
         return {
