@@ -126,7 +126,8 @@ class RuleIdTest(unittest.TestCase):
                 self.fail(f"{name}: {rule} has no definition in references/ and is not in SKILL.md")
 
     def test_each_rule_id_of_the_linter_is_described(self) -> None:
-        emitted = set(RULE_ID.findall(read("scripts/lint_text.py")))
+        emitted = {rule for path in (ROOT / "scripts").rglob("*.py") for rule in RULE_ID.findall(path.read_text(encoding="utf-8"))}
+        self.assertLessEqual({"AID-08", "DEU-03", "ESP-01", "GEN-02", "SEN-01", "TBL-01", "VOC-10"}, emitted)
         for path in (ROOT / "lexicons").glob("**/*.json"):
             emitted |= set(re.findall(r'"rule":\s*"([A-Z]{3}-\d{2})"', path.read_text(encoding="utf-8")))
         described = {rule for text in skill_texts().values() for rule in RULE_ID.findall(text)}

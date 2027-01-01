@@ -10,6 +10,7 @@ from __future__ import annotations
 import io
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -155,6 +156,18 @@ class InstallTest(unittest.TestCase):
         self.assertEqual([NAME], [p.name for p in skills.iterdir()])
         self.assertTrue((skills / NAME / "SKILL.md").is_file())
         self.assertFalse((skills / NAME / "tests").exists())
+
+    def test_installed_copy_runs(self) -> None:
+        """The copy has each file that the commands import. The command runs in another folder."""
+        (self.root / "doc.md").write_text("# Restore\n\nThe restore takes 15 minutes.\n", encoding="utf-8")
+        self.assertEqual(0, self.run_cli("--host", "claude", "--project", str(self.root))[0])
+        script = self.root / ".claude" / "skills" / NAME / "scripts" / "check.py"
+        result = subprocess.run(
+            [sys.executable, str(script), "doc.md", "--source", "doc.md"],
+            capture_output=True, text=True, encoding="utf-8", cwd=self.root,
+        )
+        self.assertEqual(0, result.returncode, result.stderr)
+        self.assertIn("Ran: lint, consistency, facts without ledger.", result.stdout)
 
     def test_missing_project(self) -> None:
         self.assertEqual(2, self.run_cli("--host", "claude", "--project", str(self.root / "missing"))[0])
