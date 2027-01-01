@@ -62,7 +62,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import languages  # noqa: E402
-from ctw.markdown import fenced_lines, fences  # noqa: E402
+from ctw.markdown import QUOTE_PREFIX_RE, fenced_lines, fences  # noqa: E402
+from ctw.mermaid import mermaid_blocks  # noqa: E402
 
 SKILL_DIR = Path(__file__).resolve().parent.parent
 LEXICON_DIR = SKILL_DIR / "lexicons"
@@ -144,7 +145,6 @@ HEADING_RE = re.compile(r"^\s{0,3}(#{1,6})\s+(.*?)\s*#*\s*$")
 LIST_RE = re.compile(r"^(\s*)([-*+]|\d+[.)])(\s+)(\[[ xX]\]\s+)?")
 TABLE_RE = re.compile(r"^\s*\|")
 TABLE_SEPARATOR_RE = re.compile(r"^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$")
-QUOTE_PREFIX_RE = re.compile(r"^(\s*>\s?)+")
 FOOTNOTE_DEFINITION = r"^(?:\s*>\s?)*\s{0,3}\[\^([^\]\s]+)\]:.*$"
 IGNORE_START_RE = re.compile(r"<!--\s*ctw-ignore-start\s*-->")
 IGNORE_END_RE = re.compile(r"<!--\s*ctw-ignore-end\s*-->")
@@ -1746,28 +1746,16 @@ class Linter:
 
     # ---- Mermaid diagrams -------------------------------------------------------------------
 
-    def _mermaid_blocks(self) -> list[tuple[int, list[tuple[int, str]]]]:
-        """Each Mermaid block: the offset of the opening fence, and (offset, text) for each line."""
-        lines = self.doc.text.split("\n")
-        blocks = []
-        for fence in fences(lines):
-            start = self.doc.line_starts[fence.first]
-            if fence.info != "mermaid" or fence.last is None or any(a <= start < b for a, b in self.doc.ignore_spans):
-                continue
-            current = []
-            for index in range(fence.first + 1, fence.last):
-                prefix = QUOTE_PREFIX_RE.match(lines[index])
-                cut = prefix.end() if prefix else 0
-                current.append((self.doc.line_starts[index] + cut, lines[index][cut:]))
-            blocks.append((start, current))
-        return blocks
-
     def _check_mermaid(self) -> None:
-        for start, lines in self._mermaid_blocks():
-            body = [(offset, text) for offset, text in lines if text.strip() and not text.strip().startswith("%%")]
-            if body and body[0][1].strip() == "---":  # Front matter with the diagram configuration
-                close = next((i for i, (_, text) in enumerate(body[1:], start=1) if text.strip() == "---"), None)
-                body = body[close + 1 :] if close is not None else []
+        for block in mermaid_blocks(self.doc.text):
+            start = self.doc.line_starts[block.line - 1]
+            if any(a <= start < b for a, b in self.doc.ignore_spans):
+                continue
+            body = [
+                (self.doc.line_starts[line.number - 1] + line.column, line.text)
+                for line in block.diagram
+                if line.text.strip() and not line.text.strip().startswith("%%")
+            ]
             if not body:
                 self.add("error", "AID-08", start, start + 3, "Empty Mermaid block", "Add the diagram or remove the block.")
                 continue
@@ -1806,7 +1794,7 @@ class Linter:
                     self.add("error", "AID-08", offset, offset + len(first), "Braces { } are not balanced in the diagram", "Close each block with \"}\".")
             errors_now = sum(1 for f in self.findings if f.severity == "error")
             if self.config.get("_mermaid") == "mmdc" and errors_now == errors_before:
-                self._check_mermaid_cli(start, [text for _, text in lines])
+                self._check_mermaid_cli(start, [line.text for line in block.lines])
 
     def _check_flowchart(self, start: int, lines: list[tuple[int, str]], direction: str = "TD") -> None:
         nodes: set[str] = set()

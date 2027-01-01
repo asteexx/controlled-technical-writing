@@ -322,6 +322,35 @@ class DocumentTests(unittest.TestCase):
         self.assertEqual(unsupported, [["E02", "E03"]])
 
 
+class PlaceOfDiagramTests(unittest.TestCase):
+    """The check finds a diagram in each place in which a Markdown viewer draws it."""
+
+    DIAGRAM = "```mermaid\nflowchart TD\n  A --> B\n  C\n```\n"
+    WITH_TITLE = "```mermaid\n---\ntitle: The plan\n---\nflowchart TD\n  A --> B\n  C\n```\n"
+
+    def check(self, text: str, line: int) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            code, result = run_json(["--document", write(directory, "answer.md", text), "--goal-node", "B"])
+        self.assertEqual((1, ["cut-off"]), (code, checks(result)))
+        self.assertEqual(["C"], result["findings"][0]["events"])
+        self.assertEqual(line, result["findings"][0]["line"])
+
+    def test_diagram_in_a_quotation(self) -> None:
+        self.check("Text.\n\n" + "".join(f"> {line}\n" for line in self.DIAGRAM.splitlines()), 3)
+
+    def test_diagram_with_front_matter(self) -> None:
+        self.check(self.WITH_TITLE, 1)
+
+    def test_diagram_with_front_matter_in_a_quotation(self) -> None:
+        self.check("".join(f"> {line}\n" for line in self.WITH_TITLE.splitlines()), 1)
+
+    def test_diagram_in_an_example_is_not_checked(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = write(directory, "answer.md", "````markdown\n" + self.DIAGRAM + "````\n")
+            code, result = run_json(["--document", path, "--goal-node", "B"])
+        self.assertEqual((0, ["no-flowchart"]), (code, checks(result)))
+
+
 class Version152Tests(unittest.TestCase):
     """Events after the goal in diagrams, the marker %% dependencies, --key."""
 

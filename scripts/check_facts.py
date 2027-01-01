@@ -46,7 +46,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import languages  # noqa: E402
-from ctw.markdown import fenced_lines, fences  # noqa: E402
+from ctw.markdown import QUOTE_PREFIX_RE, fenced_lines, fences  # noqa: E402
 from lint_text import UsageError, find_config, load_config  # noqa: E402
 
 LEDGER_KINDS = {"number", "name", "version", "date", "owner", "decision", "other"}
@@ -181,7 +181,6 @@ STOPWORDS_DE = set(
     erste ersten zweite dritte letzte neue neuen neuer neues zwei drei""".split()
 )
 
-QUOTE_PREFIX_RE = re.compile(r"^(\s*>\s?)+")
 HEADING_RE = re.compile(r"^\s{0,3}#{1,6}\s")
 LIST_MARKER_RE = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+(?:\[[ xX]\]\s+)?")
 ROMAN = re.compile(r"(?=[IVX]{2,}$)X{0,3}(?:IX|IV|V?I{0,3})")

@@ -66,11 +66,14 @@ from collections import defaultdict, deque
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from ctw.mermaid import mermaid_blocks  # noqa: E402
+
 DEFAULT_EVENT_PATTERN = r"E\d+"
 DEFAULT_LINK_PATTERN = r"D\d+"
 LINES_HEADING_RE = re.compile(r"lines?\s+of\s+action", re.IGNORECASE)
 TABLE_SEPARATOR_RE = re.compile(r"^\s*\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)*\|?\s*$")
-FENCE_RE = re.compile(r"^\s*(`{3,}|~{3,})\s*([\w-]*)")
 RANGE_DASH = r"\s*[–—-]\s*"
 
 # Mermaid flowchart syntax. The same forms as in lint_text.py.
@@ -694,28 +697,6 @@ class Diagram:
     marked: bool = False  # The block has the line "%% dependencies"
 
 
-def mermaid_blocks(text: str) -> list[tuple[int, list[tuple[int, str]]]]:
-    blocks = []
-    fence = ""
-    current: list[tuple[int, str]] | None = None
-    start = 0
-    for number, line in enumerate(text.splitlines(), 1):
-        match = FENCE_RE.match(line)
-        if not fence and match:
-            fence = match.group(1)
-            if match.group(2).lower() == "mermaid":
-                current, start = [], number
-            continue
-        if fence and line.strip().startswith(fence[0] * len(fence)) and line.strip().strip(fence[0]) == "":
-            if current is not None:
-                blocks.append((start, current))
-            fence, current = "", None
-            continue
-        if current is not None:
-            current.append((number, line))
-    return blocks
-
-
 def strip_node_shapes(line: str, nodes: dict[str, str]) -> str:
     """Replace each node shape such as A["label"] with its ID, and record the label."""
     out: list[str] = []
@@ -793,10 +774,11 @@ def read_diagrams(path: Path) -> tuple[list[Diagram], int]:
         raise UsageError(f"cannot read {path}: {exc}") from exc
     diagrams = []
     other = 0
-    for start, lines in mermaid_blocks(text):
+    for block in mermaid_blocks(text):
+        lines = [(line.number, line.text) for line in block.diagram]
         first = next((l.split()[0] for _, l in lines if l.strip() and not l.strip().startswith("%%")), "")
         if first in ("flowchart", "graph"):
-            diagram = parse_flowchart(start, lines)
+            diagram = parse_flowchart(block.line, lines)
             diagram.marked = any(DEPENDENCIES_MARKER_RE.match(l) for _, l in lines)
             diagrams.append(diagram)
         else:

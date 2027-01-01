@@ -9,6 +9,7 @@ from dataclasses import dataclass
 # The indentation and the marks of a quotation, the marks of the fence, and the text after them.
 FENCE_RE = re.compile(r"^[\s>]*(`{3,}|~{3,})\s*(.*?)\s*$")
 FENCE_INFO_RE = re.compile(r"[\w-]*")
+QUOTE_PREFIX_RE = re.compile(r"^(\s*>\s?)+")
 
 
 @dataclass(frozen=True)
