@@ -32,8 +32,8 @@ class RegistryTest(unittest.TestCase):
         self.assertEqual(codes, {path.parent.name for path in (SKILL_DIR / "references").glob("*/rules.md")})
 
     def test_scripts_have_no_branch_for_a_language(self) -> None:
-        folder = SKILL_DIR / "scripts" / "ctw" / "lint"
-        for path in sorted(folder.rglob("*.py")):
+        scripts = SKILL_DIR / "scripts"
+        for path in sorted(set(scripts.rglob("*.py")) - set((scripts / "ctw" / "languages").glob("*.py"))):
             tree = ast.parse(path.read_text(encoding="utf-8"))
             constants = {node.value for node in ast.walk(tree) if isinstance(node, ast.Constant)}
             self.assertEqual(set(), constants & (set(LANGUAGES) - {"en"}), path.name)

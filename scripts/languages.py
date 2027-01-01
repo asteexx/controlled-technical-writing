@@ -12,4 +12,4 @@ from ctw.languages.german import (  # noqa: F401
 from ctw.languages.shared import normalize_numbers, outside_code  # noqa: F401
 from ctw.languages.spanish import adjective_forms, normalize_prose_numbers, noun_forms, verb_address, verb_forms  # noqa: F401
 
-NORMALIZE_PROSE = {"es": normalize_prose_numbers, "de": lambda text: outside_code(normalize_german, text)}
+NORMALIZE_PROSE = {language.code: language.facts.normalize_prose for language in ALL if language.facts.normalize_prose}  # noqa: F405

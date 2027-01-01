@@ -5,16 +5,22 @@ from __future__ import annotations
 import re
 from typing import TYPE_CHECKING
 
-from ctw.languages.base import Language, LintProfile
+from ctw.languages.base import CountProfile, FactProfile, Language, LintProfile
 from ctw.languages.english import UI_AFTER as ENGLISH_UI_AFTER
 from ctw.languages.english import UI_BEFORE as ENGLISH_UI_BEFORE
 from ctw.languages.shared import (
+    DATES,
+    NUMBER_WORD_RE,
+    NUMBER_WORDS,
+    STEM_LENGTH,
+    UNITS,
     has_title_case,
     normalize_numbers,
     outside_code,
     report_forms_of_address,
     report_late_condition,
     report_second_action,
+    stems,
     strip_accents,
     strip_conditions,
     without_lead_code,
@@ -266,7 +272,41 @@ def check_document(page: Page) -> None:
         )
 
 
+def stem_spanish(word: str) -> str:
+    """The word without accents, plural, and gender: "archivos" and "archivo" give "archiv"."""
+    word = strip_accents(word.lower())
+    if len(word) > 4:
+        word = re.sub(r"(?:es|[aeo]s?)$", "", word)
+    return word[:STEM_LENGTH]
+
+
+# Without accents, because stems() removes them.
+STOPWORDS = frozenset(
+    """ademas ahora algo algun alguna algunas alguno algunos alli ambos ante antes aqui asi aun aunque bajo bien
+    cada como con contra cual cuales cualquier cuando cuanto debe deben debera del desde despues donde durante
+    ella ellas ellos entonces entre era eran esa esas ese eso esos esta estan estar estas este esto estos fue
+    fueron habia han hace hacer haga hasta hay las les los luego mas menos mientras mismo misma mucho muy nada
+    ningun ninguna nos nosotros nuestro otra otras otro otros para pero poco por porque pueda puede pueden pues
+    que quien sea sean ser sera seran segun ser siempre sin sino sobre solo son sus tal tambien tan tanto tiene
+    tienen toda todas todo todos tras una unas uno unos usa usan usar use usted vez ver
+    apartado archivo caso casos documento ejemplo ejemplos elemento elementos item nota notas pagina parte partes
+    paso pasos seccion siguiente siguientes tabla tablas texto tipo tipos valor valores
+    primer primera primero segunda tercero ultimo ultima nuevo nueva dos tres""".split()
+)
+COUNT_WORDS = {
+    "dos": 2, "tres": 3, "cuatro": 4, "cinco": 5, "seis": 6, "siete": 7, "ocho": 8, "nueve": 9, "diez": 10,
+    "once": 11, "doce": 12, "trece": 13, "catorce": 14, "quince": 15, "dieciséis": 16, "diecisiete": 17,
+    "dieciocho": 18, "diecinueve": 19, "veinte": 20,
+}
+# In Spanish, the noun comes directly after the number: "cinco clústeres sin propietario".
+COUNT_RE = re.compile(r"\b(" + "|".join(COUNT_WORDS) + r"|\d{1,2})\s+(?:(?:nuevos|nuevas|siguientes|últimos|últimas|primeros|primeras)\s+)?([^\W\d_][\w-]*s)\b", re.IGNORECASE)
+NOT_ITEMS = frozenset({
+    "días", "semanas", "meses", "años", "horas", "minutos", "segundos", "palabras", "vistas", "usuarios", "personas",
+    "veces", "medidas", "diapositivas", "secciones", "apartados", "pasos", "líneas", "campos", "versiones", "milisegundos",
+})
+REFERENCE_BEFORE = re.compile(r"\b(?:de|entre|desde|en|que|con)\s+(?:los\s+|las\s+|estos\s+|estas\s+|todos\s+los\s+)?$", re.I)
 _ITEM = r"[\w-]+(?:\s+[\w-]+){0,3}"
+
 
 SPANISH = Language(
     code="es",
@@ -306,5 +346,34 @@ SPANISH = Language(
         is_instruction=is_instruction,
         check_instruction=check_instruction,
         check_document=check_document,
+    ),
+    facts=FactProfile(
+        units=UNITS,
+        number_words=NUMBER_WORDS,
+        number_word_re=NUMBER_WORD_RE,
+        dates=DATES,
+        content_words=lambda text: stems(text, STOPWORDS, stem_spanish, UNITS),
+        normalize_prose=normalize_prose_numbers,
+        currency_words={"dólares": "USD", "libras": "GBP"},
+        condition_words="si|cuando|a menos que|salvo que|en caso de",
+        relative_dates=r"ayer|anoche|hoy|esta (?:mañana|tarde|noche)|"
+        r"(?:la|el) (?:semana|mes|año) (?:pasad[oa]|próxim[oa]|que viene)|hace \d+ (?:días|semanas|meses)",
+        not_names=frozenset({
+            "ADVERTENCIA", "PRECAUCIÓN", "PELIGRO", "ATENCIÓN", "NOTA", "IMPORTANTE", "AVISO", "CONSEJO",
+            "DEBE", "DEBEN", "DEBERÍA", "DEBERÍAN", "PUEDE", "PUEDEN", "NO", "PENDIENTE",
+        }),
+        section_words="[Ss]ecci(?:ón|ones)|[Aa]partados?",
+        section_joiners="y|o|a",
+        range_words="al?",
+    ),
+    counts=CountProfile(
+        number_words=COUNT_WORDS,
+        count_re=COUNT_RE,
+        not_items=NOT_ITEMS,
+        reference_before=REFERENCE_BEFORE,
+        table_words=re.compile(r"\b(tabla|siguientes?|a continuación)\b"),
+        section_words="[Ss]ecci(?:ón|ones)|[Aa]partados?|[Pp]asos?",
+        skip_label=re.compile(r"^(?:Sección|Secciones|Apartado|Paso|Pasos|Versión|Tabla|Figura)\b", re.I),
+        after_label=r"vistas|usuarios|días|de\b",
     ),
 )

@@ -5,8 +5,18 @@ from __future__ import annotations
 import re
 from typing import TYPE_CHECKING
 
-from ctw.languages.base import Language, LintProfile
-from ctw.languages.shared import has_title_case, report_late_condition, report_second_action, strip_conditions
+from ctw.languages.base import CountProfile, FactProfile, Language, LintProfile
+from ctw.languages.shared import (
+    DATES,
+    NUMBER_WORD_RE,
+    NUMBER_WORDS,
+    STEM_LENGTH,
+    UNITS,
+    has_title_case,
+    report_late_condition,
+    report_second_action,
+    strip_conditions,
+)
 
 if TYPE_CHECKING:
     from ctw.lint.page import Page
@@ -118,6 +128,59 @@ def check_instruction(page: Page, sentence: str, start: int, end: int) -> None:
         report_late_condition(page, start, end, late.group(1) or late.group(2))
 
 
+def stem(word: str) -> str:
+    word = word.lower().strip("'-")
+    if word.endswith("ies") and len(word) > 4:
+        word = word[:-3] + "y"
+    elif word.endswith("ied") and len(word) > 4:
+        word = word[:-3] + "y"
+    elif word.endswith("s") and not word.endswith(("ss", "us", "is")) and len(word) > 3:
+        word = word[:-1]
+    return word[:STEM_LENGTH]
+
+
+def content_words(text: str) -> set[str]:
+    words = set()
+    for word in re.findall(r"[A-Za-z][A-Za-z'-]*", text):
+        lower = word.lower().strip("'-")
+        if lower in UNITS and len(lower) > 1:
+            words.add("unit:" + UNITS[lower])
+            continue
+        if len(lower) < 3 or lower in STOPWORDS:
+            continue
+        words.add(stem(lower))
+    return words
+
+
+STOPWORDS = frozenset(
+    """a about above after again against all also am an and any are as at be because been before being
+    below between both but by can cannot could did do does doing done down during each either else
+    few for from further had has have having he her here hers him his how however i if in into is it its
+    itself just me more most much my no nor not now of off on once only or other our ours out over own
+    same she so some such than that the their theirs them then there these they this those through to
+    too under until up upon us very was we were what when where whether which while who whom why will
+    with within without would yes yet you your yours
+    must should may might shall need needs needed use used uses using make makes made get gets
+    following follow follows example examples step steps section sections table tables value values
+    item items note notes see also see this one two three first second next last new old
+    document documents text page way thing things part parts case cases type types time times
+    run runs ran running do does""".split()
+)
+COUNT_WORDS = {
+    "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
+    "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15, "sixteen": 16,
+    "seventeen": 17, "eighteen": 18, "nineteen": 19, "twenty": 20,
+}
+COUNT_RE = re.compile(
+    r"\b(" + "|".join(COUNT_WORDS) + r"|\d{1,2})\s+(?:[\w-]+\s+){0,2}?([a-z][\w-]*s)\b", re.IGNORECASE
+)
+# Plural nouns that do not name the items of a list or the rows of a table.
+NOT_ITEMS = frozenset({
+    "days", "weeks", "months", "years", "hours", "minutes", "seconds", "words", "views", "users", "people",
+    "percent", "times", "measures", "slides", "sections", "steps", "lines", "fields", "versions",
+})
+REFERENCE_BEFORE = re.compile(r"\b(?:of|among|from|in|than|with)\s+(?:the\s+|these\s+|all\s+)?$", re.I)
+
 ENGLISH = Language(
     code="en",
     name="English",
@@ -151,5 +214,36 @@ ENGLISH = Language(
         is_instruction=is_instruction,
         check_instruction=check_instruction,
         check_document=None,
+    ),
+    facts=FactProfile(
+        units=UNITS,
+        number_words=NUMBER_WORDS,
+        number_word_re=NUMBER_WORD_RE,
+        dates=DATES,
+        content_words=content_words,
+        normalize_prose=None,
+        currency_words={"usd": "USD", "eur": "EUR", "gbp": "GBP", "dollars": "USD", "euros": "EUR", "euro": "EUR"},
+        condition_words="if|when|unless|in case",
+        relative_dates=r"yesterday|today|tomorrow|tonight|this morning|last (?:night|week|month|year)|next (?:week|month|year)|"
+        r"\d+ (?:days|weeks|months) ago",
+        not_names=frozenset({
+            "WARNING", "CAUTION", "DANGER", "NOTE", "NOTICE", "IMPORTANT", "TIP", "TODO",
+            "MUST", "SHOULD", "MAY", "SHALL", "REQUIRED", "RECOMMENDED", "OPTIONAL", "NOT",
+        }),
+        section_words="[Ss]ections?",
+        section_joiners="and|or|to",
+        range_words="to",
+    ),
+    counts=CountProfile(
+        number_words=COUNT_WORDS,
+        count_re=COUNT_RE,
+        not_items=NOT_ITEMS,
+        reference_before=REFERENCE_BEFORE,
+        table_words=re.compile(r"\b(below|table)\b"),
+        section_words="[Ss]ections?|[Ss]lides?|[Qq]uestions?|[Ss]teps?",
+        skip_label=re.compile(
+            r"^(?:Section|Sections|Slide|Slides|Question|Questions|Step|Steps|Domain|Version|Window|Table|Figure|Q\d)\b", re.I
+        ),
+        after_label=r"views|users|days|of\b",
     ),
 )

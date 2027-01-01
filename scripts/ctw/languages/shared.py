@@ -4,12 +4,62 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from collections.abc import Callable
 from typing import TYPE_CHECKING
 
 from ctw.markdown import fences
 
 if TYPE_CHECKING:
     from ctw.lint.page import Page
+
+STEM_LENGTH = 6  # The words of two texts are equal if their stems have the same first letters.
+
+# The fact check reads English and Spanish dates, number words, and units in each text.
+MONTHS = {
+    "jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6,
+    "jul": 7, "aug": 8, "sep": 9, "oct": 10, "nov": 11, "dec": 12,
+}
+MONTH_NAME = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?"
+MONTHS_ES = {
+    "ene": 1, "feb": 2, "mar": 3, "abr": 4, "may": 5, "jun": 6,
+    "jul": 7, "ago": 8, "sep": 9, "set": 9, "oct": 10, "nov": 11, "dic": 12,
+}
+MONTH_NAME_ES = r"(?:ene|feb|mar|abr|may|jun|jul|ago|sep|set|oct|nov|dic)[a-z]*\.?"
+NUMBER_WORDS = {
+    "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8,
+    "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "fifteen": 15, "twenty": 20, "thirty": 30,
+    "forty": 40, "fifty": 50, "sixty": 60, "ninety": 90, "hundred": 100,
+}
+# Spanish number words and units. They count only together with a unit, so the two languages do not collide.
+# "Un" is not in the list: "un segundo servidor" is not a time.
+NUMBER_WORDS.update({
+    "una": 1, "dos": 2, "tres": 3, "cuatro": 4, "cinco": 5, "seis": 6, "siete": 7, "ocho": 8,
+    "nueve": 9, "diez": 10, "once": 11, "doce": 12, "quince": 15, "veinte": 20, "treinta": 30,
+    "cuarenta": 40, "cincuenta": 50, "sesenta": 60, "noventa": 90, "cien": 100,
+})
+NUMBER_WORD_RE = re.compile(r"\b(" + "|".join(NUMBER_WORDS) + r")[ -]([^\W\d_]+)\b", re.IGNORECASE)
+UNITS = {
+    "ms": "ms", "millisecond": "ms", "milliseconds": "ms",
+    "s": "s", "sec": "s", "secs": "s", "second": "s", "seconds": "s",
+    "min": "min", "mins": "min", "minute": "min", "minutes": "min",
+    "h": "h", "hr": "h", "hrs": "h", "hour": "h", "hours": "h",
+    "d": "d", "day": "d", "days": "d",
+    "week": "week", "weeks": "week", "month": "month", "months": "month",
+    "year": "year", "years": "year", "yr": "year", "yrs": "year",
+    "%": "%", "percent": "%",
+    "b": "B", "kb": "KB", "mb": "MB", "gb": "GB", "tb": "TB", "pb": "PB",
+    "kib": "KiB", "mib": "MiB", "gib": "GiB", "tib": "TiB",
+    "times": "x", "x": "x",
+    "ghz": "GHz", "mhz": "MHz", "khz": "kHz", "hz": "Hz",
+    "rps": "rps", "qps": "qps", "rpm": "rpm",
+    "kbps": "kbps", "mbps": "Mbps", "gbps": "Gbps",
+}
+UNITS.update({
+    "milisegundo": "ms", "milisegundos": "ms", "segundo": "s", "segundos": "s", "seg": "s",
+    "minuto": "min", "minutos": "min", "hora": "h", "horas": "h", "día": "d", "días": "d",
+    "semana": "week", "semanas": "week", "mes": "month", "meses": "month", "año": "year", "años": "year",
+    "veces": "x",
+})
 
 _SPACE = "[ \u00a0\u202f\u2009]"  # Space, no-break space, narrow no-break space, thin space
 _THOUSANDS_RE = re.compile(rf"(?<![\w.,-])([1-9]\d{{0,2}})((?:\.\d{{3}})+|(?:{_SPACE}\d{{3}})+)(,\d+)?(?![\w]|[.,]\d)")
@@ -114,3 +164,38 @@ def report_forms_of_address(page: Page, rule: str, found: dict[str, list[tuple[i
                 "warning", rule, *spans[0],
                 f"Instructions with two forms: \"{main}\" ({len(found[main])}) and \"{address}\" ({len(spans)})", suggestion,
             )
+
+
+def iso_date(year: str, month: str, day: str, months: dict[str, int] = MONTHS) -> str:
+    number = months.get(month[:3].lower())
+    if number is None:
+        return ""
+    return f"{int(year):04d}-{number:02d}-{int(day):02d}"
+
+
+DATES = (
+    (
+        re.compile(rf"\b({MONTH_NAME})\s+(\d{{1,2}})(?:st|nd|rd|th)?,?\s+(\d{{4}})\b"),
+        lambda m: iso_date(m.group(3), m.group(1), m.group(2)),
+    ),
+    (
+        re.compile(rf"\b(\d{{1,2}})(?:st|nd|rd|th)?\s+({MONTH_NAME})\s+(\d{{4}})\b"),
+        lambda m: iso_date(m.group(3), m.group(2), m.group(1)),
+    ),
+    (
+        re.compile(rf"\b(\d{{1,2}})(?:\.?º)?\s+de\s+({MONTH_NAME_ES})\s+(?:de\s+|del\s+)?(\d{{4}})\b", re.IGNORECASE),
+        lambda m: iso_date(m.group(3), m.group(2), m.group(1), MONTHS_ES),
+    ),
+)
+
+
+def stems(text: str, stopwords: frozenset[str], stem: Callable[[str], str], units: dict[str, str]) -> set[str]:
+    """The content words of a text in a language with letters that are not ASCII. The stop words have no accents."""
+    words = set()
+    for word in re.findall(r"[^\W\d_]+", text):
+        lower = word.lower()
+        if lower in units and len(lower) > 1:
+            words.add("unit:" + units[lower])
+        elif len(lower) >= 3 and strip_accents(lower) not in stopwords:
+            words.add(stem(lower))
+    return words

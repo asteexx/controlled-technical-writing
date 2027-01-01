@@ -24,8 +24,8 @@ sys.path.insert(0, str(SCRIPTS))
 import lint_text  # noqa: E402
 
 COMMANDS = {path.stem for path in SCRIPTS.glob("*.py")}
-# check.py runs the other commands with --format json. make_ledger.py: until the facts are in the package.
-ALLOWED = {"check": {"lint_text", "check_facts", "check_graph", "check_consistency"}, "make_ledger": {"check_facts"}}
+# check.py runs the other commands with --format json.
+ALLOWED = {"check": {"lint_text", "check_facts", "check_graph", "check_consistency"}}
 
 
 def imported_modules(path: Path) -> set[str]:

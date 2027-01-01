@@ -5,18 +5,24 @@ from __future__ import annotations
 import re
 from typing import TYPE_CHECKING
 
-from ctw.languages.base import Language, LintProfile
+from ctw.languages.base import CountProfile, FactProfile, Language, LintProfile
 from ctw.languages.english import LIMITS as ENGLISH_LIMITS
 from ctw.languages.english import UI_AFTER as ENGLISH_UI_AFTER
 from ctw.languages.english import UI_BEFORE as ENGLISH_UI_BEFORE
 from ctw.languages.shared import (
+    DATES,
     heading_words,
+    iso_date,
     normalize_numbers,
+    outside_code,
     report_forms_of_address,
     report_late_condition,
     report_second_action,
+    stems,
+    strip_accents,
     without_lead_code,
 )
+from ctw.languages.shared import UNITS as SHARED_UNITS
 from ctw.markdown import sentence_spans
 
 if TYPE_CHECKING:
@@ -295,8 +301,62 @@ def check_document(page: Page) -> None:
         )
 
 
+def stem_german(word: str) -> str:
+    """The word without umlauts, endings, and the "ge" of a participle: "gelöschte" and "löschen" give "losch".
+
+    The stem is longer than in the other languages, because compounds share their first letters: "Datenbank", "Datenbasis"."""
+    word = strip_accents(word.lower()).replace("ß", "ss")
+    word = re.sub(r"^(ab|an|auf|aus|ein|her|herunter|hoch|nach|vor|weiter|zuruck|zusammen)?ge(?=\w{3,}t(?:e[nrsm]?)?$)", r"\1", word)
+    for _ in range(2):  # "speichert" gives "speicher", and then "speich", as "speichern".
+        if len(word) > 5:
+            word = re.sub(r"(?:te[nrsm]?|ern|em|er|en|es|e|n|s|t)$", "", word)
+    return word[:STEM_LENGTH]
+
+
+MONTHS = {
+    "jan": 1, "jän": 1, "feb": 2, "mär": 3, "apr": 4, "mai": 5, "jun": 6, "jul": 7, "aug": 8, "sep": 9, "okt": 10, "nov": 11, "dez": 12,
+}
+MONTH_NAME = r"(?:jan|jän|feb|mär|apr|mai|jun|jul|aug|sep|okt|nov|dez)[a-z]*\.?"
+# German number words and units. They count only in a German text, because "tag" is also an English word.
+NUMBER_WORDS = {
+    "ein": 1, "eine": 1, "einen": 1, "einem": 1, "einer": 1, "zwei": 2, "drei": 3, "vier": 4, "fünf": 5, "sechs": 6, "sieben": 7,
+    "acht": 8, "neun": 9, "zehn": 10, "elf": 11, "zwölf": 12, "fünfzehn": 15, "zwanzig": 20, "dreißig": 30, "vierzig": 40,
+    "fünfzig": 50, "sechzig": 60, "neunzig": 90, "hundert": 100,
+}
+NUMBER_WORD_RE = re.compile(r"\b(" + "|".join(NUMBER_WORDS) + r")(?:[ -]([^\W\d_]+)|(?<!ein)(mal))\b", re.IGNORECASE)
+UNITS = {
+    **SHARED_UNITS, "millisekunde": "ms", "millisekunden": "ms", "sekunde": "s", "sekunden": "s", "sek": "s", "minuten": "min",
+    "stunde": "h", "stunden": "h", "std": "h", "tag": "d", "tage": "d", "tagen": "d", "tages": "d", "woche": "week", "wochen": "week",
+    "monat": "month", "monate": "month", "monaten": "month", "jahr": "year", "jahre": "year", "jahren": "year", "prozent": "%", "mal": "x",
+}
+STOPWORDS = frozenset(
+    """aber alle allem allen aller alles als also am an andere anderen auch auf aus bei beide beim bereits bis da dabei dadurch damit danach
+    dann daran darauf daraus darf das dass dein deine dem den denn der des deshalb die dies diese dieser dieses diesem diesen doch dort durch
+    durfen ein eine einem einen einer eines einige er erst es etwas euch falls fur gegen gibt haben hat hatte hier hinter ich ihm ihn ihnen ihr
+    ihre ihrem ihren ihrer im immer in innerhalb ins ist ja jede jedem jeden jeder jedes jetzt kann kein keine keinen konnen mehr mit muss mussen nach
+    nicht nichts noch nun nur ob oder ohne sein seine seinem seinen seiner seit sich sie sind so sobald soll sollen sollte sonst uber um und uns
+    unser unsere unter vom von vor wann war waren warum was wegen weil welche welcher wenn wer werden wie wieder wir wird wo wurde wurden zu zum
+    zur zwischen verwenden verwendet nutzen benutzen machen gehen geben
+    abschnitt beispiel beispiele dokument fall falle folgend folgende folgenden hinweis punkt schritt schritte seite tabelle teil text wert werte
+    erste ersten zweite dritte letzte neue neuen neuer neues zwei drei""".split()
+)
+STEM_LENGTH = 9
+COUNT_WORDS = {
+    "zwei": 2, "drei": 3, "vier": 4, "fünf": 5, "sechs": 6, "sieben": 7, "acht": 8, "neun": 9, "zehn": 10, "elf": 11, "zwölf": 12,
+    "dreizehn": 13, "vierzehn": 14, "fünfzehn": 15, "sechzehn": 16, "siebzehn": 17, "achtzehn": 18, "neunzehn": 19, "zwanzig": 20,
+}
+# In German, each noun has a capital letter: "drei neue Dienste".
+COUNT_RE = re.compile(r"\b((?i:" + "|".join(COUNT_WORDS) + r")|\d{1,2})\s+(?:[a-zäöüß]+e[nr]?\s+){0,2}([A-ZÄÖÜ][\w-]*)\b")
+NOT_ITEMS = frozenset({
+    "tage", "tagen", "wochen", "monate", "monaten", "jahre", "jahren", "stunden", "minuten", "sekunden", "millisekunden", "wörter",
+    "wörtern", "ansichten", "benutzer", "benutzern", "nutzer", "nutzern", "personen", "prozent", "mal", "folien", "abschnitte",
+    "abschnitten", "schritte", "schritten", "zeilen", "felder", "feldern", "versionen", "uhr", "euro", "kb", "mb", "gb", "tb",
+    *(month.lower() for month in "Januar Februar März April Mai Juni Juli August September Oktober November Dezember".split()),
+})
+REFERENCE_BEFORE = re.compile(r"\b(?:von|unter|zwischen|als|seit|nach|in)\s+(?:den\s+|allen\s+|diesen\s+)?$|\b(?:der|dieser|aller)\s+$", re.I)
 # An item is a noun with an optional article and adjective. A comma also separates clauses.
 _ITEM = r"(?:(?:der|die|das|den|dem|eine?[nmr]?|[a-zäöüß]+e[nmrs]?)\s+){0,2}[A-ZÄÖÜ][\w-]+"
+
 
 GERMAN = Language(
     code="de",
@@ -338,5 +398,46 @@ GERMAN = Language(
         is_instruction=is_instruction,
         check_instruction=check_instruction,
         check_document=check_document,
+    ),
+    facts=FactProfile(
+        units=UNITS,
+        number_words=NUMBER_WORDS,
+        number_word_re=NUMBER_WORD_RE,
+        dates=(
+            *DATES,
+            (
+                re.compile(rf"\b(\d{{1,2}})\.?\s+({MONTH_NAME})\s+(\d{{4}})\b", re.IGNORECASE),
+                lambda m: iso_date(m.group(3), m.group(2), m.group(1), MONTHS),
+            ),
+            (
+                re.compile(r"(?<![\w.])(0?[1-9]|[12]\d|3[01])\.\s?(0?[1-9]|1[0-2])\.\s?(\d{4})\b"),
+                lambda m: f"{m.group(3)}-{int(m.group(2)):02d}-{int(m.group(1)):02d}",
+            ),
+        ),
+        content_words=lambda text: stems(text, STOPWORDS, stem_german, UNITS),
+        normalize_prose=lambda text: outside_code(normalize_german, text),
+        currency_words={},
+        condition_words="wenn|falls|sobald|sofern",
+        relative_dates=r"gestern|vorgestern|heute|übermorgen|(?:letzte|vorige|nächste)[nrs]? (?:Nacht|Woche|Monat|Jahr)|"
+        r"vor \d+ (?:Tagen|Wochen|Monaten)",
+        not_names=frozenset({
+            "WARNUNG", "VORSICHT", "GEFAHR", "ACHTUNG", "HINWEIS", "WICHTIG", "TIPP", "OFFEN",
+            "MUSS", "DARF", "SOLL", "SOLLTE", "KANN", "NICHT", "ERFORDERLICH", "EMPFOHLEN",
+        }),
+        section_words="[Aa]bschnitt(?:e|en|s)?|[Kk]apiteln?",
+        section_joiners="und|oder|bis",
+        range_words="bis",
+    ),
+    counts=CountProfile(
+        number_words=COUNT_WORDS,
+        count_re=COUNT_RE,
+        not_items=NOT_ITEMS,
+        reference_before=REFERENCE_BEFORE,
+        table_words=re.compile(r"\b(Tabelle|folgende[nrs]?|unten)\b"),
+        section_words="[Aa]bschnitt(?:e|en|s)?|[Kk]apiteln?|[Ss]chritt(?:e|en|s)?|[Ss]eiten?|[Ff]olien?|[Ff]ragen?",
+        skip_label=re.compile(
+            r"^(?:\S+\s+)?(?:Abschnitt|Schritt|Kapitel|Folie|Frage|Seite|Version|Tabelle|Abbildung|Phase|Stufe)$", re.I
+        ),
+        after_label=r"Tage|Stunden|Minuten|Sekunden|Prozent|Benutzer|Uhr\b|von\b",
     ),
 )

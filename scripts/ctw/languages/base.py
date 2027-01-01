@@ -49,9 +49,46 @@ class LintProfile:
 
 
 @dataclass(frozen=True)
+class FactProfile:
+    """The data and the functions of a language for the fact check."""
+
+    units: dict[str, str]  # Word: unit
+    number_words: dict[str, int]
+    number_word_re: re.Pattern  # A number word (group 1) and its unit (group 2 or 3)
+    dates: tuple[tuple[re.Pattern, Callable[[re.Match], str]], ...]  # Patterns, and a function that gives YYYY-MM-DD
+    content_words: Callable[[str], set[str]]  # The stems of the words that carry the meaning
+    normalize_prose: Callable[[str], str] | None  # Write the numbers in the English form. The number of lines does not change.
+    currency_words: dict[str, str]
+    # The fact check joins the next fields for all languages. A string has alternatives of a regular expression.
+    condition_words: str  # "if", "si", "wenn" at the start of a sentence
+    relative_dates: str  # "yesterday"
+    not_names: frozenset[str]  # Words in capital letters that are not names
+    section_words: str  # "Section 4.2" is not a fact
+    section_joiners: str  # "Sections 1 and 2"
+    range_words: str  # "2026-03-10 to 12"
+
+
+@dataclass(frozen=True)
+class CountProfile:
+    """The data of a language for the consistency check."""
+
+    number_words: dict[str, int]
+    count_re: re.Pattern  # A number (group 1) and the noun that it counts (group 2)
+    not_items: frozenset[str]  # Nouns that do not name the items of a list or the rows of a table
+    reference_before: re.Pattern  # "of the 20 reports": the number names another set
+    table_words: re.Pattern  # A sentence with such a word introduces a table
+    # The consistency check uses the next fields for all languages.
+    section_words: str  # Alternatives of a regular expression: "Step 3" is not a count
+    skip_label: re.Pattern  # "Table 3" is not a label with a value
+    after_label: str  # "120 users" is not the value of a label
+
+
+@dataclass(frozen=True)
 class Language:
     code: str
     name: str
     function_words: frozenset[str]  # Frequent words that exist only in this language. They show the language of a text.
     also_english: frozenset[str]  # English function words that are also frequent in this language
     lint: LintProfile
+    facts: FactProfile
+    counts: CountProfile

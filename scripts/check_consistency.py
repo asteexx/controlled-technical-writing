@@ -34,55 +34,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from ctw.config import find_config, load_config  # noqa: E402
 from ctw.console import UsageError, use_utf8_output  # noqa: E402
-from ctw.languages import LANGUAGES, document_language  # noqa: E402
+from ctw.languages import ALL, LANGUAGES, by_code, document_language  # noqa: E402
 from ctw.markdown import TABLE_SEPARATOR_RE, Document, parse_blocks  # noqa: E402
 
-NUMBER_WORDS = {
-    "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
-    "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15, "sixteen": 16,
-    "seventeen": 17, "eighteen": 18, "nineteen": 19, "twenty": 20,
-}
-COUNT_RE = re.compile(
-    r"\b(" + "|".join(NUMBER_WORDS) + r"|\d{1,2})\s+(?:[\w-]+\s+){0,2}?([a-z][\w-]*s)\b", re.IGNORECASE
-)
-NUMBER_WORDS_ES = {
-    "dos": 2, "tres": 3, "cuatro": 4, "cinco": 5, "seis": 6, "siete": 7, "ocho": 8, "nueve": 9, "diez": 10,
-    "once": 11, "doce": 12, "trece": 13, "catorce": 14, "quince": 15, "dieciséis": 16, "diecisiete": 17,
-    "dieciocho": 18, "diecinueve": 19, "veinte": 20,
-}
-# In Spanish, the noun comes directly after the number: "cinco clústeres sin propietario".
-COUNT_ES_RE = re.compile(r"\b(" + "|".join(NUMBER_WORDS_ES) + r"|\d{1,2})\s+(?:(?:nuevos|nuevas|siguientes|últimos|últimas|primeros|primeras)\s+)?([^\W\d_][\w-]*s)\b", re.IGNORECASE)
-NUMBER_WORDS_DE = {
-    "zwei": 2, "drei": 3, "vier": 4, "fünf": 5, "sechs": 6, "sieben": 7, "acht": 8, "neun": 9, "zehn": 10, "elf": 11, "zwölf": 12,
-    "dreizehn": 13, "vierzehn": 14, "fünfzehn": 15, "sechzehn": 16, "siebzehn": 17, "achtzehn": 18, "neunzehn": 19, "zwanzig": 20,
-}
-# In German, each noun has a capital letter: "drei neue Dienste".
-COUNT_DE_RE = re.compile(r"\b((?i:" + "|".join(NUMBER_WORDS_DE) + r")|\d{1,2})\s+(?:[a-zäöüß]+e[nr]?\s+){0,2}([A-ZÄÖÜ][\w-]*)\b")
-# Plural nouns that do not name the items of a list or the rows of a table.
-NOT_ITEMS = {
-    "days", "weeks", "months", "years", "hours", "minutes", "seconds", "words", "views", "users", "people",
-    "percent", "times", "measures", "slides", "sections", "steps", "lines", "fields", "versions",
-}
-NOT_ITEMS_ES = {
-    "días", "semanas", "meses", "años", "horas", "minutos", "segundos", "palabras", "vistas", "usuarios", "personas",
-    "veces", "medidas", "diapositivas", "secciones", "apartados", "pasos", "líneas", "campos", "versiones", "milisegundos",
-}
-NOT_ITEMS_DE = {
-    "tage", "tagen", "wochen", "monate", "monaten", "jahre", "jahren", "stunden", "minuten", "sekunden", "millisekunden", "wörter",
-    "wörtern", "ansichten", "benutzer", "benutzern", "nutzer", "nutzern", "personen", "prozent", "mal", "folien", "abschnitte",
-    "abschnitten", "schritte", "schritten", "zeilen", "felder", "feldern", "versionen", "uhr", "euro", "kb", "mb", "gb", "tb",
-    *(month.lower() for month in "Januar Februar März April Mai Juni Juli August September Oktober November Dezember".split()),
-}
-REFERENCE_BEFORE_DE = re.compile(r"\b(?:von|unter|zwischen|als|seit|nach|in)\s+(?:den\s+|allen\s+|diesen\s+)?$|\b(?:der|dieser|aller)\s+$", re.I)
-REFERENCE_BEFORE_ES = re.compile(r"\b(?:de|entre|desde|en|que|con)\s+(?:los\s+|las\s+|estos\s+|estas\s+|todos\s+los\s+)?$", re.I)
+# The text after a number that shows that it is not the value of a label: "Archive 120 users".
+AFTER_LABEL = "|".join(language.counts.after_label for language in ALL)
 LABEL_RE = re.compile(
     r"(?P<label>`[^`\n]{3,80}`|(?:[A-Z][\w&/\\-]*(?:\s+(?:-\s+)?[A-Z0-9][\w&/\\-]*){1,4}))"
-    r"\s+(?P<number>\d{1,3}(?:,\d{3})*)(?![\d,:%/-]|\.\d|\s*(?:%|/|views|users|days|of\b|vistas|usuarios|días|de\b|Tage|Stunden|Minuten|Sekunden|Prozent|Benutzer|[KMGT]B\b|Uhr\b|von\b))"
+    rf"\s+(?P<number>\d{{1,3}}(?:,\d{{3}})*)(?![\d,:%/-]|\.\d|\s*(?:%|/|[KMGT]B\b|{AFTER_LABEL}))"
 )
-SECTION_RE = re.compile(r"(?:§+\s*|\b(?:[Ss]ections?|[Ss]lides?|[Qq]uestions?|[Ss]teps?|[Ss]ecci(?:ón|ones)|[Aa]partados?|[Pp]asos?|[Aa]bschnitt(?:e|en|s)?|[Kk]apiteln?|[Ss]chritt(?:e|en|s)?|[Ss]eiten?|[Ff]olien?|[Ff]ragen?)\s+)\d+(?:[.–-]\d+)*")
-REFERENCE_BEFORE = re.compile(r"\b(?:of|among|from|in|than|with)\s+(?:the\s+|these\s+|all\s+)?$", re.I)
-SKIP_LABELS = re.compile(r"^(?:Section|Sections|Slide|Slides|Question|Questions|Step|Steps|Domain|Version|Window|Table|Figure|Q\d|Sección|Secciones|Apartado|Paso|Pasos|Versión|Tabla|Figura)\b"
-                         r"|^(?:\S+\s+)?(?:Abschnitt|Schritt|Kapitel|Folie|Frage|Seite|Version|Tabelle|Abbildung|Phase|Stufe)$", re.I)
+SECTION_RE = re.compile(rf"(?:§+\s*|\b(?:{'|'.join(language.counts.section_words for language in ALL)})\s+)\d+(?:[.–-]\d+)*")
 
 
 @dataclass
@@ -97,12 +58,8 @@ class Finding:
         return self.__dict__.copy()
 
 
-def count_of(word: str) -> int:
-    return {**NUMBER_WORDS, **NUMBER_WORDS_ES, **NUMBER_WORDS_DE}.get(word.lower()) or int(word)
-
-
 def next_structure(blocks, index):
-    """The list or table directly after block INDEX: (kind, count, first block)."""
+    """The list or table directly after block INDEX: (kind, first block)."""
     if index + 1 >= len(blocks):
         return None
     following = blocks[index + 1]
@@ -128,10 +85,7 @@ def list_items(blocks, first) -> int:
 
 def check_counts(name: str, doc: Document, language: str = "en") -> list[Finding]:
     findings = []
-    count_re, not_items, reference_before, table_words = {
-        "es": (COUNT_ES_RE, NOT_ITEMS_ES, REFERENCE_BEFORE_ES, r"\b(tabla|siguientes?|a continuación)\b"),
-        "de": (COUNT_DE_RE, NOT_ITEMS_DE, REFERENCE_BEFORE_DE, r"\b(Tabelle|folgende[nrs]?|unten)\b"),
-    }.get(language, (COUNT_RE, NOT_ITEMS, REFERENCE_BEFORE, r"\b(below|table)\b"))
+    words = by_code(language).counts
     blocks = parse_blocks(doc)
     for index, block in enumerate(blocks):
         if block.kind not in ("paragraph", "item"):
@@ -145,19 +99,19 @@ def check_counts(name: str, doc: Document, language: str = "en") -> list[Finding
             continue  # A sub-list of an item.
         sentences = re.split(r"(?<=[.!?])\s+", text)
         lead = sentences[-1]
-        if not (lead.rstrip("*_ ").endswith(":") or (kind == "table" and re.search(table_words, lead))):
+        if not (lead.rstrip("*_ ").endswith(":") or (kind == "table" and words.table_words.search(lead))):
             continue
         actual = table_rows(doc, target) if kind == "table" else list_items(blocks, target)
         counts = []
         clean = SECTION_RE.sub(" ", re.sub(r"`[^`]*`", "X", lead))
-        for match in count_re.finditer(clean):
+        for match in words.count_re.finditer(clean):
             noun = match.group(2).lower()
-            if noun in not_items:
+            if noun in words.not_items:
                 continue
             # "Of the 20 reports", "among the 16 metrics": the count names another set, not the items.
-            if reference_before.search(clean[: match.start()]):
+            if words.reference_before.search(clean[: match.start()]):
                 continue
-            counts.append((count_of(match.group(1)), match.group(0)))
+            counts.append((words.number_words.get(match.group(1).lower()) or int(match.group(1)), match.group(0)))
         if counts and all(value != actual for value, _ in counts):
             value, phrase = counts[0]
             findings.append(
@@ -174,7 +128,7 @@ def check_values(files: list[tuple[str, Document]], same_file: bool = False) -> 
         text = doc.base
         for match in LABEL_RE.finditer(text):
             label = " ".join(match.group("label").strip("`").split())
-            if SKIP_LABELS.match(label) or len(label) < 4 or re.fullmatch(r"[\d\W]+", label):
+            if any(language.counts.skip_label.match(label) for language in ALL) or len(label) < 4 or re.fullmatch(r"[\d\W]+", label):
                 continue
             number = match.group("number").replace(",", "")
             seen[label.lower()][number].append((name, doc.line_of(match.start()), match.group(0)))

@@ -61,6 +61,8 @@ from ctw.config import CONFIG_NAME, DEFAULT_CONFIG, PROFILES, find_config, load_
 from ctw.console import UsageError, use_utf8_output  # noqa: E402
 from ctw.files import changed_files, display_path, exclude_rules, expand, inside, is_excluded  # noqa: E402
 from ctw.languages import LANGUAGE_NAMES, LANGUAGES, by_code  # noqa: E402
+from ctw.languages.english import LIMITS as PROFILE_LIMITS  # noqa: E402, F401
+from ctw.languages.spanish import LIMITS as PROFILE_LIMITS_ES  # noqa: E402, F401
 from ctw.lint.diagrams import (  # noqa: E402, F401
     MAX_BOXES_IN_ROW,
     MAX_DIAGRAM_NODES,
@@ -82,10 +84,6 @@ from ctw.lint.report import (  # noqa: E402, F401
 )
 from ctw.markdown import Document  # noqa: E402, F401
 from ctw.mermaid import count_links, link_pairs, longest_chain, sequence_participants  # noqa: E402, F401
-
-
-PROFILE_LIMITS = by_code("en").lint.limits
-PROFILE_LIMITS_ES = by_code("es").lint.limits
 
 
 def limits(profile: str, language: str) -> tuple[int, int]:
