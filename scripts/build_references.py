@@ -19,8 +19,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import languages  # noqa: E402
 from ctw.console import use_utf8_output  # noqa: E402
+from ctw.languages import LANGUAGE_NAMES, LANGUAGES  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 LEXICON_DIR = ROOT / "lexicons"
@@ -62,8 +62,8 @@ OUTPUTS = [
         ),
     },
 ]
-for _code in languages.LANGUAGES[1:]:
-    _name = languages.LANGUAGE_NAMES[_code]
+for _code in LANGUAGES[1:]:
+    _name = LANGUAGE_NAMES[_code]
     OUTPUTS += [
         {
             "file": f"{_code}/word-replacements.md",

@@ -32,9 +32,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import languages  # noqa: E402
 from ctw.config import find_config, load_config  # noqa: E402
 from ctw.console import UsageError, use_utf8_output  # noqa: E402
+from ctw.languages import LANGUAGES, document_language  # noqa: E402
 from ctw.markdown import TABLE_SEPARATOR_RE, Document, parse_blocks  # noqa: E402
 
 NUMBER_WORDS = {
@@ -201,7 +201,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Find counts and repeated values that do not agree.")
     parser.add_argument("files", nargs="+", type=Path)
     parser.add_argument("--format", choices=["text", "json"], default="text")
-    parser.add_argument("--language", choices=["auto", *languages.LANGUAGES], default="auto",
+    parser.add_argument("--language", choices=["auto", *LANGUAGES], default="auto",
                         help="language of the files (default: the marker, the configuration, or the words of each file)")
     parser.add_argument("--same-file", action="store_true",
                         help="CON-02: also report a label with different numbers inside one file (more noise)")
@@ -220,7 +220,7 @@ def main(argv: list[str] | None = None) -> int:
         except UsageError as exc:
             print(f"check_consistency.py: {exc}", file=sys.stderr)
             return 2
-        language_of[str(path)] = languages.document_language(text, None if args.language == "auto" else args.language, configured)
+        language_of[str(path)] = document_language(text, None if args.language == "auto" else args.language, configured)
     findings = [f for name, doc in files for f in check_counts(name, doc, language_of[name])] + check_values(files, args.same_file)
     findings.sort(key=lambda f: (f.file, f.line, f.check))
     if args.format == "json":

@@ -40,6 +40,7 @@ import check_facts  # noqa: E402
 import check_graph  # noqa: E402
 import lint_text  # noqa: E402
 from ctw.console import UsageError, use_utf8_output  # noqa: E402
+from ctw.languages import LANGUAGE_NAMES, LANGUAGES  # noqa: E402
 
 
 def run(module, argv: list[str]) -> tuple[int, dict]:
@@ -142,7 +143,7 @@ def text_report(results: list[dict]) -> str:
             out.append(f"  Length: {length.get('source_words')} words in the sources, {length.get('output_words')} in the document.")
         state = f"  {len(result['errors'])} error(s), {len(result['warnings'])} warning(s). Ran: {', '.join(result['ran'])}."
         if result["language"] != "en":
-            state += f" Language: {lint_text.languages.LANGUAGE_NAMES[result['language']]}."
+            state += f" Language: {LANGUAGE_NAMES[result['language']]}."
         if result["not_ran"]:
             state += f" Not run: {', '.join(result['not_ran'])}."
         out.append(state)
@@ -160,7 +161,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--max-growth", type=float, metavar="PERCENT", help="for a rewrite: maximum growth in words")
     parser.add_argument("--profile", choices=["standard", "strict"])
     parser.add_argument("--mode", choices=["standard", "specification"])
-    parser.add_argument("--language", choices=["auto", *lint_text.languages.LANGUAGES], default="auto",
+    parser.add_argument("--language", choices=["auto", *LANGUAGES], default="auto",
                         help="language of the documents (default: auto)")
     parser.add_argument("--goal-node", metavar="ID", help="node ID of the goal in a diagram of dependencies")
     parser.add_argument("--format", choices=["text", "json"], default="text")

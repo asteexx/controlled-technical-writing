@@ -130,6 +130,7 @@ def check_spelling(page: Page) -> None:
 
 
 def check_abbreviations(page: Page) -> None:
+    language = page.language.lint
     text = page.doc.words
     defined: dict[str, int] = {}
     for match in re.finditer(r"\(([A-Z][A-Za-z0-9&-]*[A-Z0-9])s?\)", text):
@@ -138,29 +139,16 @@ def check_abbreviations(page: Page) -> None:
         defined.setdefault(match.group(1), match.start())
     for match in re.finditer(r"(?<![\w&-])([A-Z][A-Z0-9&]*[A-Z0-9])\s+(?:means|stands for|is short for)\b", text):
         defined.setdefault(match.group(1), match.start())
-    if page.language == "es":
-        # "acuerdo de nivel de servicio (SLA, por sus siglas en inglés)", "SLA significa ..."
-        for match in re.finditer(
-            r"\(([A-ZÁÉÍÓÚÑ][\w&-]*[A-ZÁÉÍÓÚÑ0-9]),|(?<![\w&-])([A-ZÁÉÍÓÚÑ][A-ZÁÉÍÓÚÑ0-9&]*[A-ZÁÉÍÓÚÑ0-9])\s+"
-            r"(?:significa|quiere decir|es la sigla de|\((?=[a-záéíóúñ]))", text
-        ):
-            defined.setdefault(match.group(1) or match.group(2), match.start())
-    elif page.language == "de":
-        # "Dienstgütevereinbarung (SLA, englisch für ...)", "SLA (Service-Level-Agreement)", "SLA steht für ..."
-        for match in re.finditer(
-            r"\(([A-ZÄÖÜ][\w&-]*[A-ZÄÖÜ0-9]),|(?<![\w&-])([A-ZÄÖÜ][A-ZÄÖÜ0-9&]*[A-ZÄÖÜ0-9])\s+"
-            r"(?:bedeutet|steht für|ist die Abkürzung|\((?=[A-ZÄÖÜ]?[a-zäöüß]))", text
-        ):
+    if language.definitions:
+        for match in language.definitions.finditer(text):
             defined.setdefault(match.group(1) or match.group(2), match.start())
     # A glossary table: the first cell of a row is the abbreviation, and the next cell starts with a word.
     for match in re.finditer(r"^\s*\|\s*[`*]*([A-Z][A-Za-z0-9&-]*[A-Z0-9])[`*]*\s*\|\s*[A-Za-z]", page.doc.text, re.M):
         defined.setdefault(match.group(1), match.start(1))
     reported: set[str] = set()
-    capital = {"es": "A-ZÁÉÍÓÚÑÜ", "de": "A-ZÄÖÜ"}.get(page.language, "A-Z")
-    # In German, an abbreviation is often the first part of a compound: "SLO-Wert".
-    after = r"(?![\w&]|-(?![A-ZÄÖÜ][a-zäöüß]))" if page.language == "de" else r"(?![\w&-])"
+    capital = language.capitals
     token_re = re.compile(
-        rf"(?<![\w&-])([{capital}](?:[{capital}0-9&]|-(?=[{capital}0-9]))*[{capital}0-9])(?:s|'s)?{after}(?!\.[a-z]{{1,5}}\b)"
+        rf"(?<![\w&-])([{capital}](?:[{capital}0-9&]|-(?=[{capital}0-9]))*[{capital}0-9])(?:s|'s)?{language.after_abbreviation}(?!\.[a-z]{{1,5}}\b)"
     )
     for match in token_re.finditer(text):
         token = match.group(1)

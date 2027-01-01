@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from ctw.languages.base import Language
 from ctw.lint.lexicon import Lexicon
 from ctw.lint.report import Finding
 from ctw.markdown import Block, Document
@@ -28,10 +29,15 @@ class Page:
     config: dict
     options: LintOptions
     mode: str
-    language: str
+    language: Language
     words: Lexicon  # The word lists of the language
     faq_offset: int  # The start of the heading "FAQ", or a number after the end of the text
     findings: list[Finding] = field(default_factory=list)
+
+    @property
+    def limits(self) -> tuple[int, int]:
+        """Maximum words: in an instruction or a risk notice, and in other text."""
+        return self.language.lint.limits[self.config.get("profile", "standard")]
 
     def add(
         self, severity: str, rule: str, start: int, end: int, message: str, suggestion: str = "", word_list: bool = False

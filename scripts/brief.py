@@ -43,6 +43,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from ctw.console import UsageError, use_utf8_output  # noqa: E402
+from ctw.languages import LANGUAGE_NAMES  # noqa: E402
 from ctw.markdown import fenced_lines  # noqa: E402
 
 SKILL_DIR = Path(__file__).resolve().parent.parent
@@ -77,9 +78,9 @@ CHECKLIST_DETAIL = ["Words", "Sentences and grammar", "Instructions", "Risk noti
 DOCS, LEDGER, AIDS, CHECKLIST = (
     "references/document-types.md", "references/fact-ledger.md", "references/reader-aids.md", "assets/review-checklist.md",
 )
+# English has its rules in all sections. Each other language has its own file.
 LANGUAGE_RULES = {
-    "es": ("references/es/rules.md", "Rules for Spanish documents"),
-    "de": ("references/de/rules.md", "Rules for German documents"),
+    code: (f"references/{code}/rules.md", f"Rules for {name} documents") for code, name in LANGUAGE_NAMES.items() if code != "en"
 }
 
 

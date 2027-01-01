@@ -57,10 +57,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import languages  # noqa: E402
-from ctw.config import CONFIG_NAME, DEFAULT_CONFIG, PROFILE_LIMITS, find_config, load_config  # noqa: E402, F401
+from ctw.config import CONFIG_NAME, DEFAULT_CONFIG, PROFILES, find_config, load_config  # noqa: E402, F401
 from ctw.console import UsageError, use_utf8_output  # noqa: E402
 from ctw.files import changed_files, display_path, exclude_rules, expand, inside, is_excluded  # noqa: E402
+from ctw.languages import LANGUAGE_NAMES, LANGUAGES, by_code  # noqa: E402
 from ctw.lint.diagrams import (  # noqa: E402, F401
     MAX_BOXES_IN_ROW,
     MAX_DIAGRAM_NODES,
@@ -80,9 +80,16 @@ from ctw.lint.report import (  # noqa: E402, F401
     read_baseline,
     write_baseline,
 )
-from ctw.lint.sentences import PROFILE_LIMITS_ES, limits  # noqa: E402, F401
 from ctw.markdown import Document  # noqa: E402, F401
 from ctw.mermaid import count_links, link_pairs, longest_chain, sequence_participants  # noqa: E402, F401
+
+
+PROFILE_LIMITS = by_code("en").lint.limits
+PROFILE_LIMITS_ES = by_code("es").lint.limits
+
+
+def limits(profile: str, language: str) -> tuple[int, int]:
+    return by_code(language).lint.limits[profile]
 
 
 @dataclass
@@ -106,12 +113,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--mode", choices=["standard", "specification"], help="default: standard")
     parser.add_argument(
         "--profile",
-        choices=sorted(PROFILE_LIMITS),
+        choices=sorted(PROFILES),
         help="standard (default): 25/30 words, relaxed grammar rules; strict: 20/25 words, all rules. "
         "For Spanish: 28/33 and 22/28 words. German has the English limits",
     )
     parser.add_argument(
-        "--language", choices=["auto", *languages.LANGUAGES], default="auto",
+        "--language", choices=["auto", *LANGUAGES], default="auto",
         help="auto (default): the marker of the file, the configuration, or the words of the file",
     )
     parser.add_argument("--config", type=Path, help=f"project configuration (default: nearest {CONFIG_NAME})")
@@ -204,10 +211,10 @@ def print_report(run: LintRun, output_format: str) -> None:
         print(json.dumps(report, ensure_ascii=False, indent=2))
         return
     notes = []
-    for code in languages.LANGUAGES[1:]:
+    for code in LANGUAGES[1:]:
         count = sum(language == code for language in run.languages.values())
         if count:
-            notes.append(f"{count} in {languages.LANGUAGE_NAMES[code]}")
+            notes.append(f"{count} in {LANGUAGE_NAMES[code]}")
     if run.hidden:
         notes.append(f"{run.hidden} hidden by the baseline")
     if run.excluded:

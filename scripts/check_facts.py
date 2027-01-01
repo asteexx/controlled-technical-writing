@@ -45,11 +45,15 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import languages  # noqa: E402
 from ctw.config import find_config, load_config  # noqa: E402
 from ctw.console import UsageError, read_text, use_utf8_output  # noqa: E402
+from ctw import languages  # noqa: E402
+from ctw.languages.german import normalize_german  # noqa: E402
+from ctw.languages.shared import outside_code  # noqa: E402
+from ctw.languages.spanish import normalize_prose_numbers  # noqa: E402
 from ctw.markdown import QUOTE_PREFIX_RE, TABLE_SEPARATOR_RE, fenced_lines, fences  # noqa: E402
 
+NORMALIZE_PROSE = {"es": normalize_prose_numbers, "de": lambda text: outside_code(normalize_german, text)}
 LEDGER_KINDS = {"number", "name", "version", "date", "owner", "decision", "other"}
 LEDGER_STATUSES = {"used", "omitted", "calculated"}
 LEDGER_FIELDS = {"id", "text", "kind", "values", "source", "status", "reason", "basis", "label", "answers"}
@@ -288,9 +292,9 @@ class Text:
             prose = blank(prose, 0, front.end())
         for match in re.finditer(r"<!--.*?-->", prose, re.S):
             prose = blank(prose, match.start(), match.end())
-        if self.language in languages.NORMALIZE_PROSE:
-            prose = languages.NORMALIZE_PROSE[self.language](prose)
-            text = languages.NORMALIZE_PROSE[self.language](text)
+        if self.language in NORMALIZE_PROSE:
+            prose = NORMALIZE_PROSE[self.language](prose)
+            text = NORMALIZE_PROSE[self.language](text)
         self.prose = prose
         self.search = normalize(text)
 

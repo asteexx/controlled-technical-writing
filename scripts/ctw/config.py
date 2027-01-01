@@ -7,12 +7,11 @@ import re
 from collections.abc import Iterator
 from pathlib import Path
 
-import languages
 from ctw.console import UsageError
+from ctw.languages import LANGUAGES
 
 CONFIG_NAME = ".controlled-writing.json"
-# Maximum words per sentence: (instruction or risk notice, information text or note).
-PROFILE_LIMITS = {"standard": (25, 30), "strict": (20, 25)}
+PROFILES = ("standard", "strict")
 
 DEFAULT_CONFIG = {
     "language": None,
@@ -32,10 +31,10 @@ DEFAULT_CONFIG = {
 
 # The permitted values of a key, and their names in the message.
 CHOICES = {
-    "language": ((None, *languages.LANGUAGES), ", ".join(f'"{code}"' for code in languages.LANGUAGES) + ", or null"),
+    "language": ((None, *LANGUAGES), ", ".join(f'"{code}"' for code in LANGUAGES) + ", or null"),
     "variant": (("en-US", "en-GB"), '"en-US" or "en-GB"'),
     "mode": ((None, "standard", "specification"), '"standard" or "specification"'),
-    "profile": (tuple(PROFILE_LIMITS), '"standard" or "strict"'),
+    "profile": (PROFILES, '"standard" or "strict"'),
     "bold_in_sentence": (("error", "warning", "off"), '"error", "warning", or "off"'),
     "heading_case": (("sentence", "title", "any"), '"sentence", "title", or "any"'),
 }

@@ -4,20 +4,10 @@ from __future__ import annotations
 
 import re
 
-import languages
+from ctw.languages import ALL
 from ctw.lint.page import Page
 
-SIGNAL_WORDS = {"WARNING", "CAUTION", "DANGER", "NOTE", "IMPORTANT", "NOTICE", "TIP"} | languages.SIGNAL_WORDS_ES | languages.SIGNAL_WORDS_DE
-UI_BEFORE = re.compile(
-    r"(?:\b(?:click|double-click|right-click|select|tap|press|choose|open|enter|type|clear|check|uncheck|expand|"
-    r"collapse|go\s+to|in|on|from|under|the|and|or|label|labeled|named|called)|>|,)\s*$",
-    re.IGNORECASE,
-)
-UI_AFTER = re.compile(
-    r"^\s*(?:button|tab|menu|field|option|page|dialog|box|window|link|icon|panel|pane|list|setting|column|"
-    r"section|toggle|switch|check\s+box|key|area|view|screen)\b",
-    re.IGNORECASE,
-)
+SIGNAL_WORDS = frozenset().union(*(language.lint.signal_words for language in ALL))
 
 
 def check_bold(page: Page) -> None:
@@ -38,11 +28,8 @@ def check_bold(page: Page) -> None:
                 continue
             before = segment[max(0, match.start() - 30) : match.start()]
             after = segment[match.end() : match.end() + 20]
-            if page.language == "es" and languages.UI_BEFORE_ES.search(before):
-                continue
-            if page.language == "de" and (languages.UI_BEFORE_DE.search(before) or languages.UI_AFTER_DE.match(after)):
-                continue
-            if UI_BEFORE.search(before) or UI_AFTER.match(after):
+            language = page.language.lint
+            if any(regex.search(before) for regex in language.ui_before) or any(regex.match(after) for regex in language.ui_after):
                 continue
             start = block.content_start + match.start()
             page.add(
@@ -56,6 +43,7 @@ def check_bold(page: Page) -> None:
 
 
 def check_characters(page: Page) -> None:
+    language = page.language.lint
     text = page.doc.length
     headings = [(b.start, b.end) for b in page.blocks if b.kind == "heading"]
 
@@ -75,8 +63,8 @@ def check_characters(page: Page) -> None:
         page.add("warning", "SLP-07", match.start(), match.end(), "Question in the text", "Write the answer as a statement.")
     for match in re.finditer("—|(?<=\\s)--(?=\\s)", text):
         page.add("warning", "SLP-11", match.start(), match.end(), "Em dash", "Use a period, a colon, or parentheses.")
-    if page.language == "de":  # "10–20" is a range. A dash with spaces divides a sentence.
-        for match in re.finditer(r"(?<=[^\s|])\s–\s(?=[^\s|])", text):
+    if language.sentence_dash:
+        for match in language.sentence_dash.finditer(text):
             page.add("warning", "SLP-11", match.start(), match.end(), "Dash in a sentence", "Use a period, a colon, or parentheses.")
     for match in re.finditer("\\.\\.\\.|…", text):
         page.add("warning", "SLP-11", match.start(), match.end(), "Ellipsis", "Delete it. Give the full information.")
@@ -88,11 +76,11 @@ def check_characters(page: Page) -> None:
     lines_with_curly: set[int] = set()
     for match in re.finditer("[“”‘’]", page.doc.base):
         line = page.doc.line_of(match.start())
-        if page.language == "de" and "„" in page.doc.base[page.doc.line_starts[line - 1] : match.start()] and match.group(0) == "“":
-            continue  # „A“ is correct in German.
+        if language.closing_quote_after:
+            opening, closing = language.closing_quote_after
+            if match.group(0) == closing and opening in page.doc.base[page.doc.line_starts[line - 1] : match.start()]:
+                continue  # „A“ is correct in German.
         if line in lines_with_curly:
             continue
         lines_with_curly.add(line)
-        page.add("warning", "SLP-19", match.start(), match.end(), "Curly quotation mark or apostrophe",
-                 {"es": "Use « » or straight quotation marks.", "de": "Use „ “ or straight quotation marks."}.get(
-                     page.language, "Use straight quotation marks."))
+        page.add("warning", "SLP-19", match.start(), match.end(), "Curly quotation mark or apostrophe", language.quotation_advice)

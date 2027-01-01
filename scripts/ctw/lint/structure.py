@@ -4,27 +4,16 @@ from __future__ import annotations
 
 import re
 
-import languages
 from ctw.lint.page import Page
-from ctw.lint.sentences import RISK_RE, limits
+from ctw.lint.sentences import RISK_RE
 from ctw.markdown import FOOTNOTE_DEFINITION, QUOTE_PREFIX_RE, TABLE_SEPARATOR_RE, Block
 from ctw.wordcount import count_words, strip_references
-
-# AID-01: a terms section must not come before the answer or the key facts.
-TERMS_HEADING = re.compile(r"^(?:\d+(?:\.\d+)*\.?\s+)?(?:terms|glossary|abbreviations|definitions)\b", re.IGNORECASE)
-ANSWER_HEADING = re.compile(
-    r"^\s*(?:\d+(?:\.\d+)*\.?\s+)?(?:answer|summary|key facts|result|results|findings|conclusion)\b", re.IGNORECASE
-)
-SMALL_WORDS = set(
-    "a an and as at but by for from if in into nor of on or per the to vs via with without".split()
-)
 
 
 def check_headings(page: Page) -> None:
     headings = [b for b in page.blocks if b.kind == "heading" and not b.quoted]
     level_one = [h for h in headings if h.level == 1]
-    terms_heading = {"es": languages.TERMS_HEADING_ES, "de": languages.TERMS_HEADING_DE}.get(page.language, TERMS_HEADING)
-    answer_heading = {"es": languages.ANSWER_HEADING_ES, "de": languages.ANSWER_HEADING_DE}.get(page.language, ANSWER_HEADING)
+    language = page.language.lint
     for heading in level_one[1:]:
         page.add("warning", "SLP-20", heading.start, heading.end, "More than one level-1 heading", "Use one title.")
     previous = 0
@@ -42,8 +31,8 @@ def check_headings(page: Page) -> None:
         previous = heading.level
         if (
             heading.level >= 2
-            and terms_heading.search(text)
-            and any(answer_heading.search(page.doc.text[h.content_start : h.end]) for h in headings if h.start > heading.start)
+            and language.terms_heading.search(text)
+            and any(language.answer_heading.search(page.doc.text[h.content_start : h.end]) for h in headings if h.start > heading.start)
         ):
             page.add(
                 "warning",
@@ -64,7 +53,7 @@ def check_headings(page: Page) -> None:
                 "Question as a heading outside an FAQ",
                 "Use a noun phrase or a verb phrase.",
             )
-        if page.config.get("heading_case") == "sentence" and is_title_case(text, page.language):
+        if page.config.get("heading_case") == "sentence" and language.is_title_case(text):
             page.add(
                 "warning",
                 "SLP-19",
@@ -73,22 +62,6 @@ def check_headings(page: Page) -> None:
                 "Heading in title case",
                 "Use sentence case, unless the project uses title case.",
             )
-
-
-def is_title_case(text: str, language: str = "en") -> bool:
-    clean = re.sub(r"`[^`]*`|\[[^\]]*\]\([^)]*\)|\([^)]*\)", " ", text)
-    if language == "de":  # All nouns have a capital letter. A capital article or preposition in the heading shows title case.
-        return any(
-            word[:1].isupper() and not word.isupper() and word.lower() in languages.SMALL_WORDS_DE
-            for word in re.findall(r"(?<=[^\W\d_]\s)[^\W\d_]+", clean)
-        )
-    small_words = languages.SMALL_WORDS_ES if language == "es" else SMALL_WORDS
-    words = [w.strip(".,:;!?\"'*") for w in clean.split()]
-    words = [w for w in words if w and w[0].isalpha()]
-    significant = [w for w in words[1:] if w.lower() not in small_words and not w.isupper()]
-    if len(significant) < 2:
-        return False
-    return all(w[0].isupper() for w in significant)
 
 
 def check_lists(page: Page) -> None:
@@ -138,15 +111,13 @@ def check_list_item(page: Page, item: Block) -> None:
     content = page.doc.text[item.content_start : item.end]
     # The length view replaces inline code with "X", so an item that ends with code is not reported.
     stripped = page.doc.length[item.content_start : item.end].rstrip()
-    bad_end = {"es": r"(,|;|\by|\bo)$", "de": r"(,|;|\bund|\boder)$"}.get(page.language, r"(,|;|\band|\bor)$")
-    if re.search(bad_end, stripped):
+    if page.language.lint.list_item_end.search(stripped):
         page.add(
             "warning",
             "LST-03",
             item.start,
             item.end,
-            "List item ends with a comma, a semicolon, or a conjunction" if page.language != "en"
-            else "List item ends with a comma, a semicolon, \"and\", or \"or\"",
+            page.language.lint.list_item_end_message,
             "Remove it. End an item with a period only if it is a full sentence.",
         )
     if re.match(r"\*\*[^*\n]+?:\*\*|\*\*[^*\n]+?\*\*\s*:", content.strip()):
@@ -178,7 +149,7 @@ def check_footnotes(page: Page) -> None:
 
 def check_tables(page: Page) -> None:
     """TBL-01: long table cells. SLP-19: more than one bold value in a table row."""
-    limit = limits(page.config.get("profile", "standard"), page.language)[1]
+    limit = page.limits[1]
     for block in page.blocks:
         if block.kind != "table":
             continue
