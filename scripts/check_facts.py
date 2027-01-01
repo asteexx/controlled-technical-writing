@@ -46,6 +46,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import languages  # noqa: E402
+from ctw.markdown import fenced_lines, fences  # noqa: E402
 from lint_text import UsageError, find_config, load_config  # noqa: E402
 
 LEDGER_KINDS = {"number", "name", "version", "date", "owner", "decision", "other"}
@@ -180,7 +181,6 @@ STOPWORDS_DE = set(
     erste ersten zweite dritte letzte neue neuen neuer neues zwei drei""".split()
 )
 
-FENCE_RE = re.compile(r"^(\s*(?:>\s*)*)(`{3,}|~{3,})\s*([\w-]*)")
 QUOTE_PREFIX_RE = re.compile(r"^(\s*>\s?)+")
 HEADING_RE = re.compile(r"^\s{0,3}#{1,6}\s")
 LIST_MARKER_RE = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+(?:\[[ xX]\]\s+)?")
@@ -267,28 +267,19 @@ class Text:
         self.language = language or languages.detect_language(text)
         self.code_lines: list[tuple[int, str]] = []
         prose_lines = []
-        fence = None
-        language = ""
-        for number, line in enumerate(text.split("\n"), start=1):
-            match = FENCE_RE.match(line)
-            if fence is None and match:
-                fence = match.group(2)[0] * 3
-                language = match.group(3).lower()
-                prose_lines.append("")
-                continue
-            if fence is not None:
-                if match and match.group(2).startswith(fence) and not match.group(3):
-                    fence = None
-                    prose_lines.append("")
-                    continue
+        lines = text.split("\n")
+        code = fenced_lines(lines)
+        # The fences and the lines of a diagram are not facts.
+        skipped = {index for fence in fences(lines) for index in (fence.first, fence.last)}
+        for fence in fences(lines):
+            if fence.info == "mermaid":
+                skipped.update(range(fence.first, len(lines) if fence.last is None else fence.last))
+        for index, line in enumerate(lines):
+            if index in code:
                 body = QUOTE_PREFIX_RE.sub("", line).strip()
-                if language == "mermaid":
-                    prose_lines.append("")
-                elif body and re.search(r"[A-Za-z0-9]", body) and not re.match(r"(#|//|--\s)", body):
-                    self.code_lines.append((number, body))
-                    prose_lines.append("")
-                else:
-                    prose_lines.append("")
+                if index not in skipped and re.search(r"[A-Za-z0-9]", body) and not re.match(r"(#|//|--\s)", body):
+                    self.code_lines.append((index + 1, body))
+                prose_lines.append("")
                 continue
             line = QUOTE_PREFIX_RE.sub(lambda m: " " * len(m.group(0)), line)
             prose_lines.append(LIST_MARKER_RE.sub(lambda m: " " * len(m.group(0)), line))

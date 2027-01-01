@@ -10,7 +10,13 @@ Only the Python standard library is necessary.
 from __future__ import annotations
 
 import re
+import sys
 import unicodedata
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from ctw.markdown import fences  # noqa: E402
 
 LANGUAGES = ("en", "es", "de")
 LANGUAGE_NAMES = {"en": "English", "es": "Spanish", "de": "German"}
@@ -43,8 +49,11 @@ def strip_accents(text: str) -> str:
 
 
 def _without_code(text: str) -> str:
-    text = re.sub(r"^(\s*(?:>\s*)*)(`{3,}|~{3,}).*?^\1?\2\s*$", " ", text, flags=re.S | re.M)
-    return re.sub(r"`[^`\n]*`", " ", text)
+    lines = text.split("\n")
+    for fence in reversed(fences(lines)):
+        if fence.last is not None:
+            lines[fence.first : fence.last + 1] = [" "]
+    return re.sub(r"`[^`\n]*`", " ", "\n".join(lines))
 
 
 def language_marker(text: str) -> str | None:
@@ -285,8 +294,20 @@ def normalize_numbers(text: str) -> str:
 
 def outside_code(change, text: str) -> str:
     """Apply a function to the text outside code. Code blocks and inline code stay as they are."""
-    parts = re.split(r"(^[ \t>]*```.*?^[ \t>]*```[ \t]*$|`[^`\n]+`)", text, flags=re.S | re.M)
-    return "".join(part if index % 2 else change(part) for index, part in enumerate(parts))
+
+    def prose(lines: list[str]) -> str:
+        parts = re.split(r"(`[^`\n]+`)", "\n".join(lines))
+        return "".join(part if index % 2 else change(part) for index, part in enumerate(parts))
+
+    lines = text.split("\n")
+    result, position = [], 0
+    for fence in fences(lines):
+        if fence.last is not None:
+            result += [prose(lines[position : fence.first])] if fence.first > position else []
+            result += lines[fence.first : fence.last + 1]
+            position = fence.last + 1
+    result += [prose(lines[position:])] if position < len(lines) else []
+    return "\n".join(result)
 
 
 def normalize_prose_numbers(text: str) -> str:

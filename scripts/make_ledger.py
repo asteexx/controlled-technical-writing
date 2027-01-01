@@ -31,6 +31,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from ctw.markdown import fenced_lines  # noqa: E402
 from check_facts import Text, extract_tokens, read  # noqa: E402
 from lint_text import UsageError, find_config, load_config  # noqa: E402
 
@@ -45,13 +46,10 @@ MIN_WORDS_OF_TEXT_LINE = 4
 def text_lines(lines: list[str]) -> set[int]:
     """Return the numbers (from 1) of the lines with running text: not headings, code, or table separators."""
     numbers = set()
-    in_code = False
+    code = fenced_lines(lines)
     for number, line in enumerate(lines, start=1):
         stripped = line.strip()
-        if stripped.startswith(("```", "~~~")):
-            in_code = not in_code
-            continue
-        if in_code or not stripped or stripped.startswith("#") or set(stripped) <= set("|-: "):
+        if number - 1 in code or not stripped or stripped.startswith("#") or set(stripped) <= set("|-: "):
             continue
         if len(re.findall(r"\w+", stripped)) >= MIN_WORDS_OF_TEXT_LINE:
             numbers.add(number)

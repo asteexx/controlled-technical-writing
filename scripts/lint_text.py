@@ -62,6 +62,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import languages  # noqa: E402
+from ctw.markdown import fenced_lines, fences  # noqa: E402
 
 SKILL_DIR = Path(__file__).resolve().parent.parent
 LEXICON_DIR = SKILL_DIR / "lexicons"
@@ -145,8 +146,6 @@ TABLE_RE = re.compile(r"^\s*\|")
 TABLE_SEPARATOR_RE = re.compile(r"^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$")
 QUOTE_PREFIX_RE = re.compile(r"^(\s*>\s?)+")
 FOOTNOTE_DEFINITION = r"^(?:\s*>\s?)*\s{0,3}\[\^([^\]\s]+)\]:.*$"
-FENCE_RE = re.compile(r"^(\s*(?:>\s*)*)(`{3,}|~{3,})")
-FENCE_INFO_RE = re.compile(r"^(\s*(?:>\s*)*)(`{3,}|~{3,})\s*([\w-]*)")
 IGNORE_START_RE = re.compile(r"<!--\s*ctw-ignore-start\s*-->")
 IGNORE_END_RE = re.compile(r"<!--\s*ctw-ignore-end\s*-->")
 
@@ -579,21 +578,12 @@ class Document:
 
     def _mask_fences(self, chars: list[str]) -> None:
         lines = self.text.split("\n")
-        fence = None
-        opened = 0
-        for number, line in enumerate(lines):
-            start = self.line_starts[number]
-            match = FENCE_RE.match(line)
-            if fence is None and match:
-                fence = match.group(2)[0] * 3
-                opened = start + len(match.group(1))
-                blank(chars, start, start + len(line))
-            elif fence is not None:
-                blank(chars, start, start + len(line))
-                if match and match.group(2).startswith(fence):
-                    fence = None
-        if fence is not None:
-            self.unclosed.append(("fence", opened))
+        for index in fenced_lines(lines):
+            blank(chars, self.line_starts[index], self.line_starts[index] + len(lines[index]))
+        for fence in fences(lines):
+            if fence.last is None:
+                line = lines[fence.first]
+                self.unclosed.append(("fence", self.line_starts[fence.first] + len(line) - len(line.lstrip(" \t>"))))
 
     def _mask_comments(self, chars: list[str], text: str) -> None:
         """Blank the ignored spans and the HTML comments. A marker inside inline code is not a marker."""
@@ -1758,30 +1748,18 @@ class Linter:
 
     def _mermaid_blocks(self) -> list[tuple[int, list[tuple[int, str]]]]:
         """Each Mermaid block: the offset of the opening fence, and (offset, text) for each line."""
-        ignored = self.doc.ignore_spans
+        lines = self.doc.text.split("\n")
         blocks = []
-        fence = None
-        current: list[tuple[int, str]] = []
-        start = 0
-        mermaid = False
-        for number, line in enumerate(self.doc.text.split("\n")):
-            offset = self.doc.line_starts[number]
-            match = FENCE_INFO_RE.match(line)
-            if fence is None:
-                if match:
-                    fence = match.group(2)[0] * 3
-                    mermaid = match.group(3).lower() == "mermaid"
-                    start = offset
-                    current = []
+        for fence in fences(lines):
+            start = self.doc.line_starts[fence.first]
+            if fence.info != "mermaid" or fence.last is None or any(a <= start < b for a, b in self.doc.ignore_spans):
                 continue
-            if match and match.group(2).startswith(fence) and not match.group(3):
-                if mermaid and not any(a <= start < b for a, b in ignored):
-                    blocks.append((start, current))
-                fence = None
-                continue
-            prefix = QUOTE_PREFIX_RE.match(line)
-            cut = prefix.end() if prefix else 0
-            current.append((offset + cut, line[cut:]))
+            current = []
+            for index in range(fence.first + 1, fence.last):
+                prefix = QUOTE_PREFIX_RE.match(lines[index])
+                cut = prefix.end() if prefix else 0
+                current.append((self.doc.line_starts[index] + cut, lines[index][cut:]))
+            blocks.append((start, current))
         return blocks
 
     def _check_mermaid(self) -> None:

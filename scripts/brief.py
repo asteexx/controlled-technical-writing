@@ -40,6 +40,10 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from ctw.markdown import fenced_lines  # noqa: E402
+
 SKILL_DIR = Path(__file__).resolve().parent.parent
 HEADING_RE = re.compile(r"^(#{1,6})\s+(.+?)\s*$")
 LIMIT = 24_000
@@ -91,11 +95,9 @@ def file_lines(relative: str) -> tuple[str, ...]:
 def sections(relative: str) -> tuple[tuple[int, str, int, int], ...]:
     """Each heading of a file: (level, text, first line, end line). Headings in code fences do not count."""
     lines = file_lines(relative)
-    found, fence = [], False
+    found, code = [], fenced_lines(lines)
     for number, line in enumerate(lines):
-        if re.match(r"^\s*(```|~~~)", line):
-            fence = not fence
-        match = None if fence else HEADING_RE.match(line)
+        match = None if number in code else HEADING_RE.match(line)
         if match:
             found.append([len(match.group(1)), match.group(2), number, len(lines)])
     for index, item in enumerate(found):
