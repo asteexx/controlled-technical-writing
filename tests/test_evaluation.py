@@ -85,6 +85,17 @@ class AuditTranscriptTest(unittest.TestCase):
         self.assertTrue(report["ran_linter"])
         self.assertFalse(report["opened_skill"])
 
+    def test_audit_knows_each_command_of_the_skill(self) -> None:
+        """The setup scripts are not for a writer."""
+        commands = {path.name for path in (Path(__file__).resolve().parent.parent / "scripts").glob("*.py")}
+        not_for_writers = {"install.py", "init_project.py", "build_references.py", "languages.py"}
+        self.assertEqual(commands - not_for_writers, set(audit_transcript.SCRIPTS))
+
+    def test_baseline_that_drew_a_diagram(self) -> None:
+        records = [TASK, assistant(("Bash", {"command": "python ~/tools/draw_flow.py spec.json --output out/flow"}))]
+        code, report = self.run_audit(records, "--expect", "baseline")
+        self.assertEqual((1, ["draw_flow.py"]), (code, report["scripts"]))
+
     def test_combined_check_counts_as_the_linter(self) -> None:
         records = [TASK, assistant(("Bash", {"command": f"python {HOST_SKILL_DIR}/scripts/check.py out/task-01.md"}))]
         _, report = self.run_audit(records)

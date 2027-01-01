@@ -52,7 +52,8 @@ import sys
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
-SCRIPTS = ("lint_text.py", "check.py", "brief.py", "check_facts.py", "make_ledger.py", "check_consistency.py", "check_graph.py")
+SCRIPTS = ("lint_text.py", "check.py", "brief.py", "check_facts.py", "make_ledger.py", "check_consistency.py", "check_graph.py",
+           "draw_flow.py")
 LINTERS = ("lint_text.py", "check.py")  # check.py runs lint_text.py
 SHELL_TOOLS = {"bash", "powershell", "shell", "run_in_terminal"}
 SKILL_PARTS = ("SKILL.md", "references/", "assets/", "lexicons/")
