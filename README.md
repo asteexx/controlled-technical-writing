@@ -304,9 +304,10 @@ A new check script, or a new check of a script, gets a bad sample and a good sam
 
 1. Write the module `scripts/ctw/languages/<language>.py`. Use `spanish.py` as the example. `base.py` describes each field. If a field is missing, Python stops with an error.
 2. Add the language to `ALL` in `scripts/ctw/languages/registry.py`.
-3. Add the word lists in `lexicons/<code>/` and the rules in `references/<code>/rules.md`.
-4. Generate the word tables with `python scripts/build_references.py`.
-5. Add tests. Use `tests/test_spanish.py` as the example.
+3. Add the word lists in `lexicons/<code>/`. The lists of `abbreviations.json` have the IDs `<code>_known_abbreviations` and `<code>_not_abbreviations`.
+4. Add the rules in `references/<code>/rules.md`. `brief.py` prints the section "Rules for <name> documents".
+5. Generate the word tables with `python scripts/build_references.py`.
+6. Add tests. Use `tests/test_spanish.py` as the example.
 
 No other module in `scripts/` has a branch for one language. `tests/test_languages.py` checks this.
 

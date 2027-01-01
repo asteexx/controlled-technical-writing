@@ -298,6 +298,7 @@ def key_arrows(graph: Graph, chosen: list[str], ids: EventIds) -> list[dict]:
     arrows.sort(key=lambda r: (ids.sort_key(r["from"]), ids.sort_key(r["to"])))
     return arrows
 
+
 def mermaid_draft(key: dict, labels: dict[str, str]) -> list[str]:
     """A draft of the main diagram. The writer shortens the labels."""
     lines = ["flowchart TD", "    %% dependencies"]

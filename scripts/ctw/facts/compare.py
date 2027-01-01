@@ -245,6 +245,7 @@ def lost_statement_findings(c: Comparison) -> list[Finding]:
             )
     return findings
 
+
 def same_language(sources: list[tuple[str, str]], output: tuple[str, str], language: str | None = None) -> bool:
     """False if a source and the output have different languages."""
     target = language or detect_language(output[1])

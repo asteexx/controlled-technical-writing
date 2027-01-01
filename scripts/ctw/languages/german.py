@@ -191,6 +191,7 @@ def has_second_action(command: str, address: str | None) -> bool:
         return len(parts) > 1 and all(part and is_german_infinitive(part[-1]) for part in parts[-2:])
     return False
 
+
 SMALL_WORDS = frozenset(
     """ab als am an auf aus bei beim bis das dem den der des die durch ein eine einem einen einer für gegen im in ist mit nach oder
     ohne seit über um und unter vom von vor wie zu zum zur""".split()

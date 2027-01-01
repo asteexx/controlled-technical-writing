@@ -16,7 +16,7 @@ Team:").
 All findings are warnings. The writer examines each finding and reports a real inconsistency to the
 author. Do not correct a number of the source without a source for the correct number.
 
-Exit codes: 0 = the check ran, 2 = incorrect command or file.
+Exit codes: 0 = the check ran, 2 = incorrect command, file, or configuration.
 Only the Python standard library is necessary.
 """
 

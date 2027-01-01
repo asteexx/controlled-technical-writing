@@ -6,14 +6,15 @@ Corrections of the scripts, and a new structure of their code. The rules and the
 
 Corrected:
 
-- All scripts read code blocks by the rules of CommonMark. Before, an example with a code block in a code block gave false findings in the linter, and the fact check ignored the text after it.
+- All scripts find code blocks with the same rules, those of CommonMark. Before, an example with a code block in a code block gave false findings in the linter, and the fact check ignored the text after it.
 - A line that starts with text between three backticks is not the start of a code block.
+- If a code fence is not closed before the next fence, the linter names both lines (GEN-02). Before, it named the last fence of the file.
 - `scripts/make_ledger.py` makes no records for the lines of a diagram in a quotation. It creates the folder of the output file.
 - `scripts/check_graph.py` finds diagrams in a quotation and diagrams with front matter. Before, it reported that the document has no flowchart.
 - `scripts/check_graph.py` and `scripts/make_ledger.py` write UTF-8 to each console. Before, they stopped on a Windows console with a different encoding.
 - `scripts/check.py` names the file of a finding in a source or in the ledger. Before, its line looked like a line of the document.
 - `scripts/check_consistency.py` uses the language of the project configuration.
-- A value of the wrong type in `.controlled-writing.json` gives a message and exit code 2. Before, some values gave a Python error, and the scripts ignored others.
+- An incorrect value in `.controlled-writing.json` gives a message and exit code 2, also in a word list of the project. Before, some values gave a Python error, and the scripts ignored others.
 - `scripts/build_references.py` writes the word tables with Python 3.9.
 - `evaluation/audit_transcript.py` counts `scripts/draw_flow.py` as a script of the skill.
 
@@ -30,7 +31,10 @@ Evidence:
 
 Size: SKILL.md 258 lines (193 not empty), 27,670 bytes. Description: 845 characters.
 
-Known limit: the correction for Windows consoles ran only with a simulated encoding on macOS.
+Known limits:
+
+- The correction for Windows consoles ran only with a simulated encoding on macOS.
+- The scripts do not find a code fence on the same line as a list marker. Version 1.2.0 has the same limit.
 
 ## 1.2.0, 2027-01-01
 
