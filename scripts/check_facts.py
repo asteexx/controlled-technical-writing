@@ -46,9 +46,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import languages  # noqa: E402
+from ctw.config import find_config, load_config  # noqa: E402
 from ctw.console import UsageError, read_text, use_utf8_output  # noqa: E402
 from ctw.markdown import QUOTE_PREFIX_RE, fenced_lines, fences  # noqa: E402
-from lint_text import find_config, load_config  # noqa: E402
 
 LEDGER_KINDS = {"number", "name", "version", "date", "owner", "decision", "other"}
 LEDGER_STATUSES = {"used", "omitted", "calculated"}

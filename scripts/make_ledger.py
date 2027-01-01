@@ -31,10 +31,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from ctw.config import find_config, load_config  # noqa: E402
 from ctw.console import UsageError, read_text, use_utf8_output  # noqa: E402
 from ctw.markdown import fenced_lines  # noqa: E402
 from check_facts import Text, extract_tokens  # noqa: E402
-from lint_text import find_config, load_config  # noqa: E402
 
 KIND_ORDER = ["date", "version", "number", "identifier", "code", "url", "name"]
 LEDGER_KIND = {"date": "date", "version": "version", "number": "number", "identifier": "other",

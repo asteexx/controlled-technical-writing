@@ -81,6 +81,12 @@ def detect_language(text: str) -> str:
     return best if hits >= MIN_HITS and hits > 2 * english else "en"
 
 
+def document_language(text: str, option: str | None = None, configured: str | None = None) -> str:
+    """The language of a document. The first that is present decides: the option of the command, the marker of the
+    document, the key "language" of the project configuration, the words of the text."""
+    return option or language_marker(text) or configured or detect_language(text)
+
+
 # --------------------------------------------------------------------------------------------
 # Spanish word forms
 # --------------------------------------------------------------------------------------------

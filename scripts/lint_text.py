@@ -62,38 +62,20 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import languages  # noqa: E402
+from ctw.config import CONFIG_NAME, DEFAULT_CONFIG, PROFILE_LIMITS, find_config, load_config  # noqa: E402, F401
 from ctw.console import UsageError, use_utf8_output  # noqa: E402
 from ctw.markdown import QUOTE_PREFIX_RE, fenced_lines, fences  # noqa: E402
 from ctw.mermaid import mermaid_blocks  # noqa: E402
 
 SKILL_DIR = Path(__file__).resolve().parent.parent
 LEXICON_DIR = SKILL_DIR / "lexicons"
-CONFIG_NAME = ".controlled-writing.json"
 WORD_LIST_FILES = ["words.json", "grammar.json", "slop.json"]
-# Maximum words per sentence: (instruction or risk notice, information text or note).
-PROFILE_LIMITS = {"standard": (25, 30), "strict": (20, 25)}
 # Spanish needs more words for the same content. On six pages of the Kubernetes and MDN documentation, the mean
 # sentence has 18.1 words in Spanish and 16.4 in English (factor 1.1). These limits stop the same share of sentences.
 PROFILE_LIMITS_ES = {"standard": (28, 33), "strict": (22, 28)}
 # German uses the English limits. On 15 pages of the Kubernetes documentation, the mean sentence has 14.9 words in German
 # and 15.0 in English, and 9 % and 11 % of the sentences have more than 25 words.
 SEVERITY_LETTER = {"error": "E", "warning": "W"}
-
-DEFAULT_CONFIG = {
-    "language": None,
-    "variant": "en-US",
-    "mode": None,
-    "profile": "standard",
-    "permitted_abbreviations": None,
-    "extra_abbreviations": [],
-    "identifier_pattern": None,
-    "forbidden_synonyms": {},
-    "lists": [],
-    "disable": [],
-    "bold_in_sentence": "warning",
-    "heading_case": "sentence",
-    "exclude": [],
-}
 
 IMPERATIVE_VERBS = set(
     """add adjust allow apply assign attach back build calculate call cancel change check choose clean clear click
@@ -247,53 +229,6 @@ class Block:
 # --------------------------------------------------------------------------------------------
 # Configuration and word lists
 # --------------------------------------------------------------------------------------------
-
-
-def find_config(start: Path) -> Path | None:
-    directory = start if start.is_dir() else start.parent
-    for candidate in [directory, *directory.parents]:
-        path = candidate / CONFIG_NAME
-        if path.is_file():
-            return path
-        if (candidate / ".git").exists():
-            return None
-    return None
-
-
-def load_config(path: Path | None) -> dict:
-    config = dict(DEFAULT_CONFIG)
-    if path is None:
-        return config
-    try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
-        raise UsageError(f"cannot read configuration {path}: {exc}") from exc
-    if not isinstance(data, dict):
-        raise UsageError(f"configuration {path} must be a JSON object")
-    unknown = set(data) - set(DEFAULT_CONFIG)
-    if unknown:
-        raise UsageError(f"configuration {path} has unknown keys: {', '.join(sorted(unknown))}")
-    config.update(data)
-    if config["language"] not in (None, *languages.LANGUAGES):
-        raise UsageError("configuration: \"language\" must be \"en\", \"es\", \"de\", or null")
-    if config["variant"] not in ("en-US", "en-GB"):
-        raise UsageError("configuration: \"variant\" must be \"en-US\" or \"en-GB\"")
-    if config["mode"] not in (None, "standard", "specification"):
-        raise UsageError("configuration: \"mode\" must be \"standard\" or \"specification\"")
-    if config["profile"] not in PROFILE_LIMITS:
-        raise UsageError("configuration: \"profile\" must be \"standard\" or \"strict\"")
-    if config["bold_in_sentence"] not in ("error", "warning", "off"):
-        raise UsageError("configuration: \"bold_in_sentence\" must be \"error\", \"warning\", or \"off\"")
-    if config["heading_case"] not in ("sentence", "title", "any"):
-        raise UsageError("configuration: \"heading_case\" must be \"sentence\", \"title\", or \"any\"")
-    if not isinstance(config["exclude"], list) or not all(isinstance(p, str) for p in config["exclude"]):
-        raise UsageError("configuration: \"exclude\" must be a list of glob patterns")
-    if config["identifier_pattern"]:
-        try:
-            re.compile(config["identifier_pattern"])
-        except re.error as exc:
-            raise UsageError(f"configuration: \"identifier_pattern\" does not compile: {exc}") from exc
-    return config
 
 
 def inflect(term: str, kind: str | None) -> set[str]:

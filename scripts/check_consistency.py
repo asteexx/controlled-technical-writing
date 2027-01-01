@@ -33,7 +33,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import languages  # noqa: E402
-from ctw.console import use_utf8_output  # noqa: E402
+from ctw.config import find_config, load_config  # noqa: E402
+from ctw.console import UsageError, use_utf8_output  # noqa: E402
 from lint_text import Document, TABLE_SEPARATOR_RE, parse_blocks  # noqa: E402
 
 NUMBER_WORDS = {
@@ -201,7 +202,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("files", nargs="+", type=Path)
     parser.add_argument("--format", choices=["text", "json"], default="text")
     parser.add_argument("--language", choices=["auto", *languages.LANGUAGES], default="auto",
-                        help="language of the files (default: the words of each file)")
+                        help="language of the files (default: the marker, the configuration, or the words of each file)")
     parser.add_argument("--same-file", action="store_true",
                         help="CON-02: also report a label with different numbers inside one file (more noise)")
     args = parser.parse_args(argv)
@@ -214,7 +215,12 @@ def main(argv: list[str] | None = None) -> int:
             return 2
         text = path.read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n")
         files.append((str(path), Document(text)))
-        language_of[str(path)] = args.language if args.language != "auto" else languages.detect_language(text)
+        try:
+            configured = load_config(find_config(path.resolve()))["language"]
+        except UsageError as exc:
+            print(f"check_consistency.py: {exc}", file=sys.stderr)
+            return 2
+        language_of[str(path)] = languages.document_language(text, None if args.language == "auto" else args.language, configured)
     findings = [f for name, doc in files for f in check_counts(name, doc, language_of[name])] + check_values(files, args.same_file)
     findings.sort(key=lambda f: (f.file, f.line, f.check))
     if args.format == "json":
