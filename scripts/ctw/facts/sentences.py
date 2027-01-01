@@ -6,10 +6,12 @@ import re
 from dataclasses import dataclass
 
 from ctw.facts.text import LIST_MARKER_RE, Text
-from ctw.languages import by_code
+from ctw.languages import ALL, by_code
 from ctw.markdown import QUOTE_PREFIX_RE, TABLE_SEPARATOR_RE
 
 HEADING_RE = re.compile(r"^\s{0,3}#{1,6}\s")
+CAPITALS = "".join(language.lint.capitals for language in ALL)
+SENTENCE_END_RE = re.compile(rf"(?<=[.!?])\s+(?=[{CAPITALS}¿¡«»„\"`(])")
 
 
 @dataclass
@@ -43,7 +45,7 @@ def split_sentences(text: Text) -> list[Sentence]:
         table_header = True
         line = LIST_MARKER_RE.sub("", line)
         line = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", line)
-        for part in re.split(r"(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑÄÖÜ¿¡«»„\"`(])", line):
+        for part in SENTENCE_END_RE.split(line):
             words = content_words(part)
             if words:
                 sentences.append(Sentence(number, part.strip(), words))

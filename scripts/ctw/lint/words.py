@@ -26,6 +26,14 @@ ROLE_RE = re.compile(
 
 def check_unclosed(page: Page) -> None:
     """GEN-02: a block that is not closed hides the rest of the file from the linter or from the reader."""
+    for offset, inside in page.doc.joined_fences:
+        line = page.doc.line_of(offset)
+        page.add(
+            "error", "GEN-02", offset, offset + len(page.doc.line_text(offset)),
+            f"The code fence on line {line} is not closed before the fence on line {page.doc.line_of(inside)}. "
+            "The linter did not check the text between them.",
+            "Close the code fence. For an example with a code block, use a longer fence around the example.",
+        )
     for kind, offset in page.doc.unclosed:
         line = page.doc.line_of(offset)
         end = offset + len(page.doc.line_text(offset))

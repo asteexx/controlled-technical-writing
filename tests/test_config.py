@@ -44,6 +44,19 @@ WRONG = [
     ({"lists": [{**WORDS, "entries": [{"pattern": "a"}]}]}, '"lists", list 1, entry 1: give "term", or "pattern" and "display"'),
     ({"lists": [{**WORDS, "severity": "high", "entries": []}]}, '"lists", list 1: "severity" must be "error", "warning", "review", or "allow"'),
     ({"lists": [{**WORDS, "entries": [{"term": "a", "severity": "high"}]}]}, '"lists", list 1, entry 1: "severity" must be'),
+    ({"lists": [{**WORDS, "entries": [], "modes": "standard"}]}, '"lists", list 1: "modes" must be a list with "standard" or "specification"'),
+    ({"lists": [{**WORDS, "entries": [], "modes": ["normal"]}]}, '"lists", list 1: "modes" must be a list with "standard" or "specification"'),
+    ({"lists": [{**WORDS, "entries": [], "profiles": "strict"}]}, '"lists", list 1: "profiles" must be a list with "standard" or "strict"'),
+    ({"lists": [{**WORDS, "rule": ["VOC-01"], "entries": []}]}, '"lists", list 1: "rule" must be a string'),
+    ({"lists": [{**WORDS, "entries": [{"term": 5}]}]}, '"lists", list 1, entry 1: "term" must be a string'),
+    ({"lists": [{**WORDS, "entries": [{"pattern": 5, "display": "b"}]}]}, '"lists", list 1, entry 1: "pattern" must be a string'),
+    ({"lists": [{**WORDS, "entries": [{"term": "a", "note": 5}]}]}, '"lists", list 1, entry 1: "note" must be a string'),
+    ({"lists": [{**WORDS, "entries": [{"term": "a", "except": "a 2000"}]}]}, '"lists", list 1, entry 1: "except" must be a list of strings'),
+    ({"lists": [{**WORDS, "entries": [{"term": "a", "replace": "x y"}]}]}, '"lists", list 1, entry 1: "replace" must be a list of strings'),
+    ({"lists": [{**WORDS, "entries": [{"term": "a", "replace": [1]}]}]}, '"lists", list 1, entry 1: "replace" must be a list of strings'),
+    ({"lists": [{**WORDS, "entries": [{"term": "a", "forms": 5}]}]}, '"lists", list 1, entry 1: "forms" must be a list of strings'),
+    ({"lists": [{**WORDS, "entries": [{"term": "a", "profiles": 5}]}]}, '"lists", list 1, entry 1: "profiles" must be a list with'),
+    ({"lists": [{**WORDS, "entries": [{"term": "a", "strict_severity": "high"}]}]}, '"lists", list 1, entry 1: "strict_severity" must be'),
     ({"exclude": "docs"}, '"exclude" must be a list of glob patterns'),
     ({"language": ["en"]}, '"language" must be "en", "es", "de", or null'),
     ({"profile": ["strict"]}, '"profile" must be "standard" or "strict"'),
@@ -83,9 +96,23 @@ class ConfigTest(unittest.TestCase):
 
     def test_correct_configurations(self) -> None:
         example = json.loads((SKILL_DIR / "assets" / "controlled-writing.example.json").read_text(encoding="utf-8"))
-        full = {"lists": [{**WORDS, "entries": [{"term": "a"}, {"pattern": "b+", "display": "b"}]}], "forbidden_synonyms": {"node": ["box"]}}
+        entry = {"term": "a", "note": None, "replace": None, "inflect": "verb", "forms": ["as"], "except": ["a 2000"], "profiles": ["strict"]}
+        words = {**WORDS, "modes": ["standard"], "profiles": ["standard", "strict"], "entries": [entry, {"pattern": "b+", "display": "b"}]}
+        full = {"lists": [words], "forbidden_synonyms": {"node": ["box"]}}
         for config in (DEFAULT_CONFIG, init_project.STARTER_CONFIG, example, full):
             self.assertEqual({**DEFAULT_CONFIG, **config}, load_config(self.write(config)))
+
+
+    def test_file_with_another_encoding(self) -> None:
+        """An editor on Windows can save the file as cp1252."""
+        document = self.root / "doc.md"
+        document.write_text("The restore takes 15 minutes.\n", encoding="utf-8")
+        self.path.write_bytes('{"extra_abbreviations": ["GRÖSSE"]}'.encode("cp1252"))
+        for command in (lint_text, check_consistency):
+            errors = io.StringIO()
+            with redirect_stdout(io.StringIO()), redirect_stderr(errors):
+                self.assertEqual(2, command.main([str(document)]))
+            self.assertIn(f"cannot read configuration {self.path.resolve()}", errors.getvalue())
 
 
 class LanguageOfTheConsistencyCheckTest(unittest.TestCase):

@@ -63,6 +63,23 @@ class ScriptsTest(unittest.TestCase):
         linter = Linter(Lexicon(DEFAULT_CONFIG), DEFAULT_CONFIG, "standard")
         self.assertEqual([], linter.run("test.md", NESTED))
 
+    def test_linter_reports_a_fence_that_the_next_fence_closes(self) -> None:
+        """The writer forgot a closing fence. A viewer shows the prose as code, and the linter cannot check it."""
+        text = "# A\n\nRun this command:\n\n```bash\nls\n\nThis text is not checked!\n\n```yaml\na: 1\n```\n\nThe end.\n"
+        linter = Linter(Lexicon(DEFAULT_CONFIG), DEFAULT_CONFIG, "standard")
+        for name, document in (("text", text), ("quotation", "".join(f"> {line}\n" for line in text.splitlines()))):
+            with self.subTest(name):
+                found = [(f.rule, f.severity, f.line) for f in linter.run("test.md", document)]
+                self.assertEqual([("GEN-02", "error", 5)], found)
+                self.assertIn("line 10", linter.run("test.md", document)[0].message)
+
+    def test_linter_accepts_marks_in_an_example(self) -> None:
+        """A longer fence, the other mark, and inline code in a code block are correct."""
+        linter = Linter(Lexicon(DEFAULT_CONFIG), DEFAULT_CONFIG, "standard")
+        for body in ("````markdown\n```bash\nls\n```\n````", "~~~markdown\n```bash\nls\n```\n~~~", "```text\n```x``` is code\n```"):
+            with self.subTest(body):
+                self.assertEqual([], linter.run("test.md", f"# A\n\nAn example:\n\n{body}\n\nThe end.\n"))
+
     def test_facts(self) -> None:
         text = Text(NESTED)
         found = {(token.kind, token.key) for token in extract_tokens(text, None)}

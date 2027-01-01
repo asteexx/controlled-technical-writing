@@ -62,6 +62,18 @@ def fenced_lines(lines: Sequence[str]) -> set[int]:
     }
 
 
+def opening_inside(lines: Sequence[str], fence: Fence) -> int | None:
+    """The index of the first line in a closed code block that looks like the opening fence of another block.
+
+    Then the writer probably forgot the closing fence. An example with a code block needs a longer fence."""
+    marks = FENCE_RE.match(lines[fence.first]).group(1)
+    for index in range(fence.first + 1, fence.last or fence.first):
+        match = FENCE_RE.match(lines[index])
+        if match and match.group(1)[0] == marks[0] and len(match.group(1)) >= len(marks) and "`" not in match.group(2):
+            return index
+    return None
+
+
 @dataclass
 class Block:
     kind: str  # paragraph, item, heading, table
@@ -105,6 +117,8 @@ class Document:
         base = list(text)
         # Blocks that are opened but not closed: (kind, offset of the opening). Kinds: fence, ignore, comment.
         self.unclosed: list[tuple[str, int]] = []
+        # Blocks that the closing fence of the next block closes: (offset of the opening, offset of the next opening).
+        self.joined_fences: list[tuple[int, int]] = []
         # Spans between ctw-ignore-start and ctw-ignore-end (or the end of the text).
         self.ignore_spans: list[tuple[int, int]] = []
         self._mask_front_matter(base)
@@ -184,10 +198,17 @@ class Document:
         lines = self.text.split("\n")
         for index in fenced_lines(lines):
             blank(chars, self.line_starts[index], self.line_starts[index] + len(lines[index]))
+
+        def offset_of(index: int) -> int:
+            return self.line_starts[index] + len(lines[index]) - len(lines[index].lstrip(" \t>"))
+
         for fence in fences(lines):
             if fence.last is None:
-                line = lines[fence.first]
-                self.unclosed.append(("fence", self.line_starts[fence.first] + len(line) - len(line.lstrip(" \t>"))))
+                self.unclosed.append(("fence", offset_of(fence.first)))
+                continue
+            inside = opening_inside(lines, fence)
+            if inside is not None:
+                self.joined_fences.append((offset_of(fence.first), offset_of(inside)))
 
     def _mask_comments(self, chars: list[str], text: str) -> None:
         """Blank the ignored spans and the HTML comments. A marker inside inline code is not a marker."""

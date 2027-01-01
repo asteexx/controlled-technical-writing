@@ -12,6 +12,7 @@ from ctw.languages import LANGUAGES
 
 CONFIG_NAME = ".controlled-writing.json"
 PROFILES = ("standard", "strict")
+MODES = ("standard", "specification")
 
 DEFAULT_CONFIG = {
     "language": None,
@@ -33,12 +34,16 @@ DEFAULT_CONFIG = {
 CHOICES = {
     "language": ((None, *LANGUAGES), ", ".join(f'"{code}"' for code in LANGUAGES) + ", or null"),
     "variant": (("en-US", "en-GB"), '"en-US" or "en-GB"'),
-    "mode": ((None, "standard", "specification"), '"standard" or "specification"'),
+    "mode": ((None, *MODES), '"standard" or "specification"'),
     "profile": (PROFILES, '"standard" or "strict"'),
     "bold_in_sentence": (("error", "warning", "off"), '"error", "warning", or "off"'),
     "heading_case": (("sentence", "title", "any"), '"sentence", "title", or "any"'),
 }
 SEVERITIES = (("error", "warning", "review", "allow"), '"error", "warning", "review", or "allow"')
+# The fields of an entry of a word list. "note", "inflect", "action", and "replace" can be null.
+TEXT_FIELDS = ("term", "pattern", "display", "note", "inflect", "action")
+TEXT_LIST_FIELDS = ("replace", "forms", "exclude_forms", "except")
+NULL_FIELDS = ("note", "inflect", "action", "replace")
 
 
 def find_config(start: Path) -> Path | None:
@@ -59,7 +64,7 @@ def load_config(path: Path | None) -> dict:
         return config
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise UsageError(f"cannot read configuration {path}: {exc}") from exc
     if not isinstance(data, dict):
         raise UsageError(f"configuration {path} must be a JSON object")
@@ -111,13 +116,35 @@ def word_list_problems(lists: object) -> Iterator[str]:
         missing = next((key for key in ("rule", "severity", "entries") if key not in item), None)
         if missing:
             yield f'{where}: the key "{missing}" is missing'
+        elif not isinstance(item["rule"], str):
+            yield f'{where}: "rule" must be a string'
         elif not isinstance(item["entries"], list):
             yield f'{where}: "entries" must be a list'
         else:
-            if item["severity"] not in SEVERITIES[0]:
-                yield f'{where}: "severity" must be {SEVERITIES[1]}'
+            yield from (f"{where}: {problem}" for problem in choice_problems(item))
             for index, entry in enumerate(item["entries"], start=1):
-                if not isinstance(entry, dict) or not ("term" in entry or {"pattern", "display"} <= set(entry)):
-                    yield f'{where}, entry {index}: give "term", or "pattern" and "display"'
-                elif entry.get("severity", "error") not in SEVERITIES[0]:
-                    yield f'{where}, entry {index}: "severity" must be {SEVERITIES[1]}'
+                yield from (f"{where}, entry {index}: {problem}" for problem in entry_problems(entry))
+
+
+def choice_problems(item: dict) -> Iterator[str]:
+    """The keys that a word list and its entries have in common. Each of them has a fixed set of values."""
+    for key in ("severity", "strict_severity"):
+        if key in item and item[key] not in SEVERITIES[0]:
+            yield f'"{key}" must be {SEVERITIES[1]}'
+    for key, values in (("modes", MODES), ("profiles", PROFILES)):
+        if key in item and not (is_text_list(item[key]) and set(item[key]) <= set(values)):
+            yield f'"{key}" must be a list with "{values[0]}" or "{values[1]}"'
+
+
+def entry_problems(entry: object) -> Iterator[str]:
+    if not isinstance(entry, dict) or not ("term" in entry or {"pattern", "display"} <= set(entry)):
+        yield 'give "term", or "pattern" and "display"'
+        return
+    yield from choice_problems(entry)
+    given = [key for key in entry if entry[key] is not None or key not in NULL_FIELDS]
+    for key in TEXT_FIELDS:
+        if key in given and not isinstance(entry[key], str):
+            yield f'"{key}" must be a string'
+    for key in TEXT_LIST_FIELDS:
+        if key in given and not is_text_list(entry[key]):
+            yield f'"{key}" must be a list of strings'

@@ -42,6 +42,18 @@ class RegistryTest(unittest.TestCase):
             self.assertEqual(set(), constants & (set(LANGUAGES) - {"en"}), path.name)
 
 
+    def test_scripts_have_no_letters_of_a_language(self) -> None:
+        """A pattern with "ÁÉÄÖ" works for the present languages only. The letters are in the module of the language."""
+        scripts = SKILL_DIR / "scripts"
+        for path in sorted(set(scripts.rglob("*.py")) - set((scripts / "ctw" / "languages").glob("*.py"))):
+            tree = ast.parse(path.read_text(encoding="utf-8"))
+            docstrings = {id(node.value) for node in ast.walk(tree) if isinstance(node, ast.Expr)}
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Constant) and isinstance(node.value, str) and id(node) not in docstrings:
+                    letters = {char for char in node.value if char.isalpha() and ord(char) > 127}
+                    self.assertEqual(set(), letters, f"{path.name}:{node.lineno}")
+
+
 class SignalWordTest(unittest.TestCase):
     def test_document_with_the_signal_word_of_another_language(self) -> None:
         """An English document can quote a label of a machine. The words of all languages start a risk notice: limit 25 words."""

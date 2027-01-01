@@ -43,8 +43,9 @@ def imported_modules(path: Path) -> set[str]:
             continue
         if isinstance(node, ast.Import):
             found |= {alias.name for alias in node.names}
-        elif isinstance(node, ast.ImportFrom) and node.module:
-            found.add(node.module)
+        elif isinstance(node, ast.ImportFrom):
+            # "from ctw import files" names the module after "import". The scripts have no relative imports.
+            found |= {f"ctw.{alias.name}" for alias in node.names} if node.module == "ctw" else {node.module or "." * node.level}
     return found
 
 

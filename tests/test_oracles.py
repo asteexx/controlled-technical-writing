@@ -287,6 +287,17 @@ class OracleTest(unittest.TestCase):
         lost = [(Path(item.get("file", "")).name, item["lines"]) for item in report[0]["warnings"] if item["rule"] == "lost-statement"]
         self.assertEqual([("one.md", [1]), ("two.md", [3])], lost)
 
+    def test_combined_check_shows_the_path_if_two_files_have_the_same_name(self) -> None:
+        """A rewrite often has the same file name as the old document."""
+        for folder, text in (("old", "One.\n\nThe server has 40 GB.\n"), ("new", "# A\n\nText.\n")):
+            (self.root / folder).mkdir()
+            (self.root / folder / "guide.md").write_text(text, encoding="utf-8")
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / "check.py"), "new/guide.md", "--source", "old/guide.md"],
+            capture_output=True, text=True, encoding="utf-8", cwd=self.root,
+        )
+        self.assertIn("(old/guide.md:3)", result.stdout)
+
     def test_event_after_the_goal_is_not_cut_off(self) -> None:
         """An event after the goal without an arrow from the goal is not an error."""
         code, report = self.run_script("check_graph", "--document", "graph-doc-after-goal.md", "--goal", "E04")

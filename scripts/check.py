@@ -30,7 +30,7 @@ import contextlib
 import io
 import json
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -121,22 +121,30 @@ def grouped(warnings: list[dict]) -> list[dict]:
     ]
 
 
-def places(item: dict, document: str, lines: list[int]) -> str:
+def file_labels(result: dict) -> dict[str, str]:
+    """The text before a line: nothing for the document, and the name of another file. If two files have the same name,
+    for example the document and its old version, the text is the path."""
+    files = {result["document"], *(item["file"] for item in result["errors"] + result["warnings"])}
+    names = Counter(Path(file).name for file in files)
+    labels = {file: f"{Path(file).name if names[Path(file).name] == 1 else file}:" for file in files}
+    return {**labels, result["document"]: ""}
+
+
+def places(item: dict, labels: dict[str, str], lines: list[int]) -> str:
     """The lines of the document: "3, 4". The lines of another file: "notes.md:3, notes.md:4"."""
-    name = "" if item["file"] == document else f"{Path(item['file']).name}:"
-    return ", ".join(f"{name}{line}" for line in lines)
+    return ", ".join(f"{labels[item['file']]}{line}" for line in lines)
 
 
 def text_report(results: list[dict]) -> str:
     out = []
     for result in results:
-        document = result["document"]
+        document, labels = result["document"], file_labels(result)
         out.append(f"== {Path(document).name}")
         for item in sorted(result["errors"], key=lambda i: (i["file"] != document, i["file"], i["line"])):
-            place = places(item, document, [item["line"]])
+            place = places(item, labels, [item["line"]])
             out.append(f"  E {place}: {item['rule']} {item['message']} | \"{item['match']}\" -> {item['suggestion']}")
         for item in grouped(result["warnings"]):
-            lines = ("lines " if item["file"] == document else "") + places(item, document, item["lines"])
+            lines = ("lines " if item["file"] == document else "") + places(item, labels, item["lines"])
             out.append(f"  W {item['rule']} {item['message']} | \"{item['match']}\" -> {item['suggestion']} ({lines})")
         if result["length"]:
             length = result["length"]
