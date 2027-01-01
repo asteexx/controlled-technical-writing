@@ -329,10 +329,10 @@ def render_output(spec: dict, lexicons: dict[str, dict]) -> str:
     return "\n".join(lines).rstrip() + "\n"
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--check", action="store_true", help="do not write files; fail if the references are not current")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     use_utf8_output()
 
     report = Report()
@@ -363,7 +363,8 @@ def main() -> int:
                 outdated.append(spec["file"])
         else:
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(text, encoding="utf-8", newline="\n")
+            with open(target, "w", encoding="utf-8", newline="\n") as file:  # write_text has no "newline" in Python 3.9.
+                file.write(text)
             print(f"Wrote references/{spec['file']}")
 
     entry_count = sum(len(lst["entries"]) for data in lexicons.values() for lst in data["lists"])

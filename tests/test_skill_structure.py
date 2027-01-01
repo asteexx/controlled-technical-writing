@@ -8,11 +8,15 @@ that the code does not have.
 
 from __future__ import annotations
 
+import io
 import re
 import subprocess
 import sys
+import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -231,6 +235,20 @@ class ReferenceMapTest(unittest.TestCase):
             capture_output=True, text=True, encoding="utf-8",
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+
+class BuildReferencesTest(unittest.TestCase):
+    def test_script_writes_the_tables(self) -> None:
+        """The option --check writes no file. This test writes all tables, also with the oldest version of Python."""
+        import build_references
+
+        with tempfile.TemporaryDirectory() as directory:
+            with mock.patch.object(build_references, "REFERENCE_DIR", Path(directory)), redirect_stdout(io.StringIO()):
+                self.assertEqual(0, build_references.main([]))
+            written = {path.relative_to(directory).as_posix(): path.read_bytes() for path in Path(directory).rglob("*.md")}
+        self.assertEqual(len(build_references.OUTPUTS), len(written))
+        for name, data in written.items():
+            self.assertEqual((ROOT / "references" / name).read_bytes(), data, name)
 
 
 class BriefTest(unittest.TestCase):
