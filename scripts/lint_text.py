@@ -56,7 +56,6 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from dataclasses import dataclass, field
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -64,18 +63,47 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import languages  # noqa: E402
 from ctw.config import CONFIG_NAME, DEFAULT_CONFIG, PROFILE_LIMITS, find_config, load_config  # noqa: E402, F401
 from ctw.console import UsageError, use_utf8_output  # noqa: E402
-from ctw.markdown import QUOTE_PREFIX_RE, fenced_lines, fences  # noqa: E402
-from ctw.mermaid import mermaid_blocks  # noqa: E402
+from ctw.files import changed_files, display_path, exclude_rules, expand, inside, is_excluded  # noqa: E402
+from ctw.lint.lexicon import Lexicon  # noqa: E402
+from ctw.lint.report import (  # noqa: E402, F401
+    Finding,
+    apply_baseline,
+    format_github,
+    format_text,
+    github_escape,
+    read_baseline,
+    write_baseline,
+)
+from ctw.markdown import (  # noqa: E402
+    FOOTNOTE_DEFINITION,
+    QUOTE_PREFIX_RE,
+    TABLE_SEPARATOR_RE,
+    Block,
+    Document,
+    parse_blocks,
+    sentence_spans,
+)
+from ctw.mermaid import (  # noqa: E402
+    EDGE_TEXT_RE,
+    FLOW_DIRECTIONS,
+    FLOW_KEYWORDS,
+    MERMAID_TYPES,
+    NODE_CLOSE,
+    NODE_OPEN_RE,
+    count_links,
+    link_pairs,
+    longest_chain,
+    mermaid_blocks,
+    sequence_participants,
+)
+from ctw.wordcount import count_words, has_label_reference, split_parentheses, strip_references  # noqa: E402
 
 SKILL_DIR = Path(__file__).resolve().parent.parent
-LEXICON_DIR = SKILL_DIR / "lexicons"
-WORD_LIST_FILES = ["words.json", "grammar.json", "slop.json"]
 # Spanish needs more words for the same content. On six pages of the Kubernetes and MDN documentation, the mean
 # sentence has 18.1 words in Spanish and 16.4 in English (factor 1.1). These limits stop the same share of sentences.
 PROFILE_LIMITS_ES = {"standard": (28, 33), "strict": (22, 28)}
 # German uses the English limits. On 15 pages of the Kubernetes documentation, the mean sentence has 14.9 words in German
 # and 15.0 in English, and 9 % and 11 % of the sentences have more than 25 words.
-SEVERITY_LETTER = {"error": "E", "warning": "W"}
 
 IMPERATIVE_VERBS = set(
     """add adjust allow apply assign attach back build calculate call cancel change check choose clean clear click
@@ -95,10 +123,6 @@ OBJECT_STARTERS = set(
 )
 CONDITION_STARTERS = re.compile(
     r"^(if|when|after|before|to|in|on|from|for|once|while|unless|during|at|with)\b", re.IGNORECASE
-)
-UNITS = set(
-    """ms s sec min h hr hrs d % kb mb gb tb pb kib mib gib tib b px em rem pt hz khz mhz ghz mm cm m km kg g
-    °c °f rpm rps qps kbps mbps gbps""".split()
 )
 SIGNAL_WORDS = {"WARNING", "CAUTION", "DANGER", "NOTE", "IMPORTANT", "NOTICE", "TIP"} | languages.SIGNAL_WORDS_ES | languages.SIGNAL_WORDS_DE
 RISK_RE = re.compile(rf"\**(WARNING|CAUTION|DANGER|{languages.RISK_ES}|{languages.RISK_DE})\b")
@@ -124,40 +148,13 @@ SMALL_WORDS = set(
 )
 ROMAN = re.compile(r"^[IVXLCDM]+$")
 
-HEADING_RE = re.compile(r"^\s{0,3}(#{1,6})\s+(.*?)\s*#*\s*$")
-LIST_RE = re.compile(r"^(\s*)([-*+]|\d+[.)])(\s+)(\[[ xX]\]\s+)?")
-TABLE_RE = re.compile(r"^\s*\|")
-TABLE_SEPARATOR_RE = re.compile(r"^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$")
-FOOTNOTE_DEFINITION = r"^(?:\s*>\s?)*\s{0,3}\[\^([^\]\s]+)\]:.*$"
-IGNORE_START_RE = re.compile(r"<!--\s*ctw-ignore-start\s*-->")
-IGNORE_END_RE = re.compile(r"<!--\s*ctw-ignore-end\s*-->")
 
-# Mermaid diagrams (AID-08).
-MERMAID_TYPES = {
-    "flowchart", "graph", "sequenceDiagram", "stateDiagram", "stateDiagram-v2", "classDiagram", "erDiagram",
-    "gantt", "timeline", "mindmap", "pie", "journey", "gitGraph", "quadrantChart", "requirementDiagram",
-    "C4Context", "C4Container", "C4Component", "C4Dynamic", "C4Deployment", "sankey-beta", "xychart-beta",
-    "block-beta", "packet-beta", "architecture-beta", "kanban",
-}
-FLOW_DIRECTIONS = {"TB", "TD", "BT", "RL", "LR"}
-FLOW_KEYWORDS = {"subgraph", "end", "direction", "flowchart", "graph", "classDef", "class", "style", "linkStyle", "click"}
 MAX_DIAGRAM_NODES = 15
 MAX_EDGE_LABEL_WORDS = 4
 MAX_LINKS_PER_NODE = 1.2
 MIN_LINKS_FOR_DENSITY = 8  # A small diagram can have more links for each box.
 MAX_SEQUENCE_PARTICIPANTS = 6  # Each participant is a column of about 200 px.
 MAX_BOXES_IN_ROW = 4  # A chain in a flowchart LR or RL: each box is about 200 px wide, and a page is about 900 px.
-CHAIN_SEARCH_LIMIT = 20_000  # Steps of the search for the longest chain in a flowchart with loops
-SEQUENCE_DECLARATION_RE = re.compile(r"^\s*(?:create\s+)?(?:participant|actor)\s+(.+?)(?:\s+as\s+.*)?\s*$")
-SEQUENCE_MESSAGE_RE = re.compile(r"^\s*([^\s:<>+-][^:<>]*?)\s*(?:<<)?--?(?:>>|>|x|\))\s*[+-]?\s*([^:]+?)\s*:")
-LINK_RE = re.compile(r"~{3,}|<?(?:-{2,}|={2,}|-\.+-)(?:>|[ox](?![\w]))?")
-# A reference in a diagram label: F189, S01, INC-1042. Two or more digits, so that "S3" or "EC2" is not a reference.
-LABEL_REFERENCE_RE = re.compile(r"(?<![\w-])[A-Z]{1,5}-?\d{2,}[A-Za-z]?(?![\w])")
-NODE_OPEN_RE = re.compile(r"(?<![\w-])([A-Za-z0-9_]+)(\(\(\(|\(\(|\(\[|\[\[|\[\(|\[/|\[\\|\{\{|\[|\(|\{|>(?![>-]))")
-NODE_CLOSE = {
-    "(((": (")))",), "((": ("))",), "([": ("])",), "[[": ("]]",), "[(": (")]",), "[/": ("/]", "\\]"),
-    "[\\": ("\\]", "/]"), "{{": ("}}",), "[": ("]",), "(": (")",), "{": ("}",), ">": ("]",),
-}
 # VOC-12: a pronoun is correct for a specific person. A name or a role before the pronoun shows what it refers to.
 PERSONAL_PRONOUNS = {"he", "she", "him", "his", "her", "hers", "himself", "herself"}
 PERSON_WINDOW = 300  # Characters before the pronoun
@@ -170,60 +167,6 @@ ROLE_RE = re.compile(
     r"|someone|somebody|anyone|anybody|everyone|everybody|nobody)\b",
     re.IGNORECASE,
 )
-EDGE_TEXT_RE = re.compile(r"(?:--|==|-\.)(?![->=])\s*[^-=.>|\n]+?\s*(?:-->|---|==>|===|\.->|-\.-|--[ox]|==[ox])")
-
-
-@dataclass
-class Finding:
-    file: str
-    line: int
-    column: int
-    severity: str
-    rule: str
-    message: str
-    match: str = ""
-    suggestion: str = ""
-    start: int = field(default=-1, repr=False)
-    end: int = field(default=-1, repr=False)
-    context: str = field(default="", repr=False)  # The text of the line, for the baseline
-
-    def as_dict(self) -> dict:
-        return {
-            "file": self.file,
-            "line": self.line,
-            "column": self.column,
-            "severity": self.severity,
-            "rule": self.rule,
-            "message": self.message,
-            "match": self.match,
-            "suggestion": self.suggestion,
-        }
-
-
-@dataclass
-class Matcher:
-    rule: str
-    severity: str
-    regex: re.Pattern
-    label: str
-    suggestion: str
-    exceptions: list[str]
-    modes: set[str]
-
-
-@dataclass
-class Block:
-    kind: str  # paragraph, item, heading, table
-    start: int
-    end: int
-    line: int
-    indent: int = 0
-    ordered: bool = False
-    level: int = 0
-    content_start: int = 0
-    group: int = -1
-    quoted: bool = False
-    number: int = 0
 
 
 # --------------------------------------------------------------------------------------------
@@ -231,606 +174,13 @@ class Block:
 # --------------------------------------------------------------------------------------------
 
 
-def inflect(term: str, kind: str | None) -> set[str]:
-    words = term.split(" ")
-    head, rest = words[0], words[1:]
-    heads = {head}
-    if kind == "verb":
-        heads |= {head + "s", head + "ed", head + "ing"}
-        if head.endswith("e"):
-            heads |= {head + "d", head[:-1] + "ing"}
-        if re.search(r"(s|x|z|ch|sh)$", head):
-            heads.add(head + "es")
-        if re.search(r"[^aeiou]y$", head):
-            heads |= {head[:-1] + "ies", head[:-1] + "ied"}
-        if re.fullmatch(r"[^aeiou]*[aeiou][bdgklmnprt]", head):
-            heads |= {head + head[-1] + "ed", head + head[-1] + "ing"}
-    elif kind == "noun":
-        heads |= {head + "s", head + "es"}
-        if re.search(r"[^aeiou]y$", head):
-            heads.add(head[:-1] + "ies")
-    return {" ".join([h, *rest]) for h in heads}
-
-
-def term_regex(forms: set[str], case_sensitive: bool, hyphen_or_space: bool = False) -> re.Pattern:
-    """With hyphen_or_space, a hyphen in a term also matches a space: "blazing-fast" finds "blazing fast"."""
-    alternatives = sorted(forms, key=len, reverse=True)
-    body = "|".join(re.escape(form).replace(r"\ ", r"\s+") for form in alternatives)
-    if hyphen_or_space:
-        body = body.replace(r"\-", r"(?:-|\s+)")
-    flags = 0 if case_sensitive else re.IGNORECASE
-    return re.compile(rf"(?<![\w-])(?:{body})(?![\w-])", flags)
-
-
-def suggestion_text(entry: dict) -> str:
-    replace = entry.get("replace") or []
-    action = entry.get("action", "replace" if replace else "rewrite")
-    parts = []
-    if replace:
-        parts.append(" / ".join(replace))
-    elif action == "delete":
-        parts.append("delete")
-    elif action == "quantify":
-        parts.append("give the value")
-    else:
-        parts.append("rewrite")
-    if entry.get("note"):
-        parts.append(entry["note"])
-    return ". ".join(parts)
-
-
 def limits(profile: str, language: str) -> tuple[int, int]:
     return (PROFILE_LIMITS_ES if language == "es" else PROFILE_LIMITS)[profile]
-
-
-def entry_forms(entry: dict, language: str) -> set[str]:
-    """All forms of a term: the regular forms of its language, and the irregular forms of the key "forms".
-    The key "exclude_forms" removes a form that is also another word: "potencia" is not a form to report of "potenciar"."""
-    make = languages.INFLECT.get(language, inflect)
-    forms = make(entry["term"], entry.get("inflect")) | set(entry.get("forms", []))
-    return forms - set(entry.get("exclude_forms", []))
-
-
-def compile_list(lst: dict, profile: str = "standard", language: str = "en") -> list[Matcher]:
-    matchers = []
-    list_severity = lst["severity"]
-    if list_severity in ("allow", "review") or profile not in lst.get("profiles", PROFILE_LIMITS):
-        return matchers
-    case_sensitive = lst.get("case_sensitive", False)
-    modes = set(lst.get("modes", ["standard", "specification"]))
-    for entry in lst["entries"]:
-        if profile not in entry.get("profiles", PROFILE_LIMITS):
-            continue
-        severity = entry.get("severity", list_severity)
-        if profile == "strict" and "strict_severity" in entry:
-            severity = entry["strict_severity"]
-        if severity in ("allow", "review"):
-            continue
-        if "pattern" in entry:
-            flags = re.MULTILINE | (0 if case_sensitive else re.IGNORECASE)
-            regex = re.compile(entry["pattern"], flags)
-            label = entry["display"]
-        else:
-            regex = term_regex(entry_forms(entry, language), case_sensitive, hyphen_or_space=True)
-            label = entry["term"]
-        matchers.append(
-            Matcher(
-                rule=lst["rule"],
-                severity=severity,
-                regex=regex,
-                label=label,
-                suggestion=suggestion_text(entry),
-                exceptions=[phrase.lower() for phrase in entry.get("except", [])],
-                modes=modes,
-            )
-        )
-    return matchers
-
-
-def load_json(name: str) -> dict:
-    path = LEXICON_DIR / name
-    try:
-        return json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
-        raise UsageError(f"cannot read word list {path}: {exc}") from exc
-
-
-class Lexicon:
-    def __init__(self, config: dict, language: str = "en") -> None:
-        self.config = config
-        self.language = language
-        self._others: dict[str, Lexicon] = {}
-        self.matchers: list[Matcher] = []
-        profile = config.get("profile", "standard")
-        folder = "" if language == "en" else f"{language}/"
-        for name in WORD_LIST_FILES:
-            for lst in load_json(folder + name)["lists"]:
-                self.matchers += compile_list(lst, profile, language)
-        for lst in config.get("lists", []):
-            self.matchers += compile_list(lst, profile, language)
-        for term, synonyms in config.get("forbidden_synonyms", {}).items():
-            for synonym in synonyms:
-                self.matchers.append(
-                    Matcher(
-                        rule="VOC-03",
-                        severity="warning",
-                        regex=term_regex({synonym.lower()}, False),
-                        label=synonym,
-                        suggestion=f"{term}. Use one term for one thing.",
-                        exceptions=[],
-                        modes={"standard", "specification"},
-                    )
-                )
-
-        # The variants US and UK are for English only. The spelling words of the other languages are in their words.json.
-        spelling = load_json("spelling.json")["lists"][0]["entries"] if language == "en" else []
-        flag_uk = config["variant"] == "en-US"
-        self.spelling: list[tuple[re.Pattern, str]] = []
-        for entry in spelling:
-            if "inflect" in entry:
-                us_forms = inflect(entry["us"], entry["inflect"])
-                uk_forms = inflect(entry["uk"], entry["inflect"])
-            else:
-                us_forms, uk_forms = set(entry["us_forms"]), set(entry["uk_forms"])
-            wrong, right = (uk_forms, entry["us"]) if flag_uk else (us_forms, entry["uk"])
-            if wrong:
-                self.spelling.append((term_regex(wrong, False), right))
-
-        abbreviations = {lst["id"]: lst["entries"] for lst in load_json("abbreviations.json")["lists"]}
-        if folder:
-            extra = {lst["id"]: lst["entries"] for lst in load_json(folder + "abbreviations.json")["lists"]}
-            for name in ("known_abbreviations", "not_abbreviations"):
-                abbreviations[name] = abbreviations[name] + extra[f"{language}_{name}"]
-        self.not_abbreviations = {entry["term"] for entry in abbreviations["not_abbreviations"]}
-        if config.get("permitted_abbreviations") is not None:
-            self.known = set(config["permitted_abbreviations"])
-            self.strict_abbreviations = True
-        else:
-            self.known = {entry["term"] for entry in abbreviations["known_abbreviations"]}
-            self.strict_abbreviations = False
-        self.known |= set(config.get("extra_abbreviations", []))
-
-    def for_language(self, language: str) -> Lexicon:
-        """The word lists of a language. The linter loads them at the first document in this language."""
-        if language == self.language:
-            return self
-        if language not in self._others:
-            self._others[language] = Lexicon(self.config, language)
-        return self._others[language]
-
-
-# --------------------------------------------------------------------------------------------
-# Text views
-# --------------------------------------------------------------------------------------------
-
-
-def blank(chars: list[str], start: int, end: int) -> None:
-    for index in range(start, end):
-        if chars[index] != "\n":
-            chars[index] = " "
-
-
-def tokenize(chars: list[str], start: int, end: int) -> None:
-    blank(chars, start, end)
-    for index in range(start, end):
-        if chars[index] != "\n":
-            chars[index] = "X"
-            break
-
-
-class Document:
-    """The original text and three views with the same length.
-
-    base:   code, comments, front matter, HTML, images, and URLs removed. Markup is kept.
-    words:  base, also without quoted text, bold text, footnotes, and Markdown markers.
-    length: like words, but each removed quotation, bold span, code span, and URL is the one-letter word "X".
-    """
-
-    def __init__(self, text: str) -> None:
-        self.text = text
-        self.line_starts = [0] + [match.end() for match in re.finditer("\n", text)]
-        base = list(text)
-        self.ignored_lines: set[int] = set()
-        # Blocks that are opened but not closed: (kind, offset of the opening). Kinds: fence, ignore, comment.
-        self.unclosed: list[tuple[str, int]] = []
-        # Spans between ctw-ignore-start and ctw-ignore-end (or the end of the text).
-        self.ignore_spans: list[tuple[int, int]] = []
-        self._mask_front_matter(base)
-        self._mask_fences(base)
-        base_text = "".join(base)
-        self._mask_comments(base, base_text)
-        base_text = "".join(base)
-
-        code_spans = [m.span() for m in re.finditer(r"(`+)[^\n]+?\1", base_text)]
-        for start, end in code_spans:
-            blank(base, start, end)
-        base_text = "".join(base)
-        url_spans = []
-        for regex in (
-            re.compile(r"!\[[^\]\n]*\]\([^)\n]*\)"),
-            re.compile(r"^\s{0,3}\[(?!\^)[^\]\n]+\]:\s+\S+.*$", re.M),
-            re.compile(r"</?[A-Za-z][^>\n]*>"),
-            re.compile(r"&(?:[A-Za-z]+|#\d+);"),
-        ):
-            for match in regex.finditer(base_text):
-                blank(base, match.start(), match.end())
-            base_text = "".join(base)
-        for match in re.finditer(r"\[([^\]\n]*)\]\(([^)\n]*)\)", base_text):
-            blank(base, match.start(), match.start() + 1)
-            blank(base, match.end(1), match.end())
-        base_text = "".join(base)
-        for match in re.finditer(r"\[([^\]\n]+)\]\[[^\]\n]*\]", base_text):
-            blank(base, match.start(), match.start() + 1)
-            blank(base, match.end(1), match.end())
-        base_text = "".join(base)
-        # URLs with any scheme, for example https://, s3://, or repo:// evidence links.
-        for match in re.finditer(r"\b[a-zA-Z][a-zA-Z0-9+.-]*://[^\s)>\]]+", base_text):
-            url_spans.append(match.span())
-            blank(base, match.start(), match.end())
-        self.base = "".join(base)
-
-        words = list(self.base)
-        length = list(self.base)
-        for start, end in code_spans + url_spans:
-            tokenize(length, start, end)
-        self.quote_spans: list[tuple[int, int]] = []
-        for kind, regex in (
-            ("bold", re.compile(r"(\*\*|__)(?=\S)(.+?)(?<=\S)\1")),
-            ("quote", re.compile(r"\"[^\"\n]{1,300}\"")),
-            ("quote", re.compile("“[^”\n]{1,300}”")),
-            ("quote", re.compile("„[^“”\n]{1,300}[“”]")),
-            # Spanish and Swiss texts write «A», German texts »A«. The first sign of the text shows the form.
-            ("quote", re.compile("»[^«\n]{1,300}«" if re.match("[^«»]*»", self.base) else "«[^»\n]{1,300}»")),
-        ):
-            for match in regex.finditer(self.base):
-                if words[match.start()] == " ":
-                    continue
-                if kind == "quote":
-                    self.quote_spans.append(match.span())
-                blank(words, match.start(), match.end())
-                tokenize(length, match.start(), match.end())
-                if kind == "quote" and match.group(0)[-2] in ".!?":
-                    length[match.end() - 1] = "."
-        self.footnote_definition_lines: set[int] = set()
-        for match in re.finditer(FOOTNOTE_DEFINITION, self.base, re.M):
-            self.footnote_definition_lines.add(self.line_of(match.start()))
-            blank(words, match.start(), match.end())
-            blank(length, match.start(), match.end())
-        for match in re.finditer(r"\[\^[^\]\s]+\](?!:)", self.base):
-            blank(words, match.start(), match.end())
-            blank(length, match.start(), match.end())
-        self._mask_markers(words, length)
-        self.words = "".join(words)
-        self.length = "".join(length)
-
-    def _mask_front_matter(self, chars: list[str]) -> None:
-        match = re.match(r"---\n.*?\n---[ \t]*(\n|\Z)", self.text, re.S)
-        if match:
-            blank(chars, 0, match.end())
-
-    def _mask_fences(self, chars: list[str]) -> None:
-        lines = self.text.split("\n")
-        for index in fenced_lines(lines):
-            blank(chars, self.line_starts[index], self.line_starts[index] + len(lines[index]))
-        for fence in fences(lines):
-            if fence.last is None:
-                line = lines[fence.first]
-                self.unclosed.append(("fence", self.line_starts[fence.first] + len(line) - len(line.lstrip(" \t>"))))
-
-    def _mask_comments(self, chars: list[str], text: str) -> None:
-        """Blank the ignored spans and the HTML comments. A marker inside inline code is not a marker."""
-        code = [m.span() for m in re.finditer(r"(`+)[^\n]+?\1", text)]
-
-        def in_code(offset: int) -> bool:
-            return any(start <= offset < end for start, end in code)
-
-        position = 0
-        while match := IGNORE_START_RE.search(text, position):
-            if in_code(match.start()):
-                position = match.end()
-                continue
-            end = IGNORE_END_RE.search(text, match.end())
-            while end and in_code(end.start()):
-                end = IGNORE_END_RE.search(text, end.end())
-            if end is None:
-                self.unclosed.append(("ignore", match.start()))
-                self.ignore_spans.append((match.start(), len(text)))
-                break
-            self.ignore_spans.append((match.start(), end.end()))
-            position = end.end()
-        for start, end in self.ignore_spans:
-            blank(chars, start, end)
-        text = "".join(chars)
-        position = 0
-        while (start := text.find("<!--", position)) >= 0:
-            if in_code(start):
-                position = start + 4
-                continue
-            end = text.find("-->", start + 4)
-            if end < 0:
-                # A Markdown viewer hides the rest of the file. The linter checks it.
-                self.unclosed.append(("comment", start))
-                break
-            blank(chars, start, end + 3)
-            position = end + 3
-
-    def _mask_markers(self, words: list[str], length: list[str]) -> None:
-        for number, start in enumerate(self.line_starts):
-            end = self.line_starts[number + 1] - 1 if number + 1 < len(self.line_starts) else len(self.text)
-            line = self.base[start:end]
-            offset = 0
-            quote = QUOTE_PREFIX_RE.match(line)
-            if quote:
-                offset = quote.end()
-            rest = line[offset:]
-            if TABLE_SEPARATOR_RE.match(rest) and "-" in rest:
-                blank(words, start, end)
-                blank(length, start, end)
-                continue
-            heading = HEADING_RE.match(rest)
-            item = LIST_RE.match(rest)
-            if heading:
-                offset += rest.index(heading.group(1)) + len(heading.group(1))
-            elif item:
-                offset += item.end()
-            blank(words, start, start + offset)
-            blank(length, start, start + offset)
-            if TABLE_RE.match(rest):
-                for index in range(start, end):
-                    if self.base[index] == "|":
-                        words[index] = " "
-                        length[index] = " "
-
-    def in_quote(self, offset: int) -> bool:
-        return any(start <= offset < end for start, end in self.quote_spans)
-
-    def line_of(self, offset: int) -> int:
-        return bisect.bisect_right(self.line_starts, offset)
-
-    def line_text(self, offset: int) -> str:
-        number = self.line_of(offset) - 1
-        end = self.line_starts[number + 1] - 1 if number + 1 < len(self.line_starts) else len(self.text)
-        return " ".join(self.text[self.line_starts[number] : end].split())
-
-    def column_of(self, offset: int) -> int:
-        return offset - self.line_starts[self.line_of(offset) - 1] + 1
-
-    def snippet(self, start: int, end: int, limit: int = 60) -> str:
-        text = " ".join(self.text[start:end].split())
-        return text if len(text) <= limit else text[: limit - 3] + "..."
 
 
 # --------------------------------------------------------------------------------------------
 # Block structure
 # --------------------------------------------------------------------------------------------
-
-
-def parse_blocks(doc: Document) -> list[Block]:
-    blocks: list[Block] = []
-    current: Block | None = None
-    group = -1
-    last_item_group_open = False
-    lines = doc.text.split("\n")
-    for number, raw in enumerate(lines):
-        start = doc.line_starts[number]
-        end = start + len(raw)
-        base_line = doc.base[start:end]
-        line_number = number + 1
-        if not base_line.strip() or line_number in doc.footnote_definition_lines:
-            current = None
-            continue
-        quote = QUOTE_PREFIX_RE.match(base_line)
-        offset = quote.end() if quote else 0
-        rest = base_line[offset:]
-        if not rest.strip():
-            current = None
-            continue
-        heading = HEADING_RE.match(rest)
-        item = LIST_RE.match(rest)
-        if heading:
-            current = None
-            last_item_group_open = False
-            content = start + offset + rest.index(heading.group(1)) + len(heading.group(1))
-            blocks.append(
-                Block(
-                    "heading",
-                    start,
-                    end,
-                    line_number,
-                    level=len(heading.group(1)),
-                    content_start=content,
-                    quoted=bool(quote),
-                )
-            )
-            continue
-        if TABLE_RE.match(rest):
-            last_item_group_open = False
-            if current is not None and current.kind == "table":
-                current.end = end
-            else:
-                current = Block("table", start, end, line_number)
-                blocks.append(current)
-            continue
-        if item:
-            if not last_item_group_open:
-                group += 1
-            last_item_group_open = True
-            indent = len(item.group(1).replace("\t", "    "))
-            current = Block(
-                "item",
-                start,
-                end,
-                line_number,
-                indent=indent,
-                ordered=item.group(2)[0].isdigit(),
-                number=int(re.match(r"\d+", item.group(2)).group()) if item.group(2)[0].isdigit() else 0,
-                content_start=start + offset + item.end(),
-                group=group,
-            )
-            blocks.append(current)
-            continue
-        if current is not None and current.kind in ("paragraph", "item"):
-            current.end = end
-            continue
-        indented = len(rest) - len(rest.lstrip(" "))
-        if last_item_group_open and indented >= 2 and blocks and blocks[-1].kind in ("item", "paragraph"):
-            current = Block("paragraph", start, end, line_number, indent=indented, content_start=start + offset)
-            blocks.append(current)
-            continue
-        last_item_group_open = False
-        current = Block("paragraph", start, end, line_number, content_start=start + offset + indented)
-        blocks.append(current)
-    return blocks
-
-
-def sentence_spans(doc: Document, block: Block) -> list[tuple[int, int]]:
-    segment = doc.length[block.start : block.end]
-    raw = []
-    for match in re.finditer(r"(?:[^.!?]|[.!?](?!\s|$))+(?:[.!?]+|$)", segment):
-        text = match.group(0)
-        if not re.search(r"\w", text):
-            continue
-        left = len(text) - len(text.lstrip())
-        raw.append((block.start + match.start() + left, block.start + match.end()))
-    return raw
-
-
-REFERENCE_TOKEN_RE = re.compile(r"[A-Z]{1,5}-?\d+[A-Za-z]?(?:[–-][A-Z]{0,5}-?\d+[A-Za-z]?)?|to|and|[–-]")
-
-
-def strip_references(text: str) -> str:
-    """Remove each group in parentheses that holds only references, for example "(F044, F091)" or "(S01; C16)".
-
-    References help the reader check a claim. They do not add reading load, so the cell and edge-label limits
-    do not count them.
-    """
-
-    def replace(match: re.Match[str]) -> str:
-        tokens = [token for token in re.split(r"[\s,;]+", match.group(1)) if token]
-        if tokens and any(re.search(r"\d", t) for t in tokens) and all(REFERENCE_TOKEN_RE.fullmatch(t) for t in tokens):
-            return " "
-        return match.group(0)
-
-    return re.sub(r"\(([^()]*)\)", replace, text)
-
-
-def has_label_reference(text: str, bare: bool = True) -> bool:
-    """True if a diagram label holds a reference, for example "mother of (F189)" or "killed F157".
-
-    With bare=False, only references in parentheses count. A box can have an identifier as its name, for example "INC-1042".
-    """
-    if strip_references(text) != text:
-        return True
-    return bare and LABEL_REFERENCE_RE.search(text) is not None
-
-
-def count_links(text: str) -> int:
-    """Count the links of one flowchart line. "A & B --> C" has two links. An invisible link "~~~" does not count."""
-    matches = list(LINK_RE.finditer(text))
-    if not matches:
-        return 0
-    bounds = [0] + [position for match in matches for position in (match.start(), match.end())] + [len(text)]
-    segments = [text[bounds[i] : bounds[i + 1]] for i in range(0, len(bounds), 2)]
-    total = 0
-    for index, match in enumerate(matches):
-        if not match.group(0).startswith("~"):
-            total += (segments[index].count("&") + 1) * (segments[index + 1].count("&") + 1)
-    return total
-
-
-def link_pairs(text: str) -> list[tuple[str, str]]:
-    """Give the node pairs of the links of one flowchart line without labels: "A & B --> C" gives (A, C) and (B, C)."""
-    matches = list(LINK_RE.finditer(text))
-    bounds = [0] + [position for match in matches for position in (match.start(), match.end())] + [len(text)]
-    segments = [text[bounds[i] : bounds[i + 1]] for i in range(0, len(bounds), 2)]
-    ids = [
-        [word for word in re.findall(r"(?<![\w-])[A-Za-z0-9_]+(?![\w])", segment) if word not in FLOW_KEYWORDS and word not in FLOW_DIRECTIONS]
-        for segment in segments
-    ]
-    pairs = []
-    for index, match in enumerate(matches):
-        if not match.group(0).startswith("~"):
-            pairs += [(a, b) for a in ids[index] for b in ids[index + 1]]
-    return pairs
-
-
-def longest_chain(pairs: list[tuple[str, str]]) -> int:
-    """Give the number of boxes of the longest chain of links without a repeated box."""
-    following: dict[str, set[str]] = {}
-    for a, b in pairs:
-        if a != b:
-            following.setdefault(a, set()).add(b)
-    best = 1 if pairs else 0
-    steps = 0
-    for first in following:
-        stack = [(first, (first,))]
-        while stack and steps < CHAIN_SEARCH_LIMIT:
-            node, path = stack.pop()
-            steps += 1
-            best = max(best, len(path))
-            stack += [(nxt, path + (nxt,)) for nxt in following.get(node, ()) if nxt not in path]
-    return best
-
-
-def sequence_participants(lines: list[str]) -> set[str]:
-    """The participants of a sequence diagram: the declared ones and the ones that only send or get a message."""
-    names: set[str] = set()
-    for line in lines:
-        declared = SEQUENCE_DECLARATION_RE.match(line)
-        if declared:
-            names.add(declared.group(1).strip())
-            continue
-        message = SEQUENCE_MESSAGE_RE.match(line)
-        if message:
-            names.update(name.strip() for name in message.groups())
-    return names
-
-
-def count_words(text: str) -> int:
-    tokens = [token for token in text.split() if re.search(r"\w", token)]
-    count = 0
-    skip = False
-    for index, token in enumerate(tokens):
-        if skip:
-            skip = False
-            continue
-        count += 1
-        if re.fullmatch(r"[\d.,]+%?", token) and index + 1 < len(tokens):
-            if tokens[index + 1].lower().strip(".,;:") in UNITS:
-                skip = True
-    return count
-
-
-def split_parentheses(text: str) -> tuple[str, list[str]]:
-    outer = []
-    inner: list[str] = []
-    depth = 0
-    current = []
-    for char in text:
-        if char == "(":
-            if depth == 0:
-                current = []
-                outer.append(" P ")
-            else:
-                current.append(char)
-            depth += 1
-        elif char == ")" and depth > 0:
-            depth -= 1
-            if depth == 0:
-                inner.append("".join(current))
-            else:
-                current.append(char)
-        elif depth > 0:
-            current.append(char)
-        else:
-            outer.append(char)
-    if depth > 0:
-        outer.append("".join(current))
-    return "".join(outer), inner
-
-
-def first_words(text: str, count: int = 2) -> list[str]:
-    return [word.strip(".,:;!?\"'*").lower() for word in text.split()[:count]]
 
 
 def strip_conditions(sentence: str, starters: re.Pattern = CONDITION_STARTERS) -> tuple[str, bool]:
@@ -1928,213 +1278,6 @@ class Linter:
 # --------------------------------------------------------------------------------------------
 
 
-TEXT_SUFFIXES = {".md", ".markdown", ".mdx", ".txt"}
-SKIP_DIRECTORIES = {"node_modules", "__pycache__", "venv"}
-BASELINE_VERSION = 1
-
-
-def format_text(findings: list[Finding]) -> str:
-    lines = []
-    for f in findings:
-        line = f"{f.file}:{f.line}:{f.column}: {SEVERITY_LETTER[f.severity]} {f.rule} {f.message}"
-        if f.match:
-            line += f" | \"{f.match}\""
-        if f.suggestion:
-            line += f" -> {f.suggestion}"
-        lines.append(line)
-    return "\n".join(lines)
-
-
-def github_escape(text: str, property_value: bool = False) -> str:
-    text = text.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
-    if property_value:
-        text = text.replace(":", "%3A").replace(",", "%2C")
-    return text
-
-
-def format_github(findings: list[Finding]) -> str:
-    """Workflow commands of GitHub Actions. GitHub shows each finding on its line in the pull request."""
-    lines = []
-    for f in findings:
-        message = f.message
-        if f.match:
-            message += f" | \"{f.match}\""
-        if f.suggestion:
-            message += f" -> {f.suggestion}"
-        properties = ",".join(
-            [
-                f"file={github_escape(f.file, True)}",
-                f"line={f.line}",
-                f"col={f.column}",
-                f"title={github_escape(f.rule, True)}",
-            ]
-        )
-        lines.append(f"::{f.severity} {properties}::{github_escape(message)}")
-    return "\n".join(lines)
-
-
-# ---- file selection -----------------------------------------------------------------------
-
-
-def glob_regex(pattern: str) -> re.Pattern:
-    """Translate a glob pattern of the "exclude" key. A pattern without "/" matches a name at any depth."""
-    anchored = "/" in pattern.rstrip("/")
-    if pattern.endswith("/"):
-        pattern += "**"
-    pattern = pattern.lstrip("/")
-    out = ""
-    index = 0
-    while index < len(pattern):
-        if pattern.startswith("**/", index):
-            out += "(?:.*/)?"
-            index += 3
-        elif pattern.startswith("**", index):
-            out += ".*"
-            index += 2
-        elif pattern[index] == "*":
-            out += "[^/]*"
-            index += 1
-        elif pattern[index] == "?":
-            out += "[^/]"
-            index += 1
-        else:
-            out += re.escape(pattern[index])
-            index += 1
-    if not anchored:
-        out = "(?:.*/)?" + out
-    return re.compile(out + r"\Z")
-
-
-def exclude_rules(config: dict) -> list[tuple[bool, re.Pattern]]:
-    rules = []
-    for pattern in config.get("exclude", []):
-        negate = pattern.startswith("!")
-        body = pattern[1:] if negate else pattern
-        if body:
-            rules.append((negate, glob_regex(body)))
-    return rules
-
-
-def is_excluded(relative: str, rules: list[tuple[bool, re.Pattern]]) -> bool:
-    """The last rule that matches the file or one of its directories decides. A "!" rule includes the file again."""
-    parts = relative.split("/")
-    candidates = ["/".join(parts[: index + 1]) for index in range(len(parts))]
-    excluded = False
-    for negate, regex in rules:
-        if any(regex.match(candidate) for candidate in candidates):
-            excluded = not negate
-    return excluded
-
-
-def display_path(path: Path) -> str:
-    try:
-        return path.resolve().relative_to(Path.cwd().resolve()).as_posix()
-    except ValueError:
-        return path.as_posix()
-
-
-def git(*args: str, cwd: Path | None = None) -> str:
-    try:
-        result = subprocess.run(["git", *args], capture_output=True, text=True, encoding="utf-8", cwd=cwd)
-    except OSError as exc:
-        raise UsageError(f"--changed-since needs git: {exc}") from exc
-    if result.returncode != 0:
-        raise UsageError(f"git {' '.join(args)}: {result.stderr.strip() or 'failed'}")
-    return result.stdout
-
-
-def changed_files(reference: str) -> list[Path]:
-    """Text files that changed since the merge base of REF and HEAD, with uncommitted and untracked files."""
-    root = Path(git("rev-parse", "--show-toplevel").strip())
-    base = git("merge-base", reference, "HEAD", cwd=root).strip()
-    names = git("diff", "--name-only", "-z", "--diff-filter=ACMR", base, cwd=root).split("\0")
-    names += git("ls-files", "--others", "--exclude-standard", "-z", cwd=root).split("\0")
-    files = []
-    for name in sorted({n for n in names if n}):
-        path = root / name
-        if path.suffix.lower() in TEXT_SUFFIXES and path.is_file():
-            files.append(path)
-    return files
-
-
-def expand(paths: list[Path]) -> list[Path]:
-    files: list[Path] = []
-    for path in paths:
-        if path.is_dir():
-            for candidate in sorted(path.rglob("*")):
-                relative = candidate.relative_to(path).parts
-                if any(part.startswith(".") or part in SKIP_DIRECTORIES for part in relative[:-1]):
-                    continue
-                if candidate.is_file() and candidate.suffix.lower() in TEXT_SUFFIXES:
-                    files.append(candidate)
-        elif path.is_file():
-            files.append(path)
-        else:
-            raise UsageError(f"file not found: {path}")
-    return files
-
-
-def inside(path: Path, limits: list[Path]) -> bool:
-    resolved = path.resolve()
-    for limit in limits:
-        limit = limit.resolve()
-        if resolved == limit or limit in resolved.parents:
-            return True
-    return False
-
-
-# ---- baseline -----------------------------------------------------------------------------
-
-
-def baseline_key(finding: Finding) -> tuple[str, str, str, str]:
-    return (finding.file, finding.rule, finding.match, finding.context)
-
-
-def read_baseline(path: Path) -> dict[tuple[str, str, str, str], int]:
-    try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
-        raise UsageError(f"cannot read baseline {path}: {exc}") from exc
-    if not isinstance(data, dict) or not isinstance(data.get("findings"), list):
-        raise UsageError(f"baseline {path} must be a JSON object with a list \"findings\"")
-    counts: dict[tuple[str, str, str, str], int] = {}
-    for entry in data["findings"]:
-        if not isinstance(entry, dict) or not {"file", "rule", "match"} <= set(entry):
-            raise UsageError(f"baseline {path}: each finding needs \"file\", \"rule\", and \"match\"")
-        key = (str(entry["file"]), str(entry["rule"]), str(entry["match"]), str(entry.get("context", "")))
-        counts[key] = counts.get(key, 0) + 1
-    return counts
-
-
-def apply_baseline(findings: list[Finding], counts: dict[tuple[str, str, str, str], int]) -> tuple[list[Finding], int]:
-    """Hide the findings of the baseline.
-
-    A finding matches by file, rule ID, matched text, and the text of its line. The line number is not part of
-    the match, so a finding stays hidden when lines move. If the same finding occurs more often than in the
-    baseline, the linter shows the additional findings.
-    """
-    remaining = dict(counts)
-    kept = []
-    hidden = 0
-    for finding in findings:
-        key = baseline_key(finding)
-        if remaining.get(key, 0) > 0:
-            remaining[key] -= 1
-            hidden += 1
-        else:
-            kept.append(finding)
-    return kept, hidden
-
-
-def write_baseline(path: Path, findings: list[Finding]) -> None:
-    data = {
-        "schema_version": BASELINE_VERSION,
-        "findings": [
-            {"file": f.file, "rule": f.rule, "match": f.match, "context": f.context, "severity": f.severity}
-            for f in sorted(findings, key=lambda f: (f.file, f.line, f.column, f.rule))
-        ],
-    }
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def main(argv: list[str] | None = None) -> int:

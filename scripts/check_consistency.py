@@ -35,7 +35,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import languages  # noqa: E402
 from ctw.config import find_config, load_config  # noqa: E402
 from ctw.console import UsageError, use_utf8_output  # noqa: E402
-from lint_text import Document, TABLE_SEPARATOR_RE, parse_blocks  # noqa: E402
+from ctw.markdown import TABLE_SEPARATOR_RE, Document, parse_blocks  # noqa: E402
 
 NUMBER_WORDS = {
     "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,

@@ -69,27 +69,14 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from ctw.console import UsageError, use_utf8_output  # noqa: E402
-from ctw.mermaid import mermaid_blocks  # noqa: E402
+from ctw.markdown import TABLE_SEPARATOR_RE  # noqa: E402
+from ctw.mermaid import Diagram, mermaid_blocks, parse_flowchart  # noqa: E402
 
 DEFAULT_EVENT_PATTERN = r"E\d+"
 DEFAULT_LINK_PATTERN = r"D\d+"
 LINES_HEADING_RE = re.compile(r"lines?\s+of\s+action", re.IGNORECASE)
-TABLE_SEPARATOR_RE = re.compile(r"^\s*\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)*\|?\s*$")
 RANGE_DASH = r"\s*[–—-]\s*"
 
-# Mermaid flowchart syntax. The same forms as in lint_text.py.
-LINK_TOKEN = r"~{3,}|<?(?:-{2,}|={2,}|-\.+-)(?:>|[ox](?![\w]))?"
-LINK_RE = re.compile(LINK_TOKEN)
-PIPE_LABEL_RE = re.compile(r"(" + LINK_TOKEN + r")\s*\|[^|\n]*\|")
-NODE_OPEN_RE = re.compile(r"(?<![\w-])([A-Za-z0-9_]+)(\(\(\(|\(\(|\(\[|\[\[|\[\(|\[/|\[\\|\{\{|\[|\(|\{|>(?![>-]))")
-NODE_CLOSE = {
-    "(((": (")))",), "((": ("))",), "([": ("])",), "[[": ("]]",), "[(": (")]",), "[/": ("/]", "\\]"),
-    "[\\": ("\\]", "/]"), "{{": ("}}",), "[": ("]",), "(": (")",), "{": ("}",), ">": ("]",),
-}
-EDGE_TEXT_RE = re.compile(r"(--|==|-\.)(?![->=])\s*[^-=.>|\n]+?\s*(?:-->|---|==>|===|\.->|-\.-|--[ox]|==[ox])")
-EDGE_TEXT_REPLACEMENT = {"--": " --> ", "==": " ==> ", "-.": " -.-> "}
-SKIP_LINE_WORDS = {"flowchart", "graph", "subgraph", "end", "direction", "classDef", "class", "style", "linkStyle", "click"}
-FLOW_WORDS = {"TB", "TD", "BT", "RL", "LR", "end"}
 DEPENDENCIES_MARKER_RE = re.compile(r"^\s*%%\s*dependencies\b", re.IGNORECASE)
 MAX_KEY_EVENTS = 15  # One diagram has not more than 15 boxes (AID-08).
 
@@ -683,85 +670,6 @@ def next_in_line(event: str, lines_of_action: list[tuple[str, list[str]]], ids: 
 
 
 # ---- Mermaid diagrams ----------------------------------------------------------------------------
-
-
-@dataclass
-class Diagram:
-    line: int
-    kind: str
-    nodes: dict[str, str] = field(default_factory=dict)
-    edges: list[tuple[str, str, bool, int]] = field(default_factory=list)  # From, to, dashed, line
-    marked: bool = False  # The block has the line "%% dependencies"
-
-
-def strip_node_shapes(line: str, nodes: dict[str, str]) -> str:
-    """Replace each node shape such as A["label"] with its ID, and record the label."""
-    out: list[str] = []
-    position = 0
-    while True:
-        match = NODE_OPEN_RE.search(line, position)
-        if not match:
-            out.append(line[position:])
-            break
-        node, opener = match.group(1), match.group(2)
-        label_start = match.end()
-        search_from = label_start
-        if line[label_start:label_start + 1] == '"':
-            quote = line.find('"', label_start + 1)
-            search_from = quote + 1 if quote != -1 else len(line)
-        ends = [(line.find(c, search_from), c) for c in NODE_CLOSE[opener]]
-        ends = [(i, c) for i, c in ends if i != -1]
-        if not ends:
-            out.append(line[position:])
-            break
-        close, closer = min(ends)
-        label = line[label_start:close].strip().strip('"').strip()
-        if label and (node not in nodes or nodes[node] == node):
-            nodes[node] = label
-        out.append(line[position:match.start()])
-        out.append(f" {node} ")
-        position = close + len(closer)
-    return "".join(out)
-
-
-def parse_flowchart(start: int, lines: list[tuple[int, str]]) -> Diagram:
-    kind = ""
-    for _, raw in lines:
-        if raw.strip() and not raw.strip().startswith("%%"):
-            kind = raw.split()[0]
-            break
-    diagram = Diagram(start, kind)
-    for number, raw in lines:
-        for statement in raw.split(";"):
-            stripped = statement.strip()
-            if not stripped or stripped.startswith("%%"):
-                continue
-            first = stripped.split()[0]
-            if first in SKIP_LINE_WORDS:
-                continue
-            line = PIPE_LABEL_RE.sub(lambda m: f" {m.group(1)} ", stripped)
-            line = strip_node_shapes(line, diagram.nodes)
-            line = EDGE_TEXT_RE.sub(lambda m: EDGE_TEXT_REPLACEMENT[m.group(1)], line)
-            line = re.sub(r":::[\w-]+", " ", line)
-            parts = re.split("(" + LINK_TOKEN + ")", line)
-            groups = []
-            for index in range(0, len(parts), 2):
-                names = [w for w in re.findall(r"[A-Za-z0-9_]+", parts[index]) if w not in FLOW_WORDS]
-                groups.append(names)
-                for name in names:
-                    diagram.nodes.setdefault(name, name)
-            for index in range(1, len(parts), 2):
-                token = parts[index]
-                if token.startswith("~"):
-                    continue  # An invisible link shows no relation.
-                left, right = groups[(index - 1) // 2], groups[(index + 1) // 2]
-                dashed = "." in token
-                for a in left:
-                    for b in right:
-                        diagram.edges.append((a, b, dashed, number))
-                        if token.startswith("<") and token.endswith(">"):
-                            diagram.edges.append((b, a, dashed, number))
-    return diagram
 
 
 def read_diagrams(path: Path) -> tuple[list[Diagram], int]:

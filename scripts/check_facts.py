@@ -48,7 +48,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import languages  # noqa: E402
 from ctw.config import find_config, load_config  # noqa: E402
 from ctw.console import UsageError, read_text, use_utf8_output  # noqa: E402
-from ctw.markdown import QUOTE_PREFIX_RE, fenced_lines, fences  # noqa: E402
+from ctw.markdown import QUOTE_PREFIX_RE, TABLE_SEPARATOR_RE, fenced_lines, fences  # noqa: E402
 
 LEDGER_KINDS = {"number", "name", "version", "date", "owner", "decision", "other"}
 LEDGER_STATUSES = {"used", "omitted", "calculated"}
@@ -185,7 +185,6 @@ STOPWORDS_DE = set(
 HEADING_RE = re.compile(r"^\s{0,3}#{1,6}\s")
 LIST_MARKER_RE = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+(?:\[[ xX]\]\s+)?")
 ROMAN = re.compile(r"(?=[IVX]{2,}$)X{0,3}(?:IX|IV|V?I{0,3})")
-TABLE_SEPARATOR_RE = re.compile(r"^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$")
 
 
 @dataclass
