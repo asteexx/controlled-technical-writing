@@ -24,16 +24,32 @@ sys.path.insert(0, str(SKILL_DIR / "scripts"))
 import brief  # noqa: E402
 import check  # noqa: E402
 import check_consistency  # noqa: E402
-import check_facts  # noqa: E402
-import languages  # noqa: E402
 import lint_text  # noqa: E402
+from ctw.config import DEFAULT_CONFIG  # noqa: E402
+from ctw.facts.compare import check as compare_texts  # noqa: E402
+from ctw.facts.text import Text  # noqa: E402
+from ctw.facts.tokens import extract_tokens  # noqa: E402
+from ctw.languages import by_code, detect_language  # noqa: E402
+from ctw.languages.german import (  # noqa: E402
+    german_address,
+    german_adjective_forms,
+    german_noun_forms,
+    german_verb_forms,
+    mask_periods,
+    normalize_german,
+    stem_german,
+)
+from ctw.lint.engine import Linter  # noqa: E402
+from ctw.lint.lexicon import Lexicon  # noqa: E402
+from ctw.lint.report import Finding as LintFinding  # noqa: E402
+from ctw.markdown import Document  # noqa: E402
 
 SAMPLES = Path(__file__).resolve().parent / "samples"
 
 
-def lint(text: str, **config) -> list[lint_text.Finding]:
-    merged = {**lint_text.DEFAULT_CONFIG, "language": "de", **config}
-    return lint_text.Linter(lint_text.Lexicon(merged), merged, config.get("mode") or "standard").run(Path("t.md"), text)
+def lint(text: str, **config) -> list[LintFinding]:
+    merged = {**DEFAULT_CONFIG, "language": "de", **config}
+    return Linter(Lexicon(merged), merged, config.get("mode") or "standard").run(Path("t.md"), text)
 
 
 def rules(text: str, **config) -> set[str]:
@@ -54,15 +70,15 @@ def steps(*lines: str) -> str:
 class DetectionTest(unittest.TestCase):
     def test_samples(self) -> None:
         for name, language in (("de-clean.md", "de"), ("de-slop.md", "de"), ("clean.md", "en"), ("es-clean.md", "es")):
-            self.assertEqual(language, languages.detect_language((SAMPLES / name).read_text(encoding="utf-8")), name)
+            self.assertEqual(language, detect_language((SAMPLES / name).read_text(encoding="utf-8")), name)
 
     def test_english_words_in_a_german_text(self) -> None:
         text = "Der Pod läuft in einem Cluster. In der API ist ein Fehler, was in den Logs steht. Prüfen Sie in der Konsole die Pods."
-        self.assertEqual("de", languages.detect_language(text))
-        self.assertEqual("en", languages.detect_language("When the pods die, the controller starts new pods in the cluster. Do not stop it."))
+        self.assertEqual("de", detect_language(text))
+        self.assertEqual("en", detect_language("When the pods die, the controller starts new pods in the cluster. Do not stop it."))
 
     def test_marker_and_option(self) -> None:
-        self.assertEqual("de", languages.detect_language("<!-- ctw-language: de -->\nText."))
+        self.assertEqual("de", detect_language("<!-- ctw-language: de -->\nText."))
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "a.md"
             path.write_text("Text.\n", encoding="utf-8")
@@ -79,13 +95,13 @@ class WordFormTest(unittest.TestCase):
             "gewährleisten": ("gewährleistet", "gewährleistete"),
         }.items():
             for form in forms:
-                self.assertIn(form, languages.german_verb_forms(verb))
-        self.assertNotIn("gemodifiziert", languages.german_verb_forms("modifizieren"))
+                self.assertIn(form, german_verb_forms(verb))
+        self.assertNotIn("gemodifiziert", german_verb_forms("modifizieren"))
 
     def test_nouns_and_adjectives(self) -> None:
-        self.assertIn("zielsetzungen", languages.german_noun_forms("zielsetzung"))
-        self.assertLessEqual({"robust", "robuste", "robustem", "robustere", "robusteste"}, languages.german_adjective_forms("robust"))
-        self.assertIn("flexible", languages.german_adjective_forms("flexibel"))
+        self.assertIn("zielsetzungen", german_noun_forms("zielsetzung"))
+        self.assertLessEqual({"robust", "robuste", "robustem", "robustere", "robusteste"}, german_adjective_forms("robust"))
+        self.assertIn("flexible", german_adjective_forms("flexibel"))
 
     def test_address(self) -> None:
         for text, address in (
@@ -104,7 +120,7 @@ class WordFormTest(unittest.TestCase):
             ("Können Sie die Datei öffnen?", None),
             ("Wenn der Test fertig ist, sehen Sie das Ergebnis.", None),
         ):
-            self.assertEqual(address, languages.german_address(text), text)
+            self.assertEqual(address, german_address(text), text)
 
     def test_correct_words_that_look_like_a_reported_word(self) -> None:
         """These correct texts gave false findings on real documentation."""
@@ -190,7 +206,7 @@ class LinterTest(unittest.TestCase):
         def text(count: int) -> str:
             return " ".join(["Wert"] * count) + ".\n"
 
-        self.assertEqual(lint_text.limits("standard", "en"), lint_text.limits("standard", "de"))
+        self.assertEqual(by_code("en").lint.limits["standard"], by_code("de").lint.limits["standard"])
         self.assertNotIn("SEN-01", rules(text(30)))
         self.assertIn("SEN-01", rules(text(31)))
         self.assertIn("SEN-01", rules(text(26), profile="strict"))
@@ -200,8 +216,8 @@ class LinterTest(unittest.TestCase):
         """Without this, a long sentence with a date counts as two short sentences."""
         text = "Am 12. November 2026 " + " ".join(["Wert"] * 27) + ".\n"
         self.assertIn("SEN-01", rules(text))
-        self.assertEqual(len(text), len(languages.mask_periods(text)))
-        self.assertEqual("Der Wert ist 12. Der Dienst läuft.", languages.mask_periods("Der Wert ist 12. Der Dienst läuft."))
+        self.assertEqual(len(text), len(mask_periods(text)))
+        self.assertEqual("Der Wert ist 12. Der Dienst läuft.", mask_periods("Der Wert ist 12. Der Dienst läuft."))
 
     def test_specification_mode(self) -> None:
         self.assertIn("TXT-03", rules("Der Client MUSS das Token senden."))
@@ -235,36 +251,36 @@ class FactTest(unittest.TestCase):
               "alle drei Tage. Der Agent versucht es dreimal. Der Ausfall begann um 14.30 Uhr (UTC). Verwenden Sie die AES-256-Verschlüsselung.")
 
     def test_same_values_in_two_languages(self) -> None:
-        self.assertEqual([], check_facts.check([("en", self.ENGLISH)], ("de", self.GERMAN)))
+        self.assertEqual([], compare_texts([("en", self.ENGLISH)], ("de", self.GERMAN)))
 
     def test_changed_values(self) -> None:
         for old, new in (("6400", "6 500"), ("12. November", "13. November"), ("dreimal", "viermal"), ("drei Tage", "vier Tage"), ("14.30", "15.30")):
             self.assertIn(old, self.GERMAN)
-            found = check_facts.check([("en", self.ENGLISH)], ("de", self.GERMAN.replace(old, new)))
+            found = compare_texts([("en", self.ENGLISH)], ("de", self.GERMAN.replace(old, new)))
             self.assertEqual({"invented", "lost"}, {f.check for f in found}, new)
 
     def test_numeric_date(self) -> None:
-        self.assertEqual([], check_facts.check([("en", self.ENGLISH)], ("de", self.GERMAN.replace("12. November 2026", "12.11.2026"))))
+        self.assertEqual([], compare_texts([("en", self.ENGLISH)], ("de", self.GERMAN.replace("12. November 2026", "12.11.2026"))))
 
     def test_normal_form(self) -> None:
         for text, expected in (("1.800", "1800"), ("30'000", "30000"), ("30\u00a0000", "30000"), ("99,9 %", "99.9 %"), ("192.168.100.100", "192.168.100.100"),
                                ("14 Uhr", "14:00 Uhr"), ("VPN-Verbindung", "VPN Verbindung"), ("v1.200.300", "v1.200.300")):
-            self.assertEqual(expected, languages.normalize_german(text), text)
-        self.assertEqual("`1.800` 1800", languages.NORMALIZE_PROSE["de"]("`1.800` 1.800"))
+            self.assertEqual(expected, normalize_german(text), text)
+        self.assertEqual("`1.800` 1800", by_code("de").facts.normalize_prose("`1.800` 1.800"))
 
     def test_english_text_has_no_german_units(self) -> None:
-        text = check_facts.Text("Add one tag to the image.", "en")
-        self.assertEqual([], [token for token in check_facts.extract_tokens(text, None) if token.kind == "number"])
+        text = Text("Add one tag to the image.", "en")
+        self.assertEqual([], [token for token in extract_tokens(text, None) if token.kind == "number"])
 
     def test_statements_in_one_language(self) -> None:
         output = "Das Team ändert das Passwort des Administrators jeden Monat."
-        self.assertIn("unsupported", {f.check for f in check_facts.check([("a", self.GERMAN)], ("b", output))})
-        self.assertEqual([], check_facts.check([("a", self.GERMAN)], ("b", self.GERMAN)))
+        self.assertIn("unsupported", {f.check for f in compare_texts([("a", self.GERMAN)], ("b", output))})
+        self.assertEqual([], compare_texts([("a", self.GERMAN)], ("b", self.GERMAN)))
 
     def test_stems(self) -> None:
         for forms in (("gelöschte", "löschen", "löscht"), ("gespeichert", "speichern"), ("Ausfälle", "Ausfall"), ("Datenbanken", "Datenbank")):
-            self.assertEqual(1, len({check_facts.stem_german(form) for form in forms}), forms)
-        self.assertNotEqual(check_facts.stem_german("Datenbank"), check_facts.stem_german("Datenbasis"))
+            self.assertEqual(1, len({stem_german(form) for form in forms}), forms)
+        self.assertNotEqual(stem_german("Datenbank"), stem_german("Datenbasis"))
 
     def test_report_names_the_language(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
@@ -278,7 +294,7 @@ class FactTest(unittest.TestCase):
 
 class ConsistencyTest(unittest.TestCase):
     def found(self, text: str) -> list[str]:
-        return [f.check for f in check_consistency.check_counts("t", lint_text.Document(text), "de")]
+        return [f.check for f in check_consistency.check_counts("t", Document(text), "de")]
 
     def test_counts(self) -> None:
         self.assertEqual(["CON-01"], self.found("Das System hat drei neue Dienste:\n\n- API\n- Warteschlange\n"))
@@ -288,7 +304,7 @@ class ConsistencyTest(unittest.TestCase):
         self.assertEqual([], self.found("Warten Sie 10 Minuten und prüfen Sie diese Werte:\n\n- A\n- B\n"))
 
     def test_version_is_not_a_label(self) -> None:
-        files = [(name, lint_text.Document(f"In Version {number} ist die API neu.")) for name, number in (("a", 2), ("b", 3))]
+        files = [(name, Document(f"In Version {number} ist die API neu.")) for name, number in (("a", 2), ("b", 3))]
         self.assertEqual([], check_consistency.check_values(files))
 
 
@@ -300,7 +316,7 @@ class SkillTextTest(unittest.TestCase):
         self.assertEqual([], [f"{f.line}: {f.rule} {f.match}" for f in found if f.severity == "error"])
 
     def test_limits_in_the_text(self) -> None:
-        standard, strict = lint_text.limits("standard", "de"), lint_text.limits("strict", "de")
+        standard, strict = by_code("de").lint.limits["standard"], by_code("de").lint.limits["strict"]
         self.assertIn(f"{standard[0]} and {standard[1]} words, and {strict[0]} and {strict[1]} words in the strict profile", self.RULES)
         for name in ("SKILL.md", "README.md"):
             self.assertIn("German has the English limits", (SKILL_DIR / name).read_text(encoding="utf-8"), name)

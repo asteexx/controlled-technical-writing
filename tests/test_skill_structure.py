@@ -23,7 +23,14 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import draw_flow  # noqa: E402
 import install  # noqa: E402
-import lint_text  # noqa: E402
+from ctw.languages.english import LIMITS as ENGLISH_LIMITS  # noqa: E402
+from ctw.lint.diagrams import (  # noqa: E402
+    MAX_BOXES_IN_ROW,
+    MAX_DIAGRAM_NODES,
+    MAX_EDGE_LABEL_WORDS,
+    MAX_LINKS_PER_NODE,
+    MAX_SEQUENCE_PARTICIPANTS,
+)
 
 # Ceilings of SKILL.md. Raise a ceiling only together with the line "Size:" of the newest version in
 # CHANGELOG.md. After a diet, lower the ceilings to the new values.
@@ -191,7 +198,7 @@ class LimitTest(unittest.TestCase):
         self.fail(f"references/sentences-and-lists.md: no row \"{label}\" in the table of limits")
 
     def test_sentence_and_cell_limits(self) -> None:
-        standard, strict = lint_text.PROFILE_LIMITS["standard"], lint_text.PROFILE_LIMITS["strict"]
+        standard, strict = ENGLISH_LIMITS["standard"], ENGLISH_LIMITS["strict"]
         self.assertEqual(self.row("Sentence in an instruction or a risk notice"), [f"{standard[0]} words", f"{strict[0]} words"])
         self.assertEqual(self.row("Sentence in information text or a note"), [f"{standard[1]} words", f"{strict[1]} words"])
         self.assertEqual(self.row("Table cell"), [f"{standard[1]} words", f"{strict[1]} words"])
@@ -204,11 +211,11 @@ class LimitTest(unittest.TestCase):
         self.assertIn(f"{strict[0]} and {strict[1]} words", readme)
 
     def test_diagram_limits(self) -> None:
-        nodes = str(lint_text.MAX_DIAGRAM_NODES)
-        links = f"{lint_text.MAX_LINKS_PER_NODE:g} for each box"
-        label = f"{lint_text.MAX_EDGE_LABEL_WORDS} words"
-        participants = str(lint_text.MAX_SEQUENCE_PARTICIPANTS)
-        row = str(lint_text.MAX_BOXES_IN_ROW)
+        nodes = str(MAX_DIAGRAM_NODES)
+        links = f"{MAX_LINKS_PER_NODE:g} for each box"
+        label = f"{MAX_EDGE_LABEL_WORDS} words"
+        participants = str(MAX_SEQUENCE_PARTICIPANTS)
+        row = str(MAX_BOXES_IN_ROW)
         self.assertEqual(self.row("Boxes in a diagram"), [nodes, nodes])
         self.assertEqual(self.row("Boxes in one row of a flowchart"), [row, row])
         self.assertIn(f"Draw a chain of more than {row} boxes from top to bottom", read("SKILL.md"))
@@ -219,7 +226,7 @@ class LimitTest(unittest.TestCase):
         self.assertEqual(self.row("Lines in a card of `draw_flow.py`"), [str(draw_flow.MAX_LINES)] * 2)
         self.assertIn(f"not more than {draw_flow.MAX_LINES} lines in a card and not more than {draw_flow.MAX_STEPS} steps",
                       read("references/reader-aids.md"))
-        rule = f"Use not more than {nodes} boxes, {lint_text.MAX_LINKS_PER_NODE:g} links for each box, and {lint_text.MAX_EDGE_LABEL_WORDS} words in an edge label"
+        rule = f"Use not more than {nodes} boxes, {MAX_LINKS_PER_NODE:g} links for each box, and {MAX_EDGE_LABEL_WORDS} words in an edge label"
         self.assertIn(rule, read("SKILL.md"))
 
 

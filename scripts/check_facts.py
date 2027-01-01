@@ -47,10 +47,7 @@ from ctw.config import find_config, load_config  # noqa: E402
 from ctw.console import UsageError, read_text, use_utf8_output  # noqa: E402
 from ctw.facts.compare import Finding, check, length_of, same_language  # noqa: E402
 from ctw.facts.ledger import load_ledger  # noqa: E402
-from ctw.facts.text import Text  # noqa: E402, F401
-from ctw.facts.tokens import extract_tokens  # noqa: E402, F401
 from ctw.languages import LANGUAGES, document_language  # noqa: E402
-from ctw.languages.german import stem_german  # noqa: E402, F401
 
 
 def format_text(findings: list[Finding]) -> str:

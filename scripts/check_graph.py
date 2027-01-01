@@ -78,7 +78,6 @@ from ctw.graph.events import (  # noqa: E402
     read_facts,
 )
 from ctw.graph.model import Finding, count, show  # noqa: E402
-from ctw.mermaid import Diagram, parse_flowchart  # noqa: E402, F401
 
 
 @dataclass

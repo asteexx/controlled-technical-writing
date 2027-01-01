@@ -21,6 +21,8 @@ SKILL_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(SKILL_DIR / "scripts"))
 
 import check_graph  # noqa: E402
+from ctw.graph.events import DEFAULT_EVENT_PATTERN, DEFAULT_LINK_PATTERN, EventIds  # noqa: E402
+from ctw.mermaid import Diagram, parse_flowchart  # noqa: E402
 
 FACTS = """# Facts
 
@@ -90,7 +92,7 @@ def checks(result: dict) -> list[str]:
     return [f["check"] for f in result["findings"]]
 
 
-IDS = check_graph.EventIds(check_graph.DEFAULT_EVENT_PATTERN, check_graph.DEFAULT_LINK_PATTERN)
+IDS = EventIds(DEFAULT_EVENT_PATTERN, DEFAULT_LINK_PATTERN)
 
 
 class EventIdTests(unittest.TestCase):
@@ -231,9 +233,9 @@ class FactGraphTests(unittest.TestCase):
 
 
 class FlowchartTests(unittest.TestCase):
-    def parse(self, text: str) -> check_graph.Diagram:
+    def parse(self, text: str) -> Diagram:
         lines = [(number, line) for number, line in enumerate(text.splitlines(), 1)]
-        return check_graph.parse_flowchart(1, lines)
+        return parse_flowchart(1, lines)
 
     def test_labels_and_arrows(self):
         diagram = self.parse(

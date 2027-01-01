@@ -88,7 +88,7 @@ class AuditTranscriptTest(unittest.TestCase):
     def test_audit_knows_each_command_of_the_skill(self) -> None:
         """The setup scripts are not for a writer."""
         commands = {path.name for path in (Path(__file__).resolve().parent.parent / "scripts").glob("*.py")}
-        not_for_writers = {"install.py", "init_project.py", "build_references.py", "languages.py"}
+        not_for_writers = {"install.py", "init_project.py", "build_references.py"}
         self.assertEqual(commands - not_for_writers, set(audit_transcript.SCRIPTS))
 
     def test_baseline_that_drew_a_diagram(self) -> None:

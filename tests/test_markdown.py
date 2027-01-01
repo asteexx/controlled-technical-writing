@@ -15,10 +15,14 @@ SKILL_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(SKILL_DIR / "scripts"))
 
 import brief  # noqa: E402
-import check_facts  # noqa: E402
-import languages  # noqa: E402
-import lint_text  # noqa: E402
 import make_ledger  # noqa: E402
+from ctw.config import DEFAULT_CONFIG  # noqa: E402
+from ctw.facts.text import Text  # noqa: E402
+from ctw.facts.tokens import extract_tokens  # noqa: E402
+from ctw.languages import detect_language  # noqa: E402
+from ctw.languages.spanish import normalize_prose_numbers  # noqa: E402
+from ctw.lint.engine import Linter  # noqa: E402
+from ctw.lint.lexicon import Lexicon  # noqa: E402
 from ctw.markdown import fences  # noqa: E402
 
 CASES = {
@@ -56,12 +60,12 @@ class ScriptsTest(unittest.TestCase):
     """Each script that looks for code blocks gets the same text with a fence in a fence."""
 
     def test_linter(self) -> None:
-        linter = lint_text.Linter(lint_text.Lexicon(lint_text.DEFAULT_CONFIG), lint_text.DEFAULT_CONFIG, "standard")
+        linter = Linter(Lexicon(DEFAULT_CONFIG), DEFAULT_CONFIG, "standard")
         self.assertEqual([], linter.run("test.md", NESTED))
 
     def test_facts(self) -> None:
-        text = check_facts.Text(NESTED)
-        found = {(token.kind, token.key) for token in check_facts.extract_tokens(text, None)}
+        text = Text(NESTED)
+        found = {(token.kind, token.key) for token in extract_tokens(text, None)}
         self.assertIn(("number", "40 GB"), found)
         self.assertEqual([6, 7, 9], [number for number, _ in text.code_lines])  # Line 8 has no letter.
 
@@ -77,11 +81,11 @@ class ScriptsTest(unittest.TestCase):
     def test_language(self) -> None:
         """English words in a code block do not count. The closing fence can be longer."""
         example = "```text\nthe user and the server are in the list of the file, and the user is not in the list\n`````\n"
-        self.assertEqual("es", languages.detect_language("El archivo está en la carpeta de los datos.\n\n" + example))
+        self.assertEqual("es", detect_language("El archivo está en la carpeta de los datos.\n\n" + example))
 
     def test_numbers_in_code_do_not_change(self) -> None:
         text = "El límite es 1.800.\n\n~~~text\n1.800\n~~~\n"
-        self.assertEqual("El límite es 1800.\n\n~~~text\n1.800\n~~~\n", languages.normalize_prose_numbers(text))
+        self.assertEqual("El límite es 1800.\n\n~~~text\n1.800\n~~~\n", normalize_prose_numbers(text))
 
     def test_brief(self) -> None:
         """A heading in a code block is not a section of the reference file."""

@@ -40,7 +40,7 @@ With --mermaid mmdc, the Mermaid CLI (mmdc) also parses each block.
 A file can set its mode with the comment <!-- ctw-mode: specification -->.
 The linter finds the language of each file (English, Spanish, or German) from its function words. A file can set it
 with the comment <!-- ctw-language: es -->, and a project with the key "language". The word lists are in lexicons/es/
-and lexicons/de/, and the word forms are in scripts/languages.py. The rules ESP-01 to ESP-03 are for Spanish only, and
+and lexicons/de/, and the word forms are in scripts/ctw/languages/. The rules ESP-01 to ESP-03 are for Spanish only, and
 the rules DEU-01 to DEU-03 are for German only.
 Project settings: .controlled-writing.json in the directory of the file or in a parent directory.
 Only the Python standard library is necessary.
@@ -57,37 +57,21 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from ctw.config import CONFIG_NAME, DEFAULT_CONFIG, PROFILES, find_config, load_config  # noqa: E402, F401
+from ctw.config import CONFIG_NAME, PROFILES, find_config, load_config  # noqa: E402
 from ctw.console import UsageError, use_utf8_output  # noqa: E402
 from ctw.files import changed_files, display_path, exclude_rules, expand, inside, is_excluded  # noqa: E402
-from ctw.languages import LANGUAGE_NAMES, LANGUAGES, by_code  # noqa: E402
-from ctw.languages.english import LIMITS as PROFILE_LIMITS  # noqa: E402, F401
-from ctw.languages.spanish import LIMITS as PROFILE_LIMITS_ES  # noqa: E402, F401
-from ctw.lint.diagrams import (  # noqa: E402, F401
-    MAX_BOXES_IN_ROW,
-    MAX_DIAGRAM_NODES,
-    MAX_EDGE_LABEL_WORDS,
-    MAX_LINKS_PER_NODE,
-    MAX_SEQUENCE_PARTICIPANTS,
-)
+from ctw.languages import LANGUAGE_NAMES, LANGUAGES  # noqa: E402
 from ctw.lint.engine import Linter  # noqa: E402
 from ctw.lint.lexicon import Lexicon  # noqa: E402
 from ctw.lint.page import LintOptions  # noqa: E402
-from ctw.lint.report import (  # noqa: E402, F401
+from ctw.lint.report import (  # noqa: E402
     Finding,
     apply_baseline,
     format_github,
     format_text,
-    github_escape,
     read_baseline,
     write_baseline,
 )
-from ctw.markdown import Document  # noqa: E402, F401
-from ctw.mermaid import count_links, link_pairs, longest_chain, sequence_participants  # noqa: E402, F401
-
-
-def limits(profile: str, language: str) -> tuple[int, int]:
-    return by_code(language).lint.limits[profile]
 
 
 @dataclass

@@ -15,8 +15,11 @@ from pathlib import Path
 SKILL_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(SKILL_DIR / "scripts"))
 
-import lint_text  # noqa: E402
+from ctw.config import DEFAULT_CONFIG  # noqa: E402
 from ctw.languages import ALL, LANGUAGES, by_code  # noqa: E402
+from ctw.lint.engine import Linter  # noqa: E402
+from ctw.lint.lexicon import Lexicon  # noqa: E402
+from ctw.lint.page import LintOptions  # noqa: E402
 
 
 class RegistryTest(unittest.TestCase):
@@ -42,10 +45,10 @@ class RegistryTest(unittest.TestCase):
 class SignalWordTest(unittest.TestCase):
     def test_document_with_the_signal_word_of_another_language(self) -> None:
         """An English document can quote a label of a machine. The words of all languages start a risk notice: limit 25 words."""
-        config = dict(lint_text.DEFAULT_CONFIG)
+        config = dict(DEFAULT_CONFIG)
         sentence = "The " + " ".join(["machine"] * 25) + " stops."
         for word in ("WARNING", "ADVERTENCIA", "GEFAHR"):
-            linter = lint_text.Linter(lint_text.Lexicon(config), config, "standard", lint_text.LintOptions(language="en"))
+            linter = Linter(Lexicon(config), config, "standard", LintOptions(language="en"))
             messages = [f.message for f in linter.run("t.md", f"**{word}:** {sentence}\n") if f.rule == "SEN-01"]
             self.assertEqual([True], ["in a risk notice" in message for message in messages], word)
 

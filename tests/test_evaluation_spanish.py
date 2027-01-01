@@ -14,9 +14,12 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / "evaluation"), str(ROOT / "scripts")]
 
 import check_consistency  # noqa: E402
-import check_facts  # noqa: E402
 import gate  # noqa: E402
-import lint_text  # noqa: E402
+from ctw.config import DEFAULT_CONFIG  # noqa: E402
+from ctw.facts.compare import check as compare_texts  # noqa: E402
+from ctw.lint.engine import Linter  # noqa: E402
+from ctw.lint.lexicon import Lexicon  # noqa: E402
+from ctw.markdown import Document  # noqa: E402
 
 TASKS = gate.load_tasks()
 TEXTS = gate.task_texts()
@@ -132,12 +135,12 @@ class SpanishTasksTest(unittest.TestCase):
     def test_good_answers_pass_the_checks_of_the_skill(self) -> None:
         """The gate must not ask for a text that the skill reports."""
         for task in ("task-11", "task-12", "task-14"):
-            config = dict(lint_text.DEFAULT_CONFIG)
-            found = lint_text.Linter(lint_text.Lexicon(config), config, "standard").run(task, GOOD[task])
+            config = dict(DEFAULT_CONFIG)
+            found = Linter(Lexicon(config), config, "standard").run(task, GOOD[task])
             self.assertEqual([], [f"{f.rule} {f.match}" for f in found], task)
-            self.assertEqual([], check_consistency.check_counts(task, lint_text.Document(GOOD[task]), "es"))
+            self.assertEqual([], check_consistency.check_counts(task, Document(GOOD[task]), "es"))
         # Task 11 has English facts and a Spanish answer.
-        lost = [f for f in check_facts.check([("t", TEXTS["task-11"])], ("o", RUNBOOK_11)) if f.check == "lost"]
+        lost = [f for f in compare_texts([("t", TEXTS["task-11"])], ("o", RUNBOOK_11)) if f.check == "lost"]
         self.assertEqual([], [f.match for f in lost])
 
     def test_other_correct_forms_pass(self) -> None:

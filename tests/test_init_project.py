@@ -19,7 +19,9 @@ SKILL_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(SKILL_DIR / "scripts"))
 
 import init_project  # noqa: E402
-import lint_text  # noqa: E402
+from ctw.config import DEFAULT_CONFIG, load_config  # noqa: E402
+from ctw.lint.engine import Linter  # noqa: E402
+from ctw.lint.lexicon import Lexicon  # noqa: E402
 
 
 def run(repo: Path, *args: str) -> tuple[int, str]:
@@ -50,8 +52,8 @@ class InitProjectTest(unittest.TestCase):
         block = agents.split(init_project.START)[1].split(init_project.END)[0].strip("\n").splitlines()
         self.assertLessEqual(len(block), 6)
         config = json.loads(files[".controlled-writing.json"])
-        self.assertEqual(set(), set(config) - set(lint_text.DEFAULT_CONFIG))
-        lint_text.load_config(self.repo / ".controlled-writing.json")
+        self.assertEqual(set(), set(config) - set(DEFAULT_CONFIG))
+        load_config(self.repo / ".controlled-writing.json")
 
     def test_second_run_gives_the_same_files(self) -> None:
         (self.repo / "AGENTS.md").write_bytes(b"# Agents\r\n\r\nRun the tests before a commit.\r\n")
@@ -107,8 +109,8 @@ class InitProjectTest(unittest.TestCase):
     def test_block_has_no_linter_errors(self) -> None:
         run(self.repo)
         text = (self.repo / "AGENTS.md").read_text(encoding="utf-8")
-        config = dict(lint_text.DEFAULT_CONFIG)
-        found = lint_text.Linter(lint_text.Lexicon(config), config, "standard").run(Path("AGENTS.md"), text)
+        config = dict(DEFAULT_CONFIG)
+        found = Linter(Lexicon(config), config, "standard").run(Path("AGENTS.md"), text)
         self.assertEqual([], [f"{f.rule} {f.message}" for f in found if f.severity == "error"])
 
 

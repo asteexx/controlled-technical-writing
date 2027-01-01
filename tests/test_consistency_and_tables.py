@@ -22,18 +22,24 @@ SKILL_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(SKILL_DIR / "scripts"))
 
 import check_consistency  # noqa: E402
-import check_facts  # noqa: E402
-import lint_text  # noqa: E402
 import make_ledger  # noqa: E402
+from ctw.config import DEFAULT_CONFIG  # noqa: E402
+from ctw.facts.compare import check as compare_texts  # noqa: E402
+from ctw.facts.compare import Finding as FactFinding  # noqa: E402
+from ctw.facts.ledger import load_ledger  # noqa: E402
+from ctw.lint.engine import Linter  # noqa: E402
+from ctw.lint.lexicon import Lexicon  # noqa: E402
+from ctw.lint.report import Finding as LintFinding  # noqa: E402
+from ctw.markdown import Document  # noqa: E402
 
 
-def lint(text: str, config: dict | None = None) -> list[lint_text.Finding]:
-    merged = dict(lint_text.DEFAULT_CONFIG)
+def lint(text: str, config: dict | None = None) -> list[LintFinding]:
+    merged = dict(DEFAULT_CONFIG)
     merged.update(config or {})
-    return lint_text.Linter(lint_text.Lexicon(merged), merged, "standard").run(Path("test.md"), text)
+    return Linter(Lexicon(merged), merged, "standard").run(Path("test.md"), text)
 
 
-def found(text: str, rule: str, config: dict | None = None) -> list[lint_text.Finding]:
+def found(text: str, rule: str, config: dict | None = None) -> list[LintFinding]:
     return [f for f in lint(text, config) if f.rule == rule]
 
 
@@ -110,7 +116,7 @@ class FalseFindingTest(unittest.TestCase):
 
 
 def consistency(*texts: str, same_file: bool = False) -> list[check_consistency.Finding]:
-    docs = [(f"doc{n}.md", lint_text.Document(text)) for n, text in enumerate(texts, start=1)]
+    docs = [(f"doc{n}.md", Document(text)) for n, text in enumerate(texts, start=1)]
     result = [f for name, doc in docs for f in check_consistency.check_counts(name, doc)]
     return result + check_consistency.check_values(docs, same_file)
 
@@ -152,8 +158,8 @@ class ConsistencyTest(unittest.TestCase):
         self.assertEqual(["CON-02"], [f.check for f in consistency(text, same_file=True)])
 
 
-def facts(source: str, output: str, max_growth: float | None = None) -> list[check_facts.Finding]:
-    return check_facts.check([("source.md", source)], ("output.md", output), [], None, False, max_growth)
+def facts(source: str, output: str, max_growth: float | None = None) -> list[FactFinding]:
+    return compare_texts([("source.md", source)], ("output.md", output), [], None, False, max_growth)
 
 
 class FactCheckTest(unittest.TestCase):
@@ -239,9 +245,9 @@ class LedgerDraftTest(unittest.TestCase):
             source.write_text("The restore takes 15 minutes. The backup has 60 GB.\n", encoding="utf-8")
             path = Path(directory) / "ledger.json"
             path.write_text(json.dumps(make_ledger.draft([source], None)), encoding="utf-8")
-            records = check_facts.load_ledger(path, None)
+            records = load_ledger(path, None)
             source_text = source.read_text(encoding="utf-8")
-        findings = check_facts.check([("notes.md", source_text)], ("out.md", "The restore takes 15 minutes.\n"), records, None, False)
+        findings = compare_texts([("notes.md", source_text)], ("out.md", "The restore takes 15 minutes.\n"), records, None, False)
         self.assertTrue(any(f.check == "ledger" and "60 GB" in f.match for f in findings))
 
     def test_command_line(self) -> None:

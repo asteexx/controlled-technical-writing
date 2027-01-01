@@ -19,23 +19,29 @@ SKILL_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(SKILL_DIR / "scripts"))
 
 import check_facts  # noqa: E402
+from ctw.console import UsageError  # noqa: E402
+from ctw.facts.compare import check as compare_texts  # noqa: E402
+from ctw.facts.compare import Finding as FactFinding  # noqa: E402
+from ctw.facts.ledger import load_ledger  # noqa: E402
+from ctw.facts.text import Text  # noqa: E402
+from ctw.facts.tokens import extract_tokens  # noqa: E402
 
 
 def tokens(text: str, pattern: str | None = None) -> set[tuple[str, str]]:
-    return {(t.kind, t.key) for t in check_facts.extract_tokens(check_facts.Text(text), pattern) if not t.hidden}
+    return {(t.kind, t.key) for t in extract_tokens(Text(text), pattern) if not t.hidden}
 
 
-def run(source: str, output: str, ledger: list[dict] | None = None, sentences: bool = False) -> list[check_facts.Finding]:
+def run(source: str, output: str, ledger: list[dict] | None = None, sentences: bool = False) -> list[FactFinding]:
     records = []
     if ledger is not None:
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "ledger.json"
             path.write_text(json.dumps({"facts": ledger}), encoding="utf-8")
-            records = check_facts.load_ledger(path, None)
-    return check_facts.check([("source.md", source)], ("output.md", output), records, None, sentences)
+            records = load_ledger(path, None)
+    return compare_texts([("source.md", source)], ("output.md", output), records, None, sentences)
 
 
-def checks(findings: list[check_facts.Finding]) -> list[tuple[str, str]]:
+def checks(findings: list[FactFinding]) -> list[tuple[str, str]]:
     return [(f.check, f.match) for f in findings]
 
 
@@ -198,8 +204,8 @@ class LedgerTest(unittest.TestCase):
             for data in ([], {"facts": [{"id": "F1"}]}, {"facts": [{"id": "F1", "text": "x", "kind": "size", "values": [],
                                                                      "source": "user", "status": "used"}]}):
                 path.write_text(json.dumps(data), encoding="utf-8")
-                with self.subTest(data=data), self.assertRaises(check_facts.UsageError):
-                    check_facts.load_ledger(path, None)
+                with self.subTest(data=data), self.assertRaises(UsageError):
+                    load_ledger(path, None)
 
 
 class CommandLineTest(unittest.TestCase):

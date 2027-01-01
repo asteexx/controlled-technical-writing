@@ -23,6 +23,13 @@ SKILL_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(SKILL_DIR / "scripts"))
 
 import lint_text  # noqa: E402
+from ctw.config import CONFIG_NAME, DEFAULT_CONFIG  # noqa: E402
+from ctw.files import exclude_rules, is_excluded  # noqa: E402
+from ctw.lint.engine import Linter  # noqa: E402
+from ctw.lint.lexicon import Lexicon  # noqa: E402
+from ctw.lint.report import github_escape  # noqa: E402
+from ctw.lint.report import Finding as LintFinding  # noqa: E402
+from ctw.mermaid import count_links, link_pairs, longest_chain, sequence_participants  # noqa: E402
 
 SAMPLES = Path(__file__).resolve().parent / "samples"
 SKILL_FILES = [
@@ -33,18 +40,18 @@ SKILL_FILES = [
 GENERATED = {"word-replacements.md", "slop-lexicon.md"}
 
 
-def lint(text: str, mode: str = "standard", config: dict | None = None) -> list[lint_text.Finding]:
-    merged = dict(lint_text.DEFAULT_CONFIG)
+def lint(text: str, mode: str = "standard", config: dict | None = None) -> list[LintFinding]:
+    merged = dict(DEFAULT_CONFIG)
     merged.update(config or {})
-    linter = lint_text.Linter(lint_text.Lexicon(merged), merged, mode)
+    linter = Linter(Lexicon(merged), merged, mode)
     return linter.run(Path("test.md"), text)
 
 
-def rules(findings: list[lint_text.Finding], severity: str | None = None) -> set[str]:
+def rules(findings: list[LintFinding], severity: str | None = None) -> set[str]:
     return {f.rule for f in findings if severity is None or f.severity == severity}
 
 
-def errors(findings: list[lint_text.Finding]) -> list[lint_text.Finding]:
+def errors(findings: list[LintFinding]) -> list[LintFinding]:
     return [f for f in findings if f.severity == "error"]
 
 
@@ -300,8 +307,8 @@ class ModeTest(unittest.TestCase):
 
     def test_mode_marker_in_file(self) -> None:
         text = "<!-- ctw-mode: specification -->\n\nA client SHOULD retry the request.\n"
-        merged = dict(lint_text.DEFAULT_CONFIG)
-        linter = lint_text.Linter(lint_text.Lexicon(merged), merged, "standard")
+        merged = dict(DEFAULT_CONFIG)
+        linter = Linter(Lexicon(merged), merged, "standard")
         self.assertNotIn("TXT-03", rules(linter.run(Path("spec.md"), text)))
 
 
@@ -322,7 +329,7 @@ class MermaidTest(unittest.TestCase):
         return "The diagram shows the flow.\n\n" + "\n".join(quote + line for line in lines) + "\n"
 
     @staticmethod
-    def aid(findings: list[lint_text.Finding], severity: str | None = None) -> list[lint_text.Finding]:
+    def aid(findings: list[LintFinding], severity: str | None = None) -> list[LintFinding]:
         return [f for f in findings if f.rule == "AID-08" and (severity is None or f.severity == severity)]
 
     def test_examples_in_the_references_give_no_findings(self) -> None:
@@ -403,11 +410,11 @@ class MermaidTest(unittest.TestCase):
         self.assertEqual([], self.aid(lint(self.diagram(star))))
         small = "flowchart LR\n    A --> B\n    B --> A\n    A --> C\n    C --> A"
         self.assertEqual([], self.aid(lint(self.diagram(small))))
-        self.assertEqual(4, lint_text.count_links("A & B --> C & D"))
-        self.assertEqual(2, lint_text.count_links("A --> B --> C"))
-        self.assertEqual(1, lint_text.count_links("A ~~~ B --> C"))
-        self.assertEqual(1, lint_text.count_links("A <--> B"))
-        self.assertEqual(1, lint_text.count_links("A -.-> B"))
+        self.assertEqual(4, count_links("A & B --> C & D"))
+        self.assertEqual(2, count_links("A --> B --> C"))
+        self.assertEqual(1, count_links("A ~~~ B --> C"))
+        self.assertEqual(1, count_links("A <--> B"))
+        self.assertEqual(1, count_links("A -.-> B"))
 
     def test_chain_in_one_row(self) -> None:
         """A chain of 5 boxes from left to right is wider than the page."""
@@ -420,9 +427,9 @@ class MermaidTest(unittest.TestCase):
         self.assertEqual(1, len(self.aid(lint(self.diagram(five.replace("flowchart LR", "graph RL"))))))
         loop = "flowchart LR\n    A --> B --> C --> A\n    C --> D"
         self.assertEqual([], self.aid(lint(self.diagram(loop))))
-        self.assertEqual(5, lint_text.longest_chain(lint_text.link_pairs("A & B --> C --> D --> E --> F")))
-        self.assertEqual(2, lint_text.longest_chain(lint_text.link_pairs("A ~~~ B --> C")))
-        self.assertEqual(0, lint_text.longest_chain([]))
+        self.assertEqual(5, longest_chain(link_pairs("A & B --> C --> D --> E --> F")))
+        self.assertEqual(2, longest_chain(link_pairs("A ~~~ B --> C")))
+        self.assertEqual(0, longest_chain([]))
 
     def test_sequence_participants(self) -> None:
         six = "sequenceDiagram\n    participant A as Jayce, Viktor\n    actor B\n" + "\n".join(
@@ -432,7 +439,7 @@ class MermaidTest(unittest.TestCase):
         seven = six + "\n    F-->>G: shot\n    Note over A,B: text"
         found = self.aid(lint(self.diagram(seven)))
         self.assertEqual(["Sequence diagram has 7 participants (maximum 6)"], [f.message for f in found])
-        self.assertEqual({"A", "B"}, lint_text.sequence_participants(["A->>+B: go", "B-)A: back", "Note over A: x"]))
+        self.assertEqual({"A", "B"}, sequence_participants(["A->>+B: go", "B-)A: back", "Note over A: x"]))
 
     def test_other_checks(self) -> None:
         self.assertIn("direction", self.aid(lint(self.diagram("flowchart XY\n    A --> B")), "error")[0].message)
@@ -480,7 +487,7 @@ ERROR_SENTENCE = "We leverage the cache; it is fast.\n"
 
 class ExcludeTest(unittest.TestCase):
     def excluded(self, path: str, patterns: list[str]) -> bool:
-        return lint_text.is_excluded(path, lint_text.exclude_rules({"exclude": patterns}))
+        return is_excluded(path, exclude_rules({"exclude": patterns}))
 
     def test_star(self) -> None:
         self.assertTrue(self.excluded("docs/notes.md", ["docs/*.md"]))
@@ -508,7 +515,7 @@ class ExcludeTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / ".git").mkdir()
-            (root / lint_text.CONFIG_NAME).write_text(json.dumps({"exclude": ["vendor/**", "!vendor/own.md"]}), encoding="utf-8")
+            (root / CONFIG_NAME).write_text(json.dumps({"exclude": ["vendor/**", "!vendor/own.md"]}), encoding="utf-8")
             for name in ("guide.md", "vendor/lib.md", "vendor/own.md", ".hidden/x.md", "notes.txt", "image.png"):
                 (root / name).parent.mkdir(parents=True, exist_ok=True)
                 (root / name).write_text(ERROR_SENTENCE, encoding="utf-8")
@@ -619,8 +626,8 @@ class GithubFormatTest(unittest.TestCase):
             self.assertIn("title=PUN-01::Semicolon", text)
 
     def test_escaping(self) -> None:
-        self.assertEqual("a%2C b%3A c%25%0A", lint_text.github_escape("a, b: c%\n", True))
-        self.assertEqual("a, b: c%25%0A", lint_text.github_escape("a, b: c%\n"))
+        self.assertEqual("a%2C b%3A c%25%0A", github_escape("a, b: c%\n", True))
+        self.assertEqual("a, b: c%25%0A", github_escape("a, b: c%\n"))
 
 
 class CommandLineTest(unittest.TestCase):
@@ -653,7 +660,7 @@ class CommandLineTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / ".git").mkdir()
-            (root / lint_text.CONFIG_NAME).write_text(json.dumps({"variant": "en-GB"}), encoding="utf-8")
+            (root / CONFIG_NAME).write_text(json.dumps({"variant": "en-GB"}), encoding="utf-8")
             (root / "docs").mkdir()
             document = root / "docs" / "guide.md"
             document.write_text("Change the color of the label.\n", encoding="utf-8")
@@ -684,7 +691,7 @@ class OtherScriptTest(unittest.TestCase):
 PROBE_SLOP = "The tool leverages a robust and seamless design and delves into the data."
 
 
-def gen02(text: str) -> list[lint_text.Finding]:
+def gen02(text: str) -> list[LintFinding]:
     return [f for f in lint(text) if f.rule == "GEN-02"]
 
 

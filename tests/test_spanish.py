@@ -24,16 +24,25 @@ sys.path.insert(0, str(SKILL_DIR / "scripts"))
 import brief  # noqa: E402
 import check  # noqa: E402
 import check_consistency  # noqa: E402
-import check_facts  # noqa: E402
-import languages  # noqa: E402
 import lint_text  # noqa: E402
+from ctw.config import CONFIG_NAME, DEFAULT_CONFIG, load_config  # noqa: E402
+from ctw.console import UsageError  # noqa: E402
+from ctw.facts.compare import check as compare_texts  # noqa: E402
+from ctw.languages import LANGUAGES, detect_language  # noqa: E402
+from ctw.languages.shared import normalize_numbers  # noqa: E402
+from ctw.languages.spanish import adjective_forms, normalize_prose_numbers, noun_forms, verb_address, verb_forms  # noqa: E402
+from ctw.languages.spanish import LIMITS as SPANISH_LIMITS  # noqa: E402
+from ctw.lint.engine import Linter  # noqa: E402
+from ctw.lint.lexicon import Lexicon  # noqa: E402
+from ctw.lint.report import Finding as LintFinding  # noqa: E402
+from ctw.markdown import Document  # noqa: E402
 
 SAMPLES = Path(__file__).resolve().parent / "samples"
 
 
-def lint(text: str, **config) -> list[lint_text.Finding]:
-    merged = {**lint_text.DEFAULT_CONFIG, "language": "es", **config}
-    return lint_text.Linter(lint_text.Lexicon(merged), merged, config.get("mode") or "standard").run(Path("t.md"), text)
+def lint(text: str, **config) -> list[LintFinding]:
+    merged = {**DEFAULT_CONFIG, "language": "es", **config}
+    return Linter(Lexicon(merged), merged, config.get("mode") or "standard").run(Path("t.md"), text)
 
 
 def rules(text: str, **config) -> set[str]:
@@ -49,30 +58,30 @@ def run(module, *argv: str) -> tuple[int, str]:
 
 class DetectionTest(unittest.TestCase):
     def test_samples(self) -> None:
-        self.assertEqual("es", languages.detect_language((SAMPLES / "es-clean.md").read_text(encoding="utf-8")))
-        self.assertEqual("en", languages.detect_language((SAMPLES / "clean.md").read_text(encoding="utf-8")))
+        self.assertEqual("es", detect_language((SAMPLES / "es-clean.md").read_text(encoding="utf-8")))
+        self.assertEqual("en", detect_language((SAMPLES / "clean.md").read_text(encoding="utf-8")))
 
     def test_skill_files_are_english(self) -> None:
         for path in [SKILL_DIR / "SKILL.md", SKILL_DIR / "README.md", *(SKILL_DIR / "references").glob("**/*.md")]:
-            if path.parent.name in languages.LANGUAGES and path.name != "rules.md":
+            if path.parent.name in LANGUAGES and path.name != "rules.md":
                 continue  # Tables of Spanish and German words
-            self.assertEqual("en", languages.detect_language(path.read_text(encoding="utf-8")), path.name)
+            self.assertEqual("en", detect_language(path.read_text(encoding="utf-8")), path.name)
 
     def test_code_does_not_count(self) -> None:
         text = "Run the command and read the output.\n\n```\necho el la los las de que para con\n```\n"
-        self.assertEqual("en", languages.detect_language(text))
+        self.assertEqual("en", detect_language(text))
 
     def test_marker_in_code_does_not_count(self) -> None:
-        self.assertEqual("en", languages.detect_language("Write `<!-- ctw-language: es -->` in the file."))
-        self.assertEqual("es", languages.detect_language("<!-- ctw-language: es -->\nTexto."))
+        self.assertEqual("en", detect_language("Write `<!-- ctw-language: es -->` in the file."))
+        self.assertEqual("es", detect_language("<!-- ctw-language: es -->\nTexto."))
 
     def test_short_text_is_english(self) -> None:
-        self.assertEqual("en", languages.detect_language("Hola mundo."))
+        self.assertEqual("en", detect_language("Hola mundo."))
 
     def test_order_of_option_marker_and_configuration(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "a.md"
-            (Path(folder) / lint_text.CONFIG_NAME).write_text('{"language": "en"}', encoding="utf-8")
+            (Path(folder) / CONFIG_NAME).write_text('{"language": "en"}', encoding="utf-8")
 
             def language(*argv: str) -> str:
                 return next(iter(json.loads(run(lint_text, str(path), "--format", "json", *argv)[1])["languages"].values()))
@@ -87,25 +96,25 @@ class DetectionTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "c.json"
             path.write_text('{"language": "fr"}', encoding="utf-8")
-            with self.assertRaises(lint_text.UsageError):
-                lint_text.load_config(path)
+            with self.assertRaises(UsageError):
+                load_config(path)
 
 
 class WordFormTest(unittest.TestCase):
     def test_verbs(self) -> None:
-        forms = languages.verb_forms("utilizar")
+        forms = verb_forms("utilizar")
         for form in ("utilizar", "utiliza", "utilice", "utilizó", "utilizada", "utilizando", "utilícelo", "utilizarlo"):
             self.assertIn(form, forms)
 
     def test_nouns_and_adjectives(self) -> None:
-        self.assertIn("sesiones", languages.noun_forms("sesión"))
-        self.assertEqual({"robusto", "robusta", "robustos", "robustas"}, languages.adjective_forms("robusto"))
-        self.assertIn("innovadora", languages.adjective_forms("innovador"))
+        self.assertIn("sesiones", noun_forms("sesión"))
+        self.assertEqual({"robusto", "robusta", "robustos", "robustas"}, adjective_forms("robusto"))
+        self.assertIn("innovadora", adjective_forms("innovador"))
 
     def test_address(self) -> None:
         for word, address in (("Abra", "usted"), ("Ábralo", "usted"), ("abre", "tú"), ("abrir", "infinitive"),
                               ("Asegúrese", "usted"), ("haz", "tú"), ("casa", None), ("servicio", None)):
-            self.assertEqual(address, languages.verb_address(word), word)
+            self.assertEqual(address, verb_address(word), word)
 
     def test_words_with_the_form_of_a_reported_verb(self) -> None:
         """These correct words gave false findings on real documentation."""
@@ -187,11 +196,11 @@ class FactTest(unittest.TestCase):
                "La restauración dura 45 minutos. El límite es el 99,9 %. La carga era de 1.800.000 filas.")
 
     def test_same_values_in_two_languages(self) -> None:
-        self.assertEqual([], check_facts.check([("en", self.ENGLISH)], ("es", self.SPANISH)))
+        self.assertEqual([], compare_texts([("en", self.ENGLISH)], ("es", self.SPANISH)))
 
     def test_changed_values(self) -> None:
         changed = self.SPANISH.replace("6400", "6 500").replace("12 de noviembre", "13 de noviembre")
-        found = check_facts.check([("en", self.ENGLISH)], ("es", changed))
+        found = compare_texts([("en", self.ENGLISH)], ("es", changed))
         self.assertEqual({"invented", "lost"}, {f.check for f in found})
         self.assertEqual(4, len(found))
 
@@ -199,13 +208,13 @@ class FactTest(unittest.TestCase):
         for text, expected in (("1.800", "1800"), ("1 800", "1800"), ("30\u00a0000", "30000"), ("99,9 %", "99.9 %"), ("2.500,75", "2500.75"),
                                ("0,125", "0.125"), ("0.125", "0.125"), ("1,800", "1,800"), ("192.168.100.100", "192.168.100.100"),
                                ("v1.200.300", "v1.200.300")):
-            self.assertEqual(expected, languages.normalize_numbers(text), text)
-        self.assertEqual("`1.800` 1800", languages.normalize_prose_numbers("`1.800` 1.800"))
+            self.assertEqual(expected, normalize_numbers(text), text)
+        self.assertEqual("`1.800` 1800", normalize_prose_numbers("`1.800` 1.800"))
 
     def test_statements_in_one_language(self) -> None:
         output = "El equipo cambia la contraseña del administrador cada mes."
-        self.assertIn("unsupported", {f.check for f in check_facts.check([("a", self.SPANISH)], ("b", output))})
-        self.assertEqual([], check_facts.check([("a", self.SPANISH)], ("b", self.SPANISH)))
+        self.assertIn("unsupported", {f.check for f in compare_texts([("a", self.SPANISH)], ("b", output))})
+        self.assertEqual([], compare_texts([("a", self.SPANISH)], ("b", self.SPANISH)))
 
     def test_report_names_the_checks_that_did_not_run(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
@@ -221,7 +230,7 @@ class FactTest(unittest.TestCase):
 
 class ConsistencyTest(unittest.TestCase):
     def found(self, text: str) -> list[str]:
-        return [f.check for f in check_consistency.check_counts("t", lint_text.Document(text), "es")]
+        return [f.check for f in check_consistency.check_counts("t", Document(text), "es")]
 
     def test_counts(self) -> None:
         self.assertEqual(["CON-01"], self.found("El sistema tiene tres servicios:\n\n- API\n- Cola\n"))
@@ -237,7 +246,7 @@ class SkillTextTest(unittest.TestCase):
         self.assertEqual([], [f"{f.line}: {f.rule} {f.match}" for f in found if f.severity == "error"])
 
     def test_limits_in_the_text(self) -> None:
-        standard, strict = lint_text.PROFILE_LIMITS_ES["standard"], lint_text.PROFILE_LIMITS_ES["strict"]
+        standard, strict = SPANISH_LIMITS["standard"], SPANISH_LIMITS["strict"]
         self.assertIn(f"| Sentence in an instruction or a risk notice | {standard[0]} words | {strict[0]} words |", self.RULES)
         self.assertIn(f"| Sentence in information text, a note, or a table cell | {standard[1]} words | {strict[1]} words |", self.RULES)
         skill = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")
