@@ -50,6 +50,10 @@ import unicodedata
 from html import escape
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from ctw.console import use_utf8_output  # noqa: E402
+
 # Widths of the characters 32 to 126 of Arial in 1/1000 of the font size. Helvetica and Liberation Sans
 # have the same widths. An accented letter has the width of its base letter.
 REGULAR = [int(n) for n in (
@@ -448,10 +452,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("spec", type=Path, help="JSON file with the content of the diagram")
     parser.add_argument("--output", required=True, help="path of the SVG files without \"-light.svg\" and \"-dark.svg\"")
     args = parser.parse_args(argv)
-    try:
-        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    except (AttributeError, ValueError):
-        pass
+    use_utf8_output()
     try:
         spec = json.loads(args.spec.read_text(encoding="utf-8"))
         if not isinstance(spec, dict):

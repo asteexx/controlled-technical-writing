@@ -46,8 +46,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import languages  # noqa: E402
+from ctw.console import UsageError, read_text, use_utf8_output  # noqa: E402
 from ctw.markdown import QUOTE_PREFIX_RE, fenced_lines, fences  # noqa: E402
-from lint_text import UsageError, find_config, load_config  # noqa: E402
+from lint_text import find_config, load_config  # noqa: E402
 
 LEDGER_KINDS = {"number", "name", "version", "date", "owner", "decision", "other"}
 LEDGER_STATUSES = {"used", "omitted", "calculated"}
@@ -876,15 +877,6 @@ def snippet(text: str, limit: int = 80) -> str:
 # --------------------------------------------------------------------------------------------
 
 
-def read(path: Path) -> str:
-    if not path.is_file():
-        raise UsageError(f"file not found: {path}")
-    try:
-        return path.read_text(encoding="utf-8")
-    except UnicodeDecodeError:
-        return path.read_text(encoding="utf-8", errors="replace")
-
-
 def format_text(findings: list[Finding]) -> str:
     lines = []
     for f in findings:
@@ -915,18 +907,15 @@ def main(argv: list[str] | None = None) -> int:
                         help="rewrite: report when the output has more than PERCENT %% more words than the sources")
     args = parser.parse_args(argv)
 
-    try:
-        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    except (AttributeError, ValueError):
-        pass
+    use_utf8_output()
 
     try:
         if args.config and not args.config.is_file():
             raise UsageError(f"configuration not found: {args.config}")
         config = load_config(args.config or find_config(args.output.resolve()))
         pattern = config.get("identifier_pattern")
-        sources = [(str(path), read(path)) for path in args.source]
-        output = (str(args.output), read(args.output))
+        sources = [(str(path), read_text(path)) for path in args.source]
+        output = (str(args.output), read_text(args.output))
         records = load_ledger(args.ledger, pattern) if args.ledger else []
         language = config.get("language") if args.language == "auto" else args.language
         if args.language == "auto" and languages.language_marker(output[1]):

@@ -62,6 +62,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import languages  # noqa: E402
+from ctw.console import UsageError, use_utf8_output  # noqa: E402
 from ctw.markdown import QUOTE_PREFIX_RE, fenced_lines, fences  # noqa: E402
 from ctw.mermaid import mermaid_blocks  # noqa: E402
 
@@ -188,10 +189,6 @@ ROLE_RE = re.compile(
     re.IGNORECASE,
 )
 EDGE_TEXT_RE = re.compile(r"(?:--|==|-\.)(?![->=])\s*[^-=.>|\n]+?\s*(?:-->|---|==>|===|\.->|-\.-|--[ox]|==[ox])")
-
-
-class UsageError(Exception):
-    """A file or the configuration cannot be used."""
 
 
 @dataclass
@@ -2241,10 +2238,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--write-baseline", type=Path, metavar="FILE", help="write the current findings to this file")
     args = parser.parse_args(argv)
 
-    try:
-        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    except (AttributeError, ValueError):
-        pass
+    use_utf8_output()
 
     all_findings: list[Finding] = []
     configs: dict[Path | None, tuple[dict, Lexicon]] = {}

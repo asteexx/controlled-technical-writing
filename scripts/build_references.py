@@ -20,6 +20,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import languages  # noqa: E402
+from ctw.console import use_utf8_output  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 LEXICON_DIR = ROOT / "lexicons"
@@ -332,6 +333,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--check", action="store_true", help="do not write files; fail if the references are not current")
     args = parser.parse_args()
+    use_utf8_output()
 
     report = Report()
     names = sorted({name for spec in OUTPUTS for name in spec["sources"]})

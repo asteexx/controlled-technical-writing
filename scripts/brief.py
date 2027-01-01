@@ -42,6 +42,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from ctw.console import UsageError, use_utf8_output  # noqa: E402
 from ctw.markdown import fenced_lines  # noqa: E402
 
 SKILL_DIR = Path(__file__).resolve().parent.parent
@@ -80,10 +81,6 @@ LANGUAGE_RULES = {
     "es": ("references/es/rules.md", "Rules for Spanish documents"),
     "de": ("references/de/rules.md", "Rules for German documents"),
 }
-
-
-class UsageError(Exception):
-    """The command or a reference file cannot be used."""
 
 
 @functools.lru_cache(maxsize=None)
@@ -258,10 +255,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    try:
-        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    except (AttributeError, ValueError):
-        pass
+    use_utf8_output()
     try:
         print(brief(args), end="")
     except (UsageError, OSError) as exc:

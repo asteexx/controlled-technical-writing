@@ -33,6 +33,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import languages  # noqa: E402
+from ctw.console import use_utf8_output  # noqa: E402
 from lint_text import Document, TABLE_SEPARATOR_RE, parse_blocks  # noqa: E402
 
 NUMBER_WORDS = {
@@ -204,10 +205,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--same-file", action="store_true",
                         help="CON-02: also report a label with different numbers inside one file (more noise)")
     args = parser.parse_args(argv)
-    try:
-        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    except (AttributeError, ValueError):
-        pass
+    use_utf8_output()
     files = []
     language_of = {}
     for path in args.files:

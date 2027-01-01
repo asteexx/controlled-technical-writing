@@ -29,6 +29,10 @@ import json
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from ctw.console import use_utf8_output  # noqa: E402
+
 SKILL_DIR = Path(__file__).resolve().parent.parent
 SKILL_NAME = "controlled-technical-writing"
 CONFIG_NAME = ".controlled-writing.json"
@@ -158,10 +162,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--dry-run", action="store_true", help="show the changes and write nothing")
     args = parser.parse_args(argv)
 
-    try:
-        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    except (AttributeError, ValueError):
-        pass
+    use_utf8_output()
 
     repo = args.path
     if not repo.is_dir():

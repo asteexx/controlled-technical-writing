@@ -68,6 +68,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from ctw.console import UsageError, use_utf8_output  # noqa: E402
 from ctw.mermaid import mermaid_blocks  # noqa: E402
 
 DEFAULT_EVENT_PATTERN = r"E\d+"
@@ -91,10 +92,6 @@ SKIP_LINE_WORDS = {"flowchart", "graph", "subgraph", "end", "direction", "classD
 FLOW_WORDS = {"TB", "TD", "BT", "RL", "LR", "end"}
 DEPENDENCIES_MARKER_RE = re.compile(r"^\s*%%\s*dependencies\b", re.IGNORECASE)
 MAX_KEY_EVENTS = 15  # One diagram has not more than 15 boxes (AID-08).
-
-
-class UsageError(Exception):
-    """The command or an input file cannot be used."""
 
 
 @dataclass
@@ -1037,6 +1034,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--format", choices=["text", "json"], default="text")
     parser.add_argument("--show", type=int, default=15, help="number of items in a list of the text output (0 = all)")
     args = parser.parse_args(argv)
+    use_utf8_output()
 
     try:
         if not args.facts and not args.document:

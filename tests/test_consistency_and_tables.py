@@ -10,10 +10,12 @@ from __future__ import annotations
 
 import io
 import json
+import os
+import subprocess
 import sys
 import tempfile
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
 SKILL_DIR = Path(__file__).resolve().parent.parent
@@ -251,6 +253,37 @@ class LedgerDraftTest(unittest.TestCase):
                 code = make_ledger.main(["--source", str(source), "--output", str(target)])
             self.assertEqual(0, code)
             self.assertEqual(1, len(json.loads(target.read_text(encoding="utf-8"))["facts"]))
+
+    def test_output_folder_is_created(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "notes.md"
+            source.write_text("The restore takes 15 minutes.\n", encoding="utf-8")
+            target = Path(directory) / "new" / "folder" / "ledger.json"
+            with redirect_stdout(io.StringIO()):
+                code = make_ledger.main(["--source", str(source), "--output", str(target)])
+            self.assertEqual(0, code)
+            self.assertTrue(target.is_file())
+
+    def test_output_that_cannot_be_written(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "notes.md"
+            source.write_text("The restore takes 15 minutes.\n", encoding="utf-8")
+            errors = io.StringIO()
+            with redirect_stdout(io.StringIO()), redirect_stderr(errors):
+                code = make_ledger.main(["--source", str(source), "--output", str(source / "ledger.json")])
+        self.assertEqual(2, code)
+        self.assertIn(f"make_ledger.py: cannot write {source / 'ledger.json'}: ", errors.getvalue())
+
+    def test_console_with_another_encoding(self) -> None:
+        """The name of the output file has letters that the console cannot show."""
+        with tempfile.TemporaryDirectory() as directory:
+            (Path(directory) / "notes.md").write_text("The restore takes 15 minutes.\n", encoding="utf-8")
+            result = subprocess.run(
+                [sys.executable, str(SKILL_DIR / "scripts" / "make_ledger.py"), "--source", "notes.md", "--output", "отчёт.json"],
+                capture_output=True, text=True, encoding="utf-8", cwd=directory, env={**os.environ, "PYTHONIOENCODING": "cp1252"},
+            )
+        self.assertEqual((0, ""), (result.returncode, result.stderr))
+        self.assertIn("отчёт.json", result.stdout)
 
 
 class TermsOrderTest(unittest.TestCase):

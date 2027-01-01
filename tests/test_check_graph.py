@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import io
 import json
+import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -349,6 +351,19 @@ class PlaceOfDiagramTests(unittest.TestCase):
             path = write(directory, "answer.md", "````markdown\n" + self.DIAGRAM + "````\n")
             code, result = run_json(["--document", path, "--goal-node", "B"])
         self.assertEqual((0, ["no-flowchart"]), (code, checks(result)))
+
+
+class ConsoleTests(unittest.TestCase):
+    def test_console_with_another_encoding(self) -> None:
+        """A Windows console can have the encoding cp1252. It has no Cyrillic letters."""
+        with tempfile.TemporaryDirectory() as directory:
+            path = write(directory, "answer.md", '```mermaid\nflowchart TD\n  A["Start"] --> B["Жук"]\n```\n')
+            result = subprocess.run(
+                [sys.executable, str(SKILL_DIR / "scripts" / "check_graph.py"), "--document", path, "--goal-node", "B"],
+                capture_output=True, text=True, encoding="utf-8", env={**os.environ, "PYTHONIOENCODING": "cp1252"},
+            )
+        self.assertEqual((0, ""), (result.returncode, result.stderr))
+        self.assertIn('Goal: B "Жук"', result.stdout)
 
 
 class Version152Tests(unittest.TestCase):

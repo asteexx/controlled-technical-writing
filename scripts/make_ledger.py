@@ -31,9 +31,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from ctw.console import UsageError, read_text, use_utf8_output  # noqa: E402
 from ctw.markdown import fenced_lines  # noqa: E402
-from check_facts import Text, extract_tokens, read  # noqa: E402
-from lint_text import UsageError, find_config, load_config  # noqa: E402
+from check_facts import Text, extract_tokens  # noqa: E402
+from lint_text import find_config, load_config  # noqa: E402
 
 KIND_ORDER = ["date", "version", "number", "identifier", "code", "url", "name"]
 LEDGER_KIND = {"date": "date", "version": "version", "number": "number", "identifier": "other",
@@ -60,7 +61,7 @@ def draft(sources: list[Path], identifier_pattern: str | None, all_lines: bool =
     records = []
     without_values = 0
     for path in sources:
-        raw = read(path)
+        raw = read_text(path)
         text = Text(raw)
         lines = text.raw.split("\n")
         by_line: dict[int, list] = {}
@@ -99,6 +100,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--all-lines", action="store_true",
                         help="also make a record for each text line without values (narrative facts)")
     args = parser.parse_args(argv)
+    use_utf8_output()
     try:
         config = load_config(args.config or find_config(args.source[0].resolve()))
         ledger = draft(args.source, config.get("identifier_pattern"), args.all_lines)
@@ -106,7 +108,12 @@ def main(argv: list[str] | None = None) -> int:
         print(f"make_ledger.py: {exc}", file=sys.stderr)
         return 2
     without_values = ledger.pop("_lines_without_values")
-    args.output.write_text(json.dumps(ledger, indent=2, ensure_ascii=False), encoding="utf-8")
+    try:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps(ledger, indent=2, ensure_ascii=False), encoding="utf-8")
+    except OSError as exc:
+        print(f"make_ledger.py: cannot write {args.output}: {exc}", file=sys.stderr)
+        return 2
     values = sum(len(r["values"]) for r in ledger["facts"])
     print(f"{len(ledger['facts'])} records with {values} values written to {args.output}.")
     if not args.all_lines and without_values:

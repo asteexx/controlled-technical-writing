@@ -41,6 +41,10 @@ import sys
 import time
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from ctw.console import use_utf8_output  # noqa: E402
+
 SKILL_DIR = Path(__file__).resolve().parent.parent
 IGNORE = shutil.ignore_patterns("__pycache__", "*.pyc", ".git", ".gitignore", ".DS_Store")
 TOP_LEVEL_IGNORE = {"tests", "planning", "evaluation"}
@@ -233,10 +237,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--dry-run", action="store_true", help="show the actions and change nothing")
     args = parser.parse_args(argv)
 
-    try:
-        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    except (AttributeError, ValueError):
-        pass
+    use_utf8_output()
 
     try:
         if args.project is not None and not args.project.is_dir():

@@ -38,10 +38,7 @@ import check_consistency  # noqa: E402
 import check_facts  # noqa: E402
 import check_graph  # noqa: E402
 import lint_text  # noqa: E402
-
-
-class UsageError(Exception):
-    """The command or a file cannot be used."""
+from ctw.console import UsageError, use_utf8_output  # noqa: E402
 
 
 def run(module, argv: list[str]) -> tuple[int, dict]:
@@ -157,10 +154,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--goal-node", metavar="ID", help="node ID of the goal in a diagram of dependencies")
     parser.add_argument("--format", choices=["text", "json"], default="text")
     args = parser.parse_args(argv)
-    try:
-        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    except (AttributeError, ValueError):
-        pass
+    use_utf8_output()
     try:
         for path in args.documents:
             if not path.is_file():
