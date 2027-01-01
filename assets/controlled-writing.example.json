@@ -1,0 +1,28 @@
+{
+  "language": null,
+  "variant": "en-US",
+  "mode": "standard",
+  "permitted_abbreviations": null,
+  "extra_abbreviations": ["SLA", "SSO"],
+  "identifier_pattern": "\\b(INC|CHG|DEC)-\\d+\\b",
+  "forbidden_synonyms": {
+    "worker": ["job runner", "executor"],
+    "tenant": ["customer account", "org"]
+  },
+  "lists": [
+    {
+      "id": "project_words",
+      "title": "Project words",
+      "rule": "VOC-03",
+      "description": "Words that reviewers corrected more than once.",
+      "severity": "warning",
+      "entries": [
+        {"term": "master branch", "replace": ["main branch"], "source": ["OWN"]}
+      ]
+    }
+  ],
+  "disable": [],
+  "exclude": ["CHANGELOG.md", "vendor/**", "!vendor/our-notes.md"],
+  "bold_in_sentence": "warning",
+  "heading_case": "sentence"
+}

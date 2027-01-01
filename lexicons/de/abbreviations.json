@@ -1,0 +1,333 @@
+{
+  "schema_version": 1,
+  "lists": [
+    {
+      "id": "de_known_abbreviations",
+      "title": "Well-known abbreviations in German",
+      "rule": "VOC-10",
+      "description": "These abbreviations need no definition, together with the English list in lexicons/abbreviations.json.",
+      "severity": "allow",
+      "case_sensitive": true,
+      "entries": [
+        {
+          "term": "IT",
+          "note": "Informationstechnik",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "KI",
+          "note": "Künstliche Intelligenz",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "EDV",
+          "note": "Elektronische Datenverarbeitung",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "DSGVO",
+          "note": "Datenschutz-Grundverordnung",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "BSI",
+          "note": "Bundesamt für Sicherheit in der Informationstechnik",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "DIN",
+          "note": "Deutsches Institut für Normung",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "TÜV",
+          "note": "Technischer Überwachungsverein",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "USA",
+          "note": "Vereinigte Staaten von Amerika",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "AG",
+          "note": "Aktiengesellschaft",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "KG",
+          "note": "Kommanditgesellschaft",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "GmbH",
+          "note": "Gesellschaft mit beschränkter Haftung",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "IBAN",
+          "note": "Internationale Bankkontonummer",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "PLZ",
+          "note": "Postleitzahl",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "PIN",
+          "note": "Persönliche Identifikationsnummer",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "MwSt",
+          "note": "Mehrwertsteuer",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "USt",
+          "note": "Umsatzsteuer",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "MEZ",
+          "note": "Mitteleuropäische Zeit",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "MESZ",
+          "note": "Mitteleuropäische Sommerzeit",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "LKW",
+          "note": "Lastkraftwagen",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "PKW",
+          "note": "Personenkraftwagen",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "BGB",
+          "note": "Bürgerliches Gesetzbuch",
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_not_abbreviations",
+      "title": "Uppercase words that are not abbreviations",
+      "rule": "VOC-10",
+      "description": "The linter does not report these words.",
+      "severity": "allow",
+      "case_sensitive": true,
+      "entries": [
+        {
+          "term": "GEFAHR",
+          "note": "Signal word of a risk notice (SAF-01)",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "WARNUNG",
+          "note": "Signal word of a risk notice (SAF-01)",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "VORSICHT",
+          "note": "Signal word of a risk notice (SAF-01)",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "ACHTUNG",
+          "note": "Signal word of a risk notice (SAF-01)",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "HINWEIS",
+          "note": "Label of a note",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "WICHTIG",
+          "note": "Label of a note",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "TIPP",
+          "note": "Label of a note",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "MUSS",
+          "note": "Requirement keyword (TXT-03)",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "MÜSSEN",
+          "note": "Requirement keyword (TXT-03)",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "DARF",
+          "note": "Requirement keyword (TXT-03)",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "DÜRFEN",
+          "note": "Requirement keyword (TXT-03)",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "SOLL",
+          "note": "Requirement keyword (TXT-03)",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "SOLLEN",
+          "note": "Requirement keyword (TXT-03)",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "SOLLTE",
+          "note": "Requirement keyword (TXT-03)",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "SOLLTEN",
+          "note": "Requirement keyword (TXT-03)",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "KANN",
+          "note": "Requirement keyword (TXT-03)",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "KÖNNEN",
+          "note": "Requirement keyword (TXT-03)",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "NICHT",
+          "note": "Requirement keyword (TXT-03)",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "ERFORDERLICH",
+          "note": "Requirement keyword (TXT-03)",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "EMPFOHLEN",
+          "note": "Requirement keyword (TXT-03)",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "OPTIONAL",
+          "note": "Requirement keyword (TXT-03)",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "VERBOTEN",
+          "note": "Requirement keyword (TXT-03)",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "OFFEN",
+          "note": "Open-item marker, if the project uses it",
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    }
+  ]
+}

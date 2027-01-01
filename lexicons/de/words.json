@@ -1,0 +1,2181 @@
+{
+  "schema_version": 1,
+  "lists": [
+    {
+      "id": "de_plain_words",
+      "title": "Plain words",
+      "rule": "VOC-01",
+      "description": "Use the short, common word. If the verb only supports a noun (\"einen Test durchführen\"), use the verb of the action (\"testen\").",
+      "severity": "warning",
+      "entries": [
+        {
+          "term": "durchführen",
+          "inflect": "verb",
+          "replace": [
+            "<Verb der Handlung>"
+          ],
+          "note": "\"Einen Test durchführen\" becomes \"testen\".",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bführ(?:e|en|t|te|ten)\\b[^.!?\\n|]{1,80}\\bdurch\\b(?=\\s*(?:[.,:;!?)]|$|und\\b|oder\\b))",
+          "display": "führen Sie ... durch",
+          "replace": [
+            "<Verb der Handlung>"
+          ],
+          "note": "\"Führen Sie ein Update durch\" becomes \"Aktualisieren Sie\".",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "erfolgen",
+          "inflect": "verb",
+          "replace": [
+            "<Verb der Handlung>"
+          ],
+          "exclude_forms": [
+            "erfolge",
+            "erfolgens"
+          ],
+          "note": "\"Die Sicherung erfolgt täglich\" becomes \"Der Agent sichert die Daten täglich\".",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "vornehmen",
+          "replace": [
+            "<Verb der Handlung>"
+          ],
+          "forms": [
+            "vornimmt",
+            "vorgenommen",
+            "vorzunehmen"
+          ],
+          "source": [
+            "BVA"
+          ]
+        },
+        {
+          "pattern": "\\b(?:nehmen|nimmt|nehme)\\b[^.!?\\n|]{1,60}\\bvor\\b(?=\\s*(?:[.,:;!?)]|$|und\\b|oder\\b))",
+          "display": "nehmen Sie ... vor",
+          "replace": [
+            "<Verb der Handlung>"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "beinhalten",
+          "inflect": "verb",
+          "replace": [
+            "enthalten"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "aufweisen",
+          "replace": [
+            "haben"
+          ],
+          "forms": [
+            "aufweist",
+            "aufwies",
+            "aufgewiesen"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bweis(?:t|en)\\b[^.!?\\n|]{1,60}\\bauf\\b(?=\\s*(?:[.,:;!?)]|$|und\\b|oder\\b))",
+          "display": "weist ... auf",
+          "replace": [
+            "hat"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bstell(?:t|en)\\b[^.!?\\n|]{1,60}\\bdar\\b(?=\\s*(?:[.,:;!?)]|$|und\\b|oder\\b))",
+          "display": "stellt ... dar",
+          "replace": [
+            "ist",
+            "zeigt"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bverfüg(?:t|en|te|ten|st|e)\\b(?:\\s+[\\w-]+){0,3}?\\s+über\\b",
+          "display": "verfügen über",
+          "replace": [
+            "haben"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bin der Lage\\b",
+          "display": "in der Lage sein",
+          "replace": [
+            "können"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bermöglich(?:t|en)\\s+(?:es\\s+)?(?:Ihnen|dir)\\b",
+          "display": "ermöglicht es Ihnen",
+          "replace": [
+            "Sie können"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "gewährleisten",
+          "inflect": "verb",
+          "replace": [
+            "sicherstellen"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b[Bb]edürfen\\b|\\b[Bb]edarf\\s+(?:eine[rs]|de[rs])\\b",
+          "display": "bedürfen, bedarf einer",
+          "replace": [
+            "brauchen",
+            "benötigen"
+          ],
+          "source": [
+            "BVA"
+          ]
+        },
+        {
+          "term": "erwerben",
+          "replace": [
+            "kaufen"
+          ],
+          "forms": [
+            "erwirbt",
+            "erworben"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "modifizieren",
+          "inflect": "verb",
+          "replace": [
+            "ändern"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "initiieren",
+          "inflect": "verb",
+          "replace": [
+            "starten"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "terminieren",
+          "inflect": "verb",
+          "replace": [
+            "beenden",
+            "planen"
+          ],
+          "note": "The word has two meanings: to stop, and to set a date.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "selektieren",
+          "inflect": "verb",
+          "replace": [
+            "auswählen"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "verifizieren",
+          "inflect": "verb",
+          "replace": [
+            "prüfen"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "evaluieren",
+          "inflect": "verb",
+          "replace": [
+            "prüfen",
+            "bewerten"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "eruieren",
+          "inflect": "verb",
+          "replace": [
+            "ermitteln"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "separieren",
+          "inflect": "verb",
+          "replace": [
+            "trennen"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "substituieren",
+          "inflect": "verb",
+          "replace": [
+            "ersetzen"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "visualisieren",
+          "inflect": "verb",
+          "replace": [
+            "zeigen"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "tangieren",
+          "inflect": "verb",
+          "replace": [
+            "betreffen"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "involvieren",
+          "inflect": "verb",
+          "replace": [
+            "beteiligen"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "spezifizieren",
+          "inflect": "verb",
+          "replace": [
+            "angeben",
+            "festlegen"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "limitieren",
+          "inflect": "verb",
+          "replace": [
+            "begrenzen"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "aufzeigen",
+          "inflect": "verb",
+          "replace": [
+            "zeigen"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "abklären",
+          "inflect": "verb",
+          "replace": [
+            "klären"
+          ],
+          "source": [
+            "BVA"
+          ]
+        },
+        {
+          "term": "fragestellung",
+          "inflect": "noun",
+          "replace": [
+            "Frage"
+          ],
+          "source": [
+            "BVA"
+          ]
+        },
+        {
+          "term": "zielsetzung",
+          "inflect": "noun",
+          "replace": [
+            "Ziel"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "problematik",
+          "inflect": "noun",
+          "replace": [
+            "Problem"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "problemstellung",
+          "inflect": "noun",
+          "replace": [
+            "Problem"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "thematik",
+          "inflect": "noun",
+          "replace": [
+            "Thema"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "aufgabenstellung",
+          "inflect": "noun",
+          "replace": [
+            "Aufgabe"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "funktionalität",
+          "inflect": "noun",
+          "replace": [
+            "Funktion"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "räumlichkeit",
+          "inflect": "noun",
+          "replace": [
+            "Raum"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "begrifflichkeit",
+          "inflect": "noun",
+          "replace": [
+            "Begriff"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "vorgehensweise",
+          "inflect": "noun",
+          "replace": [
+            "Vorgehen"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "mittels",
+          "replace": [
+            "mit"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "unter zuhilfenahme von",
+          "replace": [
+            "mit"
+          ],
+          "source": [
+            "BVA"
+          ]
+        },
+        {
+          "term": "mithilfe von",
+          "replace": [
+            "mit"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "mit hilfe von",
+          "replace": [
+            "mit"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bunter Verwendung\\s+(?:von|eine[rs]|de[rs])\\b",
+          "display": "unter Verwendung von",
+          "replace": [
+            "mit"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "zwecks",
+          "replace": [
+            "für",
+            "um ... zu"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "seitens",
+          "replace": [
+            "von"
+          ],
+          "note": "Better: name the actor and use the active voice.",
+          "source": [
+            "BVA"
+          ]
+        },
+        {
+          "term": "bezüglich",
+          "replace": [
+            "zu",
+            "über",
+            "für"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "hinsichtlich",
+          "replace": [
+            "zu",
+            "über",
+            "für"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "in bezug auf",
+          "replace": [
+            "zu",
+            "über",
+            "für"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "im hinblick auf",
+          "replace": [
+            "für"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "mit blick auf",
+          "replace": [
+            "für"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "gemäß",
+          "replace": [
+            "nach"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "infolge",
+          "replace": [
+            "wegen"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "binnen",
+          "replace": [
+            "in"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "nebst",
+          "replace": [
+            "mit"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bim (?:Rahmen|Zuge)\\s+(?:von|de[rs]|eine[rs]|diese[rs]|unsere[rs])\\b",
+          "display": "im Rahmen von, im Zuge der",
+          "replace": [
+            "bei",
+            "in",
+            "mit"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bauf (?:der )?(?:Basis|Grundlage)\\s+(?:von|de[rs]|eine[rs])\\b",
+          "display": "auf Basis von",
+          "replace": [
+            "mit",
+            "nach"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bim Falle?\\s+(?:von|eine[rs]|de[rs])\\b|\\b(?:im|für den) Fall,\\s+dass\\b",
+          "display": "im Falle von, für den Fall, dass",
+          "replace": [
+            "bei",
+            "wenn"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "in abhängigkeit von",
+          "replace": [
+            "je nach"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "sofern",
+          "replace": [
+            "wenn"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "wohingegen",
+          "replace": [
+            "aber"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "obgleich",
+          "replace": [
+            "obwohl"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "obschon",
+          "replace": [
+            "obwohl"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "wenngleich",
+          "replace": [
+            "obwohl"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "zumal",
+          "replace": [
+            "weil"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "respektive",
+          "replace": [
+            "und",
+            "oder"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "sowie",
+          "replace": [
+            "und"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bund/oder\\b",
+          "display": "und/oder",
+          "replace": [
+            "oder",
+            "<X, Y oder beide>"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "lediglich",
+          "replace": [
+            "nur"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "ausschließlich",
+          "replace": [
+            "nur"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "unverzüglich",
+          "replace": [
+            "sofort"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "umgehend",
+          "replace": [
+            "sofort"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "zeitnah",
+          "action": "quantify",
+          "note": "Give the time.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "zeitgleich",
+          "replace": [
+            "gleichzeitig"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "vorab",
+          "replace": [
+            "vorher"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "im vorfeld",
+          "replace": [
+            "vorher"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "im nachgang",
+          "replace": [
+            "danach"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "im anschluss an",
+          "replace": [
+            "nach"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bnachfolgende[nrsm]?\\b",
+          "display": "nachfolgend",
+          "replace": [
+            "folgend"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "(?-i:\\baktuell\\b)(?!\\s*(?:ist|sind|bleib\\w*|hält|halten|zu|und|oder|[.,:;!?)|]|$))",
+          "display": "aktuell (adverb)",
+          "action": "delete",
+          "note": "Delete, or give the date. \"Die aktuelle Version\" and \"ist aktuell\" are correct.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "derzeit",
+          "action": "delete",
+          "note": "Delete, or give the date.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "momentan",
+          "action": "delete",
+          "note": "Delete, or give the date.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "gegenwärtig",
+          "action": "delete",
+          "note": "Delete, or give the date.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "zurzeit",
+          "action": "delete",
+          "note": "Delete, or give the date.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "heutzutage",
+          "action": "delete",
+          "note": "Delete, or give the date.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bzum (?:jetzigen|aktuellen|gegenwärtigen|derzeitigen) Zeitpunkt\\b",
+          "display": "zum jetzigen Zeitpunkt",
+          "action": "delete",
+          "note": "Delete, or give the date.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:das|dem|des|die|der)\\s+vorliegende[n]?\\s+(?:Dokuments?|Anleitung|Berichts?|Leitfadens?|Handbuchs?)\\b",
+          "display": "das vorliegende Dokument",
+          "replace": [
+            "dieses Dokument"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "jeweilig",
+          "inflect": "adj",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "etwaig",
+          "inflect": "adj",
+          "replace": [
+            "möglich"
+          ],
+          "note": "Or delete the word.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bentsprechende[nrsm]?\\b",
+          "display": "die entsprechende Datei",
+          "replace": [
+            "<Name>"
+          ],
+          "note": "Name the item: \"die Datei config.yaml\".",
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_restricted_meanings",
+      "title": "Words with one permitted meaning",
+      "rule": "VOC-02",
+      "description": "These words have a second meaning that the reader can misunderstand. Use them only with the first meaning.",
+      "severity": "warning",
+      "entries": [
+        {
+          "pattern": "\\büber\\s+(?:den\\s+|die\\s+)?(?=\\d)(?!\\d+\\.\\d+\\.\\d|\\d+:\\d)",
+          "display": "über + number",
+          "replace": [
+            "mehr als"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bunter\\s+(?=\\d[\\d.,]*\\s?(?:%|(?:Prozent|[KMGT]i?B|ms|Sekunden?|Minuten?|Stunden?|Tagen?|Nachrichten|Anfragen|Zeilen|Dateien|Euro)\\b))",
+          "display": "unter + number",
+          "replace": [
+            "weniger als"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:rund|etwa|zirka|circa|knapp|gut|um die|an die)\\s+(?=\\d)",
+          "display": "rund, etwa, knapp, gut + number",
+          "replace": [
+            "ungefähr"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "(?:^\\s*|[.!?:]\\s+|,\\s+)da\\s+(?:der|die|das|Sie|sie|er|es|wir|ein|eine|dies\\w*|kein\\w*|alle)\\b",
+          "display": "da (meaning because)",
+          "replace": [
+            "weil"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bSchlüssel(?:rolle|faktor|element|aspekt|komponente|konzept|funktion|merkmal|punkt)(?:en|e|n|s|es)?\\b",
+          "display": "Schlüsselfaktor (meaning important)",
+          "replace": [
+            "Haupt-",
+            "wichtig"
+          ],
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_false_friends",
+      "title": "False friends",
+      "rule": "VOC-14",
+      "description": "A word that has the form of the English word, but a different meaning in German.",
+      "severity": "warning",
+      "entries": [
+        {
+          "term": "eventuell",
+          "inflect": "adj",
+          "replace": [
+            "möglicherweise",
+            "wenn <Bedingung>"
+          ],
+          "note": "\"Eventually\" is \"schließlich\". In German, \"eventuell\" is \"possibly\".",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "realisieren",
+          "inflect": "verb",
+          "replace": [
+            "umsetzen",
+            "erstellen",
+            "erkennen"
+          ],
+          "note": "\"To realize\" (to notice) is \"erkennen\".",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\badressier\\w*\\b(?=[^.!?\\n]{0,40}\\b(?:Problem|Fehler|Thema|Lücke|Schwachstelle|Herausforderung|Anforderung))|\\b(?:Problem|Fehler|Thema|Lücke|Schwachstelle|Herausforderung|Anforderung)\\w*\\b[^.!?\\n]{0,40}\\badressier\\w*",
+          "display": "ein Problem adressieren",
+          "replace": [
+            "beheben",
+            "lösen"
+          ],
+          "note": "Correct for an address in the memory or in a network.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b[Ii]n\\s+(?:19|20)\\d{2}\\b",
+          "display": "in 2026",
+          "replace": [
+            "2026",
+            "im Jahr 2026"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bmach(?:t|en|te)\\b(?:\\s+\\w+){0,3}\\s+Sinn\\b|\\bSinn\\s+mach(?:t|en)\\b",
+          "display": "Sinn machen",
+          "replace": [
+            "ist sinnvoll"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "einmal mehr",
+          "replace": [
+            "wieder"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "konkurrierend",
+          "inflect": "adj",
+          "replace": [
+            "gleichzeitig"
+          ],
+          "note": "\"Concurrent\" is \"gleichzeitig\".",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bkontrollier(?:t|en|te|ten)\\b",
+          "display": "kontrollieren",
+          "replace": [
+            "steuern",
+            "prüfen"
+          ],
+          "note": "\"To control\" is \"steuern\". \"To check\" is \"prüfen\".",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bsensitive[nrsm]?\\b",
+          "display": "sensitive Daten",
+          "replace": [
+            "vertraulich"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "billion",
+          "inflect": "noun",
+          "replace": [
+            "Milliarde"
+          ],
+          "severity": "review",
+          "note": "The English \"billion\" is \"Milliarde\". The German \"Billion\" is 10^12.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bbasierend auf\\b",
+          "display": "basierend auf",
+          "replace": [
+            "nach",
+            "mit",
+            "auf der Grundlage von"
+          ],
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_anglicisms",
+      "title": "Anglicisms and jargon",
+      "rule": "VOC-08",
+      "description": "Use the German word if it is in common use. A term of the UI, the code, or the project glossary is correct (VOC-04).",
+      "severity": "warning",
+      "entries": [
+        {
+          "term": "deployen",
+          "inflect": "verb",
+          "replace": [
+            "bereitstellen"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "downloaden",
+          "inflect": "verb",
+          "replace": [
+            "herunterladen"
+          ],
+          "forms": [
+            "gedownloadet",
+            "downgeloadet"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "uploaden",
+          "inflect": "verb",
+          "replace": [
+            "hochladen"
+          ],
+          "forms": [
+            "geuploadet",
+            "upgeloadet"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "updaten",
+          "inflect": "verb",
+          "replace": [
+            "aktualisieren"
+          ],
+          "forms": [
+            "upgedatet",
+            "geupdatet"
+          ],
+          "exclude_forms": [
+            "update",
+            "updates"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "upgraden",
+          "inflect": "verb",
+          "replace": [
+            "aktualisieren",
+            "auf Version <Version> umstellen"
+          ],
+          "forms": [
+            "upgegradet",
+            "geupgradet"
+          ],
+          "exclude_forms": [
+            "upgrade",
+            "upgrades"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "einloggen",
+          "inflect": "verb",
+          "replace": [
+            "anmelden"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "ausloggen",
+          "inflect": "verb",
+          "replace": [
+            "abmelden"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "canceln",
+          "inflect": "verb",
+          "replace": [
+            "abbrechen"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "checken",
+          "inflect": "verb",
+          "replace": [
+            "prüfen"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "triggern",
+          "inflect": "verb",
+          "replace": [
+            "auslösen",
+            "starten"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "managen",
+          "inflect": "verb",
+          "replace": [
+            "verwalten"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "handeln",
+          "inflect": "verb",
+          "replace": [
+            "verarbeiten"
+          ],
+          "severity": "review",
+          "note": "Only for the English meaning \"to handle\".",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "customizen",
+          "inflect": "verb",
+          "replace": [
+            "anpassen"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "connecten",
+          "inflect": "verb",
+          "replace": [
+            "verbinden"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "fixen",
+          "inflect": "verb",
+          "replace": [
+            "beheben"
+          ],
+          "exclude_forms": [
+            "fixe",
+            "fixes",
+            "fixer",
+            "fixem",
+            "fixen"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "mergen",
+          "inflect": "verb",
+          "replace": [
+            "zusammenführen"
+          ],
+          "exclude_forms": [
+            "merge",
+            "merges"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "committen",
+          "inflect": "verb",
+          "replace": [
+            "einen Commit erstellen"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "pushen",
+          "inflect": "verb",
+          "replace": [
+            "übertragen"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "pullen",
+          "inflect": "verb",
+          "replace": [
+            "abrufen"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "resetten",
+          "inflect": "verb",
+          "replace": [
+            "zurücksetzen"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "tracken",
+          "inflect": "verb",
+          "replace": [
+            "erfassen",
+            "verfolgen"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "releasen",
+          "inflect": "verb",
+          "replace": [
+            "veröffentlichen"
+          ],
+          "exclude_forms": [
+            "release",
+            "releases"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "supporten",
+          "inflect": "verb",
+          "replace": [
+            "unterstützen"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "enablen",
+          "inflect": "verb",
+          "replace": [
+            "aktivieren"
+          ],
+          "exclude_forms": [
+            "enable"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "disablen",
+          "inflect": "verb",
+          "replace": [
+            "deaktivieren"
+          ],
+          "exclude_forms": [
+            "disable"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "sharen",
+          "inflect": "verb",
+          "replace": [
+            "teilen"
+          ],
+          "exclude_forms": [
+            "share"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "syncen",
+          "inflect": "verb",
+          "replace": [
+            "synchronisieren"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "skippen",
+          "inflect": "verb",
+          "replace": [
+            "überspringen"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "droppen",
+          "inflect": "verb",
+          "replace": [
+            "verwerfen",
+            "löschen"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "reviewen",
+          "inflect": "verb",
+          "replace": [
+            "prüfen"
+          ],
+          "exclude_forms": [
+            "review",
+            "reviews"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "onboarden",
+          "inflect": "verb",
+          "replace": [
+            "einarbeiten"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "challengen",
+          "inflect": "verb",
+          "replace": [
+            "prüfen",
+            "infrage stellen"
+          ],
+          "exclude_forms": [
+            "challenge"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "performen",
+          "inflect": "verb",
+          "replace": [
+            "<Wert>"
+          ],
+          "note": "Give the value.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "performant",
+          "inflect": "adj",
+          "replace": [
+            "schnell"
+          ],
+          "note": "Give the value: \"antwortet in 20 ms\".",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "applikation",
+          "inflect": "noun",
+          "replace": [
+            "Anwendung"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "library",
+          "inflect": "noun",
+          "replace": [
+            "Bibliothek"
+          ],
+          "forms": [
+            "libraries"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "directory",
+          "inflect": "noun",
+          "replace": [
+            "Verzeichnis"
+          ],
+          "forms": [
+            "directories"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "folder",
+          "inflect": "noun",
+          "replace": [
+            "Ordner"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "file",
+          "inflect": "noun",
+          "replace": [
+            "Datei"
+          ],
+          "exclude_forms": [
+            "files"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "user",
+          "inflect": "noun",
+          "replace": [
+            "Person",
+            "<Rolle>",
+            "Benutzer"
+          ],
+          "exclude_forms": [
+            "users"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "setting",
+          "inflect": "noun",
+          "replace": [
+            "Einstellung"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "requirement",
+          "inflect": "noun",
+          "replace": [
+            "Anforderung"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "issue",
+          "inflect": "noun",
+          "replace": [
+            "Problem",
+            "Ticket"
+          ],
+          "note": "\"Issue\" is correct for the item of an issue tracker.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "bug",
+          "inflect": "noun",
+          "replace": [
+            "Fehler"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "feature",
+          "inflect": "noun",
+          "replace": [
+            "Funktion"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "use case",
+          "inflect": "noun",
+          "replace": [
+            "Anwendungsfall"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "best practice",
+          "inflect": "noun",
+          "replace": [
+            "empfohlenes Vorgehen"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "downtime",
+          "inflect": "noun",
+          "replace": [
+            "Ausfallzeit"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "deadline",
+          "inflect": "noun",
+          "replace": [
+            "Frist"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "roadmap",
+          "inflect": "noun",
+          "replace": [
+            "Plan"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "scope",
+          "inflect": "noun",
+          "replace": [
+            "Umfang"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "stakeholder",
+          "inflect": "noun",
+          "replace": [
+            "Beteiligte"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "meeting",
+          "inflect": "noun",
+          "replace": [
+            "Besprechung"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "learning",
+          "inflect": "noun",
+          "replace": [
+            "Erkenntnis"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "action item",
+          "inflect": "noun",
+          "replace": [
+            "Aufgabe"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "owner",
+          "inflect": "noun",
+          "replace": [
+            "zuständige Person"
+          ],
+          "exclude_forms": [
+            "owners"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "performance",
+          "inflect": "noun",
+          "replace": [
+            "Leistung",
+            "<Wert>"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "password",
+          "inflect": "noun",
+          "replace": [
+            "Passwort"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "mindset",
+          "inflect": "noun",
+          "replace": [
+            "Einstellung"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "out of the box",
+          "replace": [
+            "ohne Konfiguration"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "unter der haube",
+          "replace": [
+            "intern"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "auf knopfdruck",
+          "replace": [
+            "automatisch",
+            "mit einem Befehl"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "am ende des tages",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:Server|Dienst|Cluster|Container|Node|Anwendung|Prozess|System)\\b[^.!?\\n]{0,20}\\b(?:hängt|abschmier\\w*|abgeschmiert|abrauch\\w*|abgeraucht|spinnt|streikt)\\b",
+          "display": "der Server hängt, schmiert ab",
+          "replace": [
+            "antwortet nicht",
+            "fällt aus"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:Server|Dienst|Cluster|Container|Umgebung|Datenbank)\\b[^.!?\\n]{0,30}\\b(?:plattmach\\w*|platt gemacht|wegwerf\\w*|weggeworfen|abschieß\\w*|abgeschossen|killen|gekillt)\\b",
+          "display": "den Server plattmachen, killen",
+          "replace": [
+            "löschen",
+            "beenden"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:Stolper(?:stein|falle)|Fallstrick)(?:en|e|n|s)?\\b",
+          "display": "Stolperstein, Fallstrick",
+          "replace": [
+            "Problem"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "ins boot holen",
+          "replace": [
+            "beteiligen",
+            "informieren"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "auf dem schirm haben",
+          "replace": [
+            "kennen"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "grünes licht",
+          "replace": [
+            "Genehmigung"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:Personen|Nutzer|Benutzer|Kunden|Team)\\b[^.!?\\n]{0,30}\\babhol(?:en|t)\\b",
+          "display": "die Nutzer abholen",
+          "replace": [
+            "informieren"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "das a und o",
+          "replace": [
+            "notwendig"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "flaschenhals",
+          "replace": [
+            "Engpass"
+          ],
+          "severity": "review",
+          "note": "\"Engpass\" is correct for the component that limits the throughput.",
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_spelling",
+      "title": "Spelling",
+      "rule": "VOC-09",
+      "description": "Use the current official spelling.",
+      "severity": "warning",
+      "entries": [
+        {
+          "pattern": "\\b(?:daß|muß|mußte\\w*|müßte\\w*|läßt|Prozeß|Paßwort|Anschluß|Abschluß|Schluß|Mißbrauch|bewußt|Einfluß)\\b",
+          "display": "daß, muß, Prozeß",
+          "replace": [
+            "dass",
+            "muss",
+            "Prozess"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "(?-i:\\b(?:e-mail|e-Mail|eMail|Email|E-mail|email|EMail|eMails|Emails|emails|e-Mails|E-mails)\\b)",
+          "display": "Email, e-mail",
+          "replace": [
+            "E-Mail"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "(?-i:\\b[A-ZÄÖÜ]{2,}[a-z]?['’]s\\b)|\\b(?:App|Info|Update|Server|Container|Token|Pod|Link)['’]s\\b",
+          "display": "API's, App's",
+          "replace": [
+            "APIs",
+            "Apps"
+          ],
+          "note": "German has no apostrophe before the plural \"s\" and the genitive \"s\".",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "(?-i:\\b(?:Add-On|Plug-In|Check-In|Sign-On|Drop-Down|Back-Up)s?\\b)",
+          "display": "Add-On, Plug-In",
+          "replace": [
+            "Add-on",
+            "Plug-in"
+          ],
+          "note": "Spelling rules of 2024.",
+          "source": [
+            "MGE"
+          ]
+        },
+        {
+          "term": "desweiteren",
+          "replace": [
+            "auch"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "zumindestens",
+          "replace": [
+            "mindestens"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bwiederspiegel\\w*",
+          "display": "wiederspiegeln",
+          "replace": [
+            "widerspiegeln",
+            "zeigen"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bStandart(?:s|isier\\w*)?\\b",
+          "display": "Standart",
+          "replace": [
+            "Standard"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "vorraussetzung",
+          "inflect": "noun",
+          "replace": [
+            "Voraussetzung"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bseid\\s+(?:dem|der|Version|\\d)",
+          "display": "seid dem",
+          "replace": [
+            "seit"
+          ],
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_nominalizations",
+      "title": "Verbs hidden in nouns",
+      "rule": "GRM-06",
+      "description": "Use the verb of the action, not a general verb with a noun.",
+      "severity": "warning",
+      "entries": [
+        {
+          "pattern": "\\b(?:Installation|Konfiguration|Prüfung|Überprüfung|Aktualisierung|Sicherung|Änderung|Anpassung|Löschung|Messung|Einrichtung|Migration|Analyse|Berechnung|Einstellung)(?:en)?\\s+(?:durch(?:zu)?führ\\w*|durchgeführt|vor(?:zu)?nehm\\w*|vorgenommen|vornimmt)\\b",
+          "display": "eine Prüfung durchführen, Änderungen vornehmen",
+          "replace": [
+            "prüfen",
+            "ändern",
+            "<Verb der Handlung>"
+          ],
+          "source": [
+            "BVA"
+          ]
+        },
+        {
+          "pattern": "\\bzu[rm]\\s+(?:Anwendung|Einsatz|Ausführung|Verwendung|Auszahlung|Abschluss)\\s+(?:zu\\s+)?(?:komm\\w*|kam\\w*|gekommen|gelang\\w*|bring\\w*|gebracht)\\b|\\b(?:komm\\w*|kam\\w*|gelang\\w*|bring\\w*)\\b[^.!?\\n]{0,50}\\bzu[rm]\\s+(?:Anwendung|Einsatz|Ausführung|Verwendung|Auszahlung|Abschluss)\\b",
+          "display": "zum Einsatz kommen, zur Anwendung bringen",
+          "replace": [
+            "verwenden",
+            "gelten",
+            "<Verb der Handlung>"
+          ],
+          "source": [
+            "BVA"
+          ]
+        },
+        {
+          "pattern": "\\b(?:Anwendung|Verwendung|Berücksichtigung|Beachtung)\\s+(?:ge)?find\\w*|\\bfind\\w*\\s+(?:[\\w-]+\\s+){0,3}(?:Anwendung|Verwendung|Berücksichtigung|Beachtung)\\b",
+          "display": "Anwendung finden",
+          "replace": [
+            "gelten",
+            "verwenden",
+            "berücksichtigen"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bstell\\w*\\b[^.!?\\n|]{1,80}\\bzur Verfügung\\b|\\bzur Verfügung\\s+(?:zu\\s+)?(?:ge)?stell\\w*",
+          "display": "zur Verfügung stellen",
+          "replace": [
+            "bereitstellen",
+            "geben"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bsteh\\w*\\b[^.!?\\n|]{0,80}\\bzur Verfügung\\b|\\bzur Verfügung\\s+(?:zu\\s+)?steh\\w*",
+          "display": "zur Verfügung stehen",
+          "replace": [
+            "ist verfügbar",
+            "es gibt"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\beiner\\s+(?:\\w+\\s+)?\\w+(?:ung|lyse|olle)\\s+(?:zu\\s+)?unterz\\w+",
+          "display": "einer Prüfung unterziehen",
+          "replace": [
+            "prüfen"
+          ],
+          "source": [
+            "BVA"
+          ]
+        },
+        {
+          "pattern": "\\btr(?:eff|iff|af)\\w*\\b[^.!?\\n|]{0,40}\\bEntscheidung(?:en)?\\b|\\bEntscheidung(?:en)?\\s+(?:zu\\s+)?(?:getroffen|treffen|trifft)\\b",
+          "display": "eine Entscheidung treffen",
+          "replace": [
+            "entscheiden"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bin Anspruch\\s+(?:zu\\s+)?(?:nehmen|nimmt|genommen)\\b|\\b(?:nehmen|nimmt)\\b[^.!?\\n|]{1,40}\\bin Anspruch\\b",
+          "display": "in Anspruch nehmen",
+          "replace": [
+            "dauern",
+            "nutzen"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:mach\\w*|gemacht)\\b[^.!?\\n|]{0,40}\\bGebrauch\\b|\\bGebrauch\\s+(?:zu\\s+)?(?:machen|gemacht)\\b",
+          "display": "Gebrauch machen von",
+          "replace": [
+            "verwenden"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bFolge\\s+(?:zu\\s+)?(?:ge)?leist\\w*|\\bleist\\w*\\b[^.!?\\n|]{0,40}\\bFolge\\b",
+          "display": "Folge leisten",
+          "replace": [
+            "befolgen"
+          ],
+          "source": [
+            "BVA"
+          ]
+        },
+        {
+          "pattern": "\\bMitteilung\\s+(?:zu\\s+)?(?:machen|macht|gemacht)\\b",
+          "display": "Mitteilung machen",
+          "replace": [
+            "mitteilen"
+          ],
+          "source": [
+            "BVA"
+          ]
+        },
+        {
+          "pattern": "\\bin Betrieb\\s+(?:zu\\s+)?(?:nehmen|nimmt|genommen|setz\\w*|gesetzt)\\b|\\b(?:nehmen|nimmt|setz\\w*)\\b[^.!?\\n|]{1,50}\\bin Betrieb\\b",
+          "display": "in Betrieb nehmen",
+          "replace": [
+            "starten"
+          ],
+          "note": "Correct for the commissioning of a machine or a plant.",
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    }
+  ]
+}

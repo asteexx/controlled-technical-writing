@@ -1,0 +1,1192 @@
+{
+  "schema_version": 1,
+  "lists": [
+    {
+      "id": "de_modal_verbs",
+      "title": "Modal verbs",
+      "rule": "GRM-08",
+      "description": "Use \"muss\" or the imperative for an obligation, \"kann\" for a possibility, \"darf\" for a permission, and \"darf nicht\" or the imperative with \"nicht\" for a prohibition.",
+      "severity": "warning",
+      "modes": [
+        "standard"
+      ],
+      "case_sensitive": true,
+      "entries": [
+        {
+          "pattern": "(?:^\\s*|[.!?:]\\s+|,\\s+)Sollten?\\b",
+          "display": "Sollte der Fehler auftreten",
+          "replace": [
+            "Wenn <Bedingung>"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "(?<![\\w-])sollte(?:n|st|t)?\\b",
+          "display": "sollte",
+          "replace": [
+            "muss",
+            "<Imperativ>"
+          ],
+          "strict_severity": "error",
+          "note": "For a recommendation: \"Wir empfehlen ...\".",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "(?<![\\w-])soll(?:en|st|t)?\\b",
+          "display": "soll",
+          "replace": [
+            "muss",
+            "<Imperativ>"
+          ],
+          "profiles": [
+            "strict"
+          ],
+          "note": "Correct for an intention: \"der Port, den der Dienst verwenden soll\".",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "(?<![\\w-])müsste(?:n|st|t)?\\b",
+          "display": "müsste",
+          "replace": [
+            "muss"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "(?<![\\w-])könnte(?:n|st|t)?\\b",
+          "display": "könnte",
+          "replace": [
+            "kann"
+          ],
+          "profiles": [
+            "strict"
+          ],
+          "note": "Better: give the condition (\"Wenn X, dann Y\").",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "(?<![\\w-])dürfte(?:n|st|t)?\\b",
+          "display": "dürfte",
+          "action": "rewrite",
+          "note": "\"Dürfte\" is a supposition. Give the fact, or say that it is not known.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:hat|haben)\\b(?:\\s+(?!die\\b|eine\\b|keine\\b|den\\b|das\\b|sich\\b)[\\w-]+){0,3}\\s+zu\\s+\\w+(?:en|rn|ln)\\b",
+          "display": "hat zu melden",
+          "replace": [
+            "muss",
+            "<Imperativ>"
+          ],
+          "source": [
+            "BVA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_spec_keywords",
+      "title": "Requirement keywords in standard mode",
+      "rule": "TXT-03",
+      "description": "Uppercase requirement keywords are only for specification mode.",
+      "severity": "warning",
+      "modes": [
+        "standard"
+      ],
+      "case_sensitive": true,
+      "entries": [
+        {
+          "pattern": "\\b(?:DARF NICHT|DÜRFEN NICHT|SOLL NICHT|SOLLTE NICHT|MUSS|MÜSSEN|SOLL|SOLLEN|SOLLTE|SOLLTEN|KANN|KÖNNEN|DARF|DÜRFEN)\\b",
+          "display": "MUSS, SOLL, KANN, DARF (uppercase)",
+          "replace": [
+            "muss",
+            "kann",
+            "<Imperativ> nicht"
+          ],
+          "note": "Use lowercase, or switch the document to specification mode.",
+          "source": [
+            "RFC"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_spec_lowercase",
+      "title": "Lowercase modal verbs in specification mode",
+      "rule": "TXT-03",
+      "description": "In specification mode, write each requirement with an uppercase keyword.",
+      "severity": "warning",
+      "modes": [
+        "specification"
+      ],
+      "case_sensitive": true,
+      "entries": [
+        {
+          "pattern": "\\b(?:soll|sollen|sollte|sollten|kann|können|darf|dürfen|könnte|könnten)\\b",
+          "display": "soll, kann (lowercase)",
+          "replace": [
+            "SOLL",
+            "KANN",
+            "<Satz ohne Modalverb>"
+          ],
+          "source": [
+            "RFC"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_connectors",
+      "title": "Connectors",
+      "rule": "SEN-07",
+      "description": "Use simple connectors: \"und\", \"aber\", \"oder\", \"dann\", \"deshalb\", \"weil\", \"wenn\", \"auch\".",
+      "severity": "warning",
+      "entries": [
+        {
+          "term": "des weiteren",
+          "replace": [
+            "auch"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "darüber hinaus",
+          "replace": [
+            "auch"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "ferner",
+          "replace": [
+            "auch"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "überdies",
+          "replace": [
+            "auch"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "zudem",
+          "replace": [
+            "auch"
+          ],
+          "profiles": [
+            "strict"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "außerdem",
+          "replace": [
+            "auch"
+          ],
+          "profiles": [
+            "strict"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "nichtsdestotrotz",
+          "replace": [
+            "aber"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "nichtsdestoweniger",
+          "replace": [
+            "aber"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "gleichwohl",
+          "replace": [
+            "aber"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "dennoch",
+          "replace": [
+            "aber"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "jedoch",
+          "replace": [
+            "aber"
+          ],
+          "profiles": [
+            "strict"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "allerdings",
+          "replace": [
+            "aber"
+          ],
+          "profiles": [
+            "strict"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "hingegen",
+          "replace": [
+            "aber"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "somit",
+          "replace": [
+            "deshalb"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "folglich",
+          "replace": [
+            "deshalb"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "infolgedessen",
+          "replace": [
+            "deshalb"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "demzufolge",
+          "replace": [
+            "deshalb"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "demnach",
+          "replace": [
+            "deshalb"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "daher",
+          "replace": [
+            "deshalb"
+          ],
+          "profiles": [
+            "strict"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "in diesem zusammenhang",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "in diesem kontext",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "vor diesem hintergrund",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "in diesem sinne",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "einerseits",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "andererseits",
+          "replace": [
+            "aber"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": ",\\s+wobei\\b",
+          "display": ", wobei",
+          "replace": [
+            "<neuer Satz>"
+          ],
+          "note": "Write a second sentence.",
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_abbreviations",
+      "title": "Latin words and abbreviations",
+      "rule": "VOC-13",
+      "description": "Write the German words.",
+      "severity": "warning",
+      "entries": [
+        {
+          "pattern": "\\bz\\.\\s?B\\.",
+          "display": "z. B.",
+          "replace": [
+            "zum Beispiel"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bd\\.\\s?h\\.",
+          "display": "d. h.",
+          "replace": [
+            "das heißt"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bu\\.\\s?a\\.",
+          "display": "u. a.",
+          "replace": [
+            "zum Beispiel",
+            "auch"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bi\\.\\s?d\\.\\s?R\\.",
+          "display": "i. d. R.",
+          "replace": [
+            "meistens",
+            "<Bedingung>"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bbzw\\b\\.?|\\bbeziehungsweise\\b",
+          "display": "bzw., beziehungsweise",
+          "replace": [
+            "oder",
+            "und"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bggf\\b\\.?|\\bgegebenenfalls\\b",
+          "display": "ggf., gegebenenfalls",
+          "replace": [
+            "wenn <Bedingung>"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bevtl\\b\\.?",
+          "display": "evtl.",
+          "replace": [
+            "wenn <Bedingung>"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\busw\\b\\.?|(?<![/\\w.])etc\\b(?![/\\w])\\.?|\\bund so weiter\\b|\\b[ou]\\.\\s?[äÄ]\\.",
+          "display": "usw., etc., o. ä.",
+          "action": "rewrite",
+          "note": "Give the full list, or start with \"zum Beispiel\".",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\binkl\\b\\.?|\\binklusive\\b",
+          "display": "inkl., inklusive",
+          "replace": [
+            "mit"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bexkl\\b\\.?|\\bexklusive\\b(?=\\s+(?:de[rs]|MwSt|Steuer))",
+          "display": "exkl.",
+          "replace": [
+            "ohne"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bzzgl\\b\\.?|\\bzuzüglich\\b",
+          "display": "zzgl.",
+          "replace": [
+            "und",
+            "plus"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bca\\.(?=\\s)",
+          "display": "ca.",
+          "replace": [
+            "ungefähr"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bvgl\\b\\.",
+          "display": "vgl.",
+          "replace": [
+            "siehe"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bbspw\\b\\.?|\\bbeispielsweise\\b",
+          "display": "bspw., beispielsweise",
+          "replace": [
+            "zum Beispiel"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bsog\\b\\.?|\\bsogenannte[nrsm]?\\b",
+          "display": "sog., sogenannt",
+          "action": "delete",
+          "note": "Delete. Define the term.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bs\\.\\s?[ou]\\.",
+          "display": "s. o., s. u.",
+          "replace": [
+            "siehe Abschnitt <Name>"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bv\\.\\s?a\\.",
+          "display": "v. a.",
+          "replace": [
+            "vor allem"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:max|min|mind)\\.\\s*(?=\\d)",
+          "display": "max. 5, min. 5",
+          "replace": [
+            "höchstens",
+            "mindestens"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\be\\.\\s?g\\.|\\bi\\.\\s?e\\.",
+          "display": "e.g., i.e.",
+          "replace": [
+            "zum Beispiel",
+            "das heißt"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "(?-i:(?<![\\w-])vs\\b(?!-)\\.?)|\\bversus\\b",
+          "display": "vs.",
+          "replace": [
+            "oder",
+            "im Vergleich zu"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "via",
+          "replace": [
+            "über",
+            "mit"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "a priori",
+          "replace": [
+            "vorher"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "de facto",
+          "replace": [
+            "tatsächlich"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "ad hoc",
+          "replace": [
+            "bei Bedarf",
+            "einmalig"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "in puncto",
+          "replace": [
+            "bei",
+            "zu"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "per se",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "in situ",
+          "replace": [
+            "vor Ort"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "status quo",
+          "replace": [
+            "jetziger Zustand"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "qua",
+          "replace": [
+            "durch",
+            "als"
+          ],
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_dass",
+      "title": "\"Dass\" after verbs",
+      "rule": "GRM-10",
+      "description": "Write a comma and \"dass\" before the clause.",
+      "severity": "warning",
+      "entries": [
+        {
+          "pattern": "\\b(?:(?:stellen Sie sicher|vergewissern Sie sich|achten Sie darauf|stelle sicher|achte darauf),?|(?:prüfen Sie|prüfe),)\\s+(?:das\\s+)?(?:der|die|das|ein|eine|alle|kein\\w*|Sie|du)\\s+[^.!?\\n|]{1,80}\\b(?:ist|sind|hat|haben|läuft|laufen|existiert|existieren)\\b(?=\\s*[.,:]|\\s*$)",
+          "display": "stellen Sie sicher, das der Port offen ist",
+          "replace": [
+            "stellen Sie sicher, dass"
+          ],
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_pronouns",
+      "title": "Unclear references",
+      "rule": "GRM-11",
+      "description": "Repeat the noun. A reference to a full sentence, or a formal reference word, is not clear.",
+      "severity": "warning",
+      "entries": [
+        {
+          "pattern": "(?:^\\s*|[.!?:]\\s+)(?:Dies|Das)\\s+(?:ist|macht|ermöglicht|erlaubt|bedeutet|führt|verursacht|verhindert|sorgt|reduziert|erhöht|verbessert|erleichtert|kann|hilft|geschieht|passiert|liegt)\\b",
+          "display": "Dies ermöglicht, Das bedeutet",
+          "replace": [
+            "Diese <Substantiv> ermöglicht"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:des|der)selben\\b(?=\\s*(?:[.,;:)]|$))",
+          "display": "desselben, derselben",
+          "replace": [
+            "sein",
+            "ihr",
+            "<Substantiv>"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:oben|vorher|zuvor|bereits|eingangs)\\s+(?:genannt|erwähnt|beschrieben|angeführt)e[nrsm]?\\b|\\bo\\.\\s?g\\.|\\b(?:vorgenannt|obengenannt|besagt|obig|erstgenannt|letztgenannt|erster|letzter)e[nrsm]?\\b",
+          "display": "oben genannt, obig, letzterer",
+          "replace": [
+            "<Substantiv>"
+          ],
+          "source": [
+            "BVA"
+          ]
+        },
+        {
+          "pattern": "\\bman\\b",
+          "display": "man",
+          "replace": [
+            "Sie",
+            "<Imperativ>",
+            "<Akteur>"
+          ],
+          "note": "The reader does not know who does the action.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "(?:^\\s*|[.!?:]\\s+)Es\\s+(?:ist|wird)\\s+(?:wichtig|notwendig|nötig|erforderlich|möglich|empfehlenswert|ratsam|sinnvoll|zwingend)\\b",
+          "display": "Es ist notwendig, ... zu",
+          "replace": [
+            "<Imperativ>",
+            "Sie müssen",
+            "Wir empfehlen"
+          ],
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_instruction_fillers",
+      "title": "Fillers in instructions",
+      "rule": "PRO-01",
+      "description": "Start an instruction with the verb.",
+      "severity": "warning",
+      "entries": [
+        {
+          "term": "bitte",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:vergessen Sie nicht|vergiss nicht|denken Sie daran|denk daran|denke daran)\\b",
+          "display": "vergessen Sie nicht, denken Sie daran",
+          "replace": [
+            "<Imperativ>"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:Sie müssen|du musst|Sie brauchen|du brauchst)\\s+(?:nur|lediglich|einfach|bloß)\\b",
+          "display": "Sie müssen nur",
+          "replace": [
+            "<Imperativ>"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bes\\s+(?:wird\\s+empfohlen|empfiehlt\\s+sich)\\b|\\bwird\\s+empfohlen\\b",
+          "display": "es wird empfohlen",
+          "replace": [
+            "wir empfehlen"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bSie haben die Möglichkeit\\b|\\bdu hast die Möglichkeit\\b",
+          "display": "Sie haben die Möglichkeit",
+          "replace": [
+            "Sie können"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?-i:Der|der)\\s+(?:Benutzer|Nutzer|Anwender|Leser|User)\\s+(?:muss|hat|soll|sollte)\\b",
+          "display": "der Benutzer muss",
+          "replace": [
+            "<Imperativ>"
+          ],
+          "note": "If the reader is the user, use the imperative.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bstellen Sie sicher,\\s+dass Sie\\b(?![^.!?\\n]*\\b(?:haben|sind|besitzen|können|kennen|verfügen|verwenden|angemeldet|verbunden)\\b)",
+          "display": "stellen Sie sicher, dass Sie ... speichern",
+          "replace": [
+            "<Imperativ>"
+          ],
+          "note": "\"Stellen Sie sicher, dass Sie die Datei speichern\" becomes \"Speichern Sie die Datei\".",
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_inclusive",
+      "title": "Neutral and inclusive words",
+      "rule": "VOC-12",
+      "description": "Use a neutral word, the role, or \"Sie\". If the project uses a gender sign, follow the project.",
+      "severity": "warning",
+      "entries": [
+        {
+          "pattern": "\\b(?:Blacklist|schwarze[nr]?\\s+Liste)n?\\b",
+          "display": "Blacklist, schwarze Liste",
+          "replace": [
+            "Sperrliste"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:Whitelist|weiße[nr]?\\s+Liste)n?\\b",
+          "display": "Whitelist, weiße Liste",
+          "replace": [
+            "Zulassungsliste"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bMaster[-/ ]Slave\\b",
+          "display": "Master-Slave",
+          "replace": [
+            "Primär-Replikat"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "slave",
+          "inflect": "noun",
+          "replace": [
+            "Replikat"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bMann(?:stunde|tag|monat|jahr)(?:en|e|n)?\\b",
+          "display": "Mannstunden, Manntage",
+          "replace": [
+            "Personenstunden",
+            "Personentage"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "(?-i:\\b[A-ZÄÖÜ][a-zäöüß]{2,}(?:[*:_]in(?:nen)?|/-?in(?:nen)?|\\(in(?:nen)?\\)|Innen)\\b)",
+          "display": "Benutzer*innen, Benutzer:innen, BenutzerInnen",
+          "replace": [
+            "Team",
+            "Person",
+            "wer <Verb>"
+          ],
+          "note": "The official spelling rules do not have these signs in their core, and they make a text harder to read aloud.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:er/sie|sie/er|seine?/ihre?|ihre?/seine?)\\b",
+          "display": "er/sie, seine/ihre",
+          "replace": [
+            "Sie",
+            "die Person"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "mitarbeiter",
+          "replace": [
+            "Beschäftigte",
+            "Team"
+          ],
+          "severity": "review",
+          "source": [
+            "BVA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_verb_forms",
+      "title": "Simple verb forms",
+      "rule": "GRM-01",
+      "description": "Use the simple present, the simple past, or the imperative.",
+      "severity": "warning",
+      "profiles": [
+        "strict"
+      ],
+      "entries": [
+        {
+          "pattern": "\\b(?:hatte|hatten|war|waren)\\b(?:\\s+[^\\s.!?;:|,]+){0,6}?\\s+(?-i:ge[a-zäöüß]+(?:t|en)|(?:ab|an|auf|aus|bereit|durch|ein|fest|frei|her|herunter|hin|hinzu|hoch|mit|nach|um|vor|weiter|zurück|zusammen|wieder)ge[a-zäöüß]+(?:t|en)|(?:be|emp|ent|er|ver|zer|über|unter|wieder)[a-zäöüß]+(?:t|en)|[a-zäöüß]+iert)(?:\\s+(?:worden|gewesen))?(?=\\s*(?:[.,:;)]|$))",
+          "display": "hatte gespeichert, war gestartet",
+          "replace": [
+            "<Präteritum>"
+          ],
+          "note": "\"Der Job hatte die Datei gelöscht\" becomes \"Der Job löschte die Datei\".",
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_verb_chains",
+      "title": "Verb chains",
+      "rule": "GRM-03",
+      "description": "Use the imperative, or name the actor.",
+      "severity": "warning",
+      "entries": [
+        {
+          "pattern": "\\b(?:muss|müssen|kann|können|darf|dürfen|soll|sollen|sollte|sollten|musste|mussten|konnte|konnten)\\b(?:\\s+[^\\s.!?;:|,]+){0,10}?\\s+(?-i:ge[a-zäöüß]+(?:t|en)|(?:ab|an|auf|aus|bereit|durch|ein|fest|frei|her|herunter|hin|hinzu|hoch|mit|nach|um|vor|weiter|zurück|zusammen|wieder)ge[a-zäöüß]+(?:t|en)|(?:be|emp|ent|er|ver|zer|über|unter|wieder)[a-zäöüß]+(?:t|en)|[a-zäöüß]+iert)\\s+werden\\b",
+          "display": "muss erneuert werden",
+          "replace": [
+            "<Imperativ>",
+            "<Akteur> muss <Verb>"
+          ],
+          "note": "\"Das Token muss erneuert werden\" becomes \"Erneuern Sie das Token\".",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:ist|sind|war|waren)\\b(?:\\s+(?!(?:um|oder|bereit|einfach\\w*|leicht\\w*|schwer\\w*|schwierig\\w*|möglich|sinnvoll|nötig|notwendig|wichtig|erforderlich|hilfreich|ratsam)\\b)[^\\s.!?;:|,]+){0,6}?\\s+(?:(?:nicht\\s+)?zu\\s+[a-zäöüß]+(?:en|rn|ln)|(?:ab|an|auf|aus|bereit|durch|ein|fest|frei|herunter|hinzu|hoch|mit|nach|um|vor|zurück)zu[a-zäöüß]+(?:en|rn|ln))\\b",
+          "display": "ist zu erneuern, ist einzurichten",
+          "replace": [
+            "<Imperativ>",
+            "<Akteur> muss <Verb>"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:lässt|lassen)\\s+(?:[^\\s.!?;:|,]+\\s+){0,3}?sich\\b(?!\\s+(?:Zeit|Ihr))",
+          "display": "lässt sich öffnen",
+          "replace": [
+            "Sie können",
+            "<Akteur> <Verb>"
+          ],
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_passive",
+      "title": "Passive voice",
+      "rule": "GRM-04",
+      "description": "Name the actor and use the active voice. If the actor is not known, the passive without \"von\" is correct (\"Die Datei wird stündlich gespeichert\").",
+      "severity": "warning",
+      "entries": [
+        {
+          "pattern": "\\b(?:wird|werden|wurde|wurden)\\b(?:\\s+[^\\s.!?;:|,]+){0,6}?\\s+(?:vom|von\\s+(?:de[rmn]|einem|einer|diesem|dieser|Ihnen|dir|uns)|durch\\s+(?:den|die|das|einen|eine|ein))\\s+(?:[^\\s.!?;:|,]+\\s+){1,6}?(?-i:ge[a-zäöüß]+(?:t|en)|(?:ab|an|auf|aus|bereit|durch|ein|fest|frei|her|herunter|hin|hinzu|hoch|mit|nach|um|vor|weiter|zurück|zusammen|wieder)ge[a-zäöüß]+(?:t|en)|(?:be|emp|ent|er|ver|zer|über|unter|wieder)[a-zäöüß]+(?:t|en)|[a-zäöüß]+iert)\\b",
+          "display": "wird vom Server geprüft",
+          "replace": [
+            "<Akteur> <Verb>"
+          ],
+          "note": "\"Die Anfrage wird vom Server geprüft\" becomes \"Der Server prüft die Anfrage\".",
+          "source": [
+            "BVA"
+          ]
+        },
+        {
+          "pattern": "\\b(?:vom|von\\s+(?:de[rmn]|einem|einer))\\s+(?:[^\\s.!?;:|,]+\\s+){1,5}?(?-i:ge[a-zäöüß]+(?:t|en)|(?:ab|an|auf|aus|bereit|durch|ein|fest|frei|her|herunter|hin|hinzu|hoch|mit|nach|um|vor|weiter|zurück|zusammen|wieder)ge[a-zäöüß]+(?:t|en)|(?:be|emp|ent|er|ver|zer|über|unter|wieder)[a-zäöüß]+(?:t|en)|[a-zäöüß]+iert)\\s+(?:wird|werden|wurde|wurden)\\b",
+          "display": "vom Server geprüft wird",
+          "replace": [
+            "<Akteur> <Verb>"
+          ],
+          "source": [
+            "BVA"
+          ]
+        },
+        {
+          "pattern": "\\b(?:wird|werden|wurde|wurden)\\b(?:\\s+[^\\s.!?;:|,]+){0,8}?\\s+(?-i:ge[a-zäöüß]+(?:t|en)|(?:ab|an|auf|aus|bereit|durch|ein|fest|frei|her|herunter|hin|hinzu|hoch|mit|nach|um|vor|weiter|zurück|zusammen|wieder)ge[a-zäöüß]+(?:t|en)|(?:be|emp|ent|er|ver|zer|über|unter|wieder)[a-zäöüß]+(?:t|en)|[a-zäöüß]+iert)(?=\\s*(?:[.,:;)]|$|und\\b|oder\\b))",
+          "display": "wurde erstellt",
+          "replace": [
+            "<Akteur> <Verb>"
+          ],
+          "profiles": [
+            "strict"
+          ],
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_participles",
+      "title": "Participle constructions",
+      "rule": "GRM-05",
+      "description": "Do not put a long participle phrase before a noun or at the start of a sentence. Write a clause with \"der\", \"die\", or \"das\", or a second sentence.",
+      "severity": "warning",
+      "entries": [
+        {
+          "pattern": "(?<!,\\s)\\b(?:der|die|das|den|dem|des|eine?[nmrs]?)\\s+(?:vom|von|durch|im|in|am|an|auf|zur|zum|zu|beim|bei|für|mit|aus|über|unter)\\s+(?:[^\\s.!?;:|,]+\\s+){1,6}?(?!folgende|gesamte|entsprechende|verschiedene|bestimmte|laufende|eigene|einzelne|gegebene|gewisse|andere|verwendete Version)(?:(?:\\w*ge\\w+|(?:be|emp|ent|er|ver|zer|über|unter)\\w+)(?:te|ene)[nrsm]?|\\w+ierte[nrsm]?|\\w{3,}ende[nrsm]?)\\s+(?-i:[A-ZÄÖÜ])[\\w-]+",
+          "display": "die vom Server an den Client gesendete Anfrage",
+          "replace": [
+            "die Anfrage, die der Server ...",
+            "<zweiter Satz>"
+          ],
+          "source": [
+            "BVA"
+          ]
+        },
+        {
+          "pattern": "(?:^\\s*|[.!?:]\\s+)(?:Ausgehend von|Beginnend mit|Bezogen auf|Verglichen mit|Unter Berücksichtigung|Abgesehen von)\\b",
+          "display": "Ausgehend von, Unter Berücksichtigung",
+          "replace": [
+            "Mit <Objekt>",
+            "Wenn <Bedingung>"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": ",\\s+(?!während|basierend|folgend|entsprechend|betreffend|ausreichend|dringend|anschließend|laufend|abschließend|zwingend)\\w{4,}end\\b(?=\\s*[,.]|\\s+(?:auf|mit|in|an|von)\\b)",
+          "display": ", beginnend mit",
+          "replace": [
+            "und <Verb>",
+            "<zweiter Satz>"
+          ],
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_plural",
+      "title": "Plural in parentheses",
+      "rule": "PUN-03",
+      "description": "Write the plural, or \"eine oder mehrere\".",
+      "severity": "warning",
+      "entries": [
+        {
+          "pattern": "\\w\\((?:en|n|e|s|er|se)\\)",
+          "display": "Datei(en), Server(n)",
+          "replace": [
+            "eine oder mehrere Dateien",
+            "die Dateien"
+          ],
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_compounds",
+      "title": "Compounds",
+      "rule": "DEU-02",
+      "description": "Write a compound as one word or with hyphens, never with a space. Divide a compound with more than three parts.",
+      "severity": "warning",
+      "case_sensitive": true,
+      "entries": [
+        {
+          "pattern": "(?<![\\w-])(?:API|CLI|CPU|CSV|DNS|GPU|HTML|HTTPS?|IP|IT|JSON|PDF|RAM|REST|SQL|SSH|SSL|TCP|TLS|UDP|URL|USB|VPN|XML|YAML|ZIP)\\s+(?:Abfrage|Adresse|Anfrage|Archiv|Auslastung|Bereich|Code|Client|Datei|Datenbank|Dokumentation|Eintrag|Endpunkt|Gateway|Header|Key|Port|Protokoll|Schlüssel|Schnittstelle|Server|Speicher|Statuscode|Tabelle|Token|Verbindung|Version|Zertifikat|Zugang)\\b",
+          "display": "API Schlüssel, JSON Datei",
+          "replace": [
+            "API-Schlüssel",
+            "JSON-Datei"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "(?<![\\w-])(?:Open Source|Pull Request|Merge Request|Load Balancer|Machine Learning|Service Level|Data Science|Social Media|Cloud Computing|Big Data|Access Token|API Key|Release Notes|Control Plane|Command Line|Access Control)-[A-ZÄÖÜ]\\w+",
+          "display": "Open Source-Projekt",
+          "replace": [
+            "Open-Source-Projekt"
+          ],
+          "note": "Use a hyphen between all parts. The name of a product stays as it is.",
+          "source": [
+            "MGE"
+          ]
+        },
+        {
+          "pattern": "(?<![\\w-])(?:(?:E-Mail|(?!E-Mail)[A-ZÄÖÜ]\\w*)-){3,}(?:E-Mail|[A-ZÄÖÜ]\\w*)(?![\\w-])",
+          "display": "compound with four or more parts with hyphens",
+          "replace": [
+            "<Substantiv> + Genitiv",
+            "<Substantiv> für <Substantiv>"
+          ],
+          "note": "\"Container-Registry-Zugriffs-Token\" becomes \"Token für die Container-Registry\".",
+          "source": [
+            "BVA",
+            "MGE"
+          ]
+        },
+        {
+          "pattern": "(?<![\\w-])[A-ZÄÖÜ][a-zäöüß]{30,}(?![\\w-])",
+          "display": "compound with more than 30 letters",
+          "replace": [
+            "<Substantiv> + Genitiv",
+            "<Substantiv> für <Substantiv>"
+          ],
+          "note": "\"Datenbankverbindungszeitüberschreitung\" becomes \"Zeitüberschreitung der Datenbankverbindung\".",
+          "source": [
+            "BVA",
+            "MGE"
+          ]
+        }
+      ]
+    }
+  ]
+}

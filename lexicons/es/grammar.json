@@ -1,0 +1,1107 @@
+{
+  "schema_version": 1,
+  "lists": [
+    {
+      "id": "es_modal_verbs",
+      "title": "Modal verbs",
+      "rule": "GRM-08",
+      "description": "Use \"debe\" for an obligation, \"puede\" for a possibility or a permission, \"no\" + imperative for a prohibition.",
+      "severity": "warning",
+      "modes": [
+        "standard"
+      ],
+      "case_sensitive": true,
+      "entries": [
+        {
+          "pattern": "\\b[Dd]ebería(?:n|mos|s)?\\b",
+          "display": "debería",
+          "replace": [
+            "debe",
+            "<imperativo>"
+          ],
+          "strict_severity": "error",
+          "note": "For a recommendation: \"Recomendamos ...\".",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b[Dd]eberá(?:n|s)?\\b",
+          "display": "deberá (future of obligation)",
+          "replace": [
+            "debe",
+            "<imperativo>"
+          ],
+          "source": [
+            "ASL"
+          ]
+        },
+        {
+          "pattern": "\\b[Dd]eben?\\s+de\\s+\\w+(?:ar|er|ir|ír)(?:l[oae]s?|se|te)?\\b",
+          "display": "debe de + infinitive",
+          "replace": [
+            "debe",
+            "probablemente"
+          ],
+          "note": "\"Debe de\" is a supposition, not an obligation.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b[Pp]odría(?:n|mos|s)?\\b",
+          "display": "podría",
+          "replace": [
+            "puede"
+          ],
+          "profiles": [
+            "strict"
+          ],
+          "note": "Better: give the condition (\"Si X, Y\").",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b[Pp]uede que\\b",
+          "display": "puede que",
+          "action": "rewrite",
+          "note": "Give the condition (\"Si X, Y\").",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:[Hh]ay|[Hh]abrá) que\\b",
+          "display": "hay que",
+          "replace": [
+            "debe",
+            "<imperativo>"
+          ],
+          "note": "Say who does the action.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b[Tt]ien(?:e|en|es) que\\b",
+          "display": "tiene que",
+          "replace": [
+            "debe",
+            "<imperativo>"
+          ],
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es_spec_keywords",
+      "title": "Requirement keywords in standard mode",
+      "rule": "TXT-03",
+      "description": "Uppercase requirement keywords are only for specification mode.",
+      "severity": "warning",
+      "modes": [
+        "standard"
+      ],
+      "case_sensitive": true,
+      "entries": [
+        {
+          "pattern": "\\b(?:NO DEBE|NO DEBEN|NO DEBERÍA|DEBE|DEBEN|DEBERÍA|DEBERÍAN|PUEDE|PUEDEN)\\b",
+          "display": "DEBE, DEBERÍA, PUEDE (uppercase)",
+          "replace": [
+            "debe",
+            "puede",
+            "no <imperativo>"
+          ],
+          "note": "Use lowercase, or switch the document to specification mode.",
+          "source": [
+            "RFC"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es_spec_lowercase",
+      "title": "Lowercase modal verbs in specification mode",
+      "rule": "TXT-03",
+      "description": "In specification mode, write each requirement with an uppercase keyword.",
+      "severity": "warning",
+      "modes": [
+        "specification"
+      ],
+      "case_sensitive": true,
+      "entries": [
+        {
+          "pattern": "\\b(?:debería|deberían|podría|podrían|puede|pueden)\\b",
+          "display": "debería, puede (lowercase)",
+          "replace": [
+            "DEBERÍA",
+            "PUEDE",
+            "<frase sin verbo modal>"
+          ],
+          "source": [
+            "RFC"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es_connectors",
+      "title": "Connectors",
+      "rule": "SEN-07",
+      "description": "Use simple connectors: \"y\", \"pero\", \"o\", \"entonces\", \"por eso\", \"porque\", \"si\", \"cuando\", \"también\".",
+      "severity": "warning",
+      "entries": [
+        {
+          "term": "asimismo",
+          "replace": [
+            "también"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "así mismo",
+          "replace": [
+            "también"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "adicionalmente",
+          "replace": [
+            "también"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "igualmente",
+          "replace": [
+            "también"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "no obstante",
+          "replace": [
+            "pero"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "empero",
+          "replace": [
+            "pero"
+          ],
+          "source": [
+            "ASL"
+          ]
+        },
+        {
+          "term": "por ende",
+          "replace": [
+            "por eso"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "por consiguiente",
+          "replace": [
+            "por eso"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "en consecuencia",
+          "replace": [
+            "por eso"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "de ahí que",
+          "replace": [
+            "por eso"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "en este sentido",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "en este contexto",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "por otra parte",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "por otro lado",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "dicho esto",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "con esto en mente",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "sin embargo",
+          "replace": [
+            "pero"
+          ],
+          "profiles": [
+            "strict"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "además",
+          "replace": [
+            "también"
+          ],
+          "profiles": [
+            "strict"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "por lo tanto",
+          "replace": [
+            "por eso"
+          ],
+          "profiles": [
+            "strict"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "por tanto",
+          "replace": [
+            "por eso"
+          ],
+          "profiles": [
+            "strict"
+          ],
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es_latin",
+      "title": "Latin words and abbreviations",
+      "rule": "VOC-13",
+      "description": "Write the Spanish words.",
+      "severity": "warning",
+      "entries": [
+        {
+          "pattern": "\\bp\\.\\s?ej\\.",
+          "display": "p. ej.",
+          "replace": [
+            "por ejemplo"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\be\\.\\s?g\\.",
+          "display": "e.g.",
+          "replace": [
+            "por ejemplo"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bi\\.\\s?e\\.",
+          "display": "i.e.",
+          "replace": [
+            "es decir"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\betc\\b\\.?|\\betcétera\\b",
+          "display": "etc.",
+          "action": "rewrite",
+          "note": "Give the full list, or start with \"por ejemplo\".",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "(?-i:\\bvs\\b\\.?)|\\bversus\\b",
+          "display": "vs.",
+          "replace": [
+            "o",
+            "en comparación con"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bcf\\.",
+          "display": "cf.",
+          "replace": [
+            "consulte"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "a priori",
+          "replace": [
+            "antes"
+          ],
+          "source": [
+            "ASL"
+          ]
+        },
+        {
+          "term": "a posteriori",
+          "replace": [
+            "después"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "de facto",
+          "replace": [
+            "en la práctica"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "ad hoc",
+          "replace": [
+            "temporal",
+            "especial"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "in situ",
+          "replace": [
+            "en el lugar"
+          ],
+          "source": [
+            "ASL"
+          ]
+        },
+        {
+          "term": "grosso modo",
+          "replace": [
+            "aproximadamente"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "modus operandi",
+          "replace": [
+            "método"
+          ],
+          "source": [
+            "ASL"
+          ]
+        },
+        {
+          "term": "motu proprio",
+          "replace": [
+            "por decisión propia"
+          ],
+          "source": [
+            "ASL"
+          ]
+        },
+        {
+          "term": "statu quo",
+          "replace": [
+            "estado actual"
+          ],
+          "source": [
+            "ASL"
+          ]
+        },
+        {
+          "term": "sine qua non",
+          "replace": [
+            "necesario"
+          ],
+          "source": [
+            "ASL"
+          ]
+        },
+        {
+          "pattern": "(?<!en )\\bvía\\s+(?!de\\b|del\\b|libre\\b|pública\\b|férrea\\b)(?=[\\w`])",
+          "display": "vía (meaning by means of)",
+          "replace": [
+            "con",
+            "por",
+            "mediante"
+          ],
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es_de_que",
+      "title": "\"De que\" and \"que\"",
+      "rule": "GRM-10",
+      "description": "Keep the preposition that the verb needs, and do not add one that it does not need.",
+      "severity": "warning",
+      "entries": [
+        {
+          "pattern": "\\bas[eé]g[uú]r(?:ese|ate|ense|arse|arte|esen)\\s+que\\b",
+          "display": "asegúrese que",
+          "replace": [
+            "asegúrese de que"
+          ],
+          "source": [
+            "MSE"
+          ]
+        },
+        {
+          "pattern": "\\b(?:es posible|es probable|es necesario|parece|resulta)\\s+de que\\b",
+          "display": "es posible de que",
+          "replace": [
+            "es posible que"
+          ],
+          "source": [
+            "MSE"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es_pronouns",
+      "title": "Unclear references",
+      "rule": "GRM-11",
+      "description": "Repeat the noun. A reference to a full sentence, or a formal reference word, is not clear.",
+      "severity": "warning",
+      "entries": [
+        {
+          "pattern": "(?:^\\s*|[.!?:]\\s+)Esto\\s+(?:es|hace|permite|significa|implica|causa|evita|garantiza|provoca|reduce|aumenta|mejora|facilita|puede|ocurre|sucede|se debe)\\b",
+          "display": "Esto permite / Esto significa",
+          "replace": [
+            "Este <sustantivo> permite"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "(?:^\\s*|[.!?:]\\s+)Lo anterior\\b",
+          "display": "Lo anterior",
+          "replace": [
+            "Este <sustantivo>"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b[Dd]ich[oa]s?\\s+(?!que\\b|esto\\b|de\\b|en\\b|por\\b)\\w+",
+          "display": "dicho + noun",
+          "replace": [
+            "este",
+            "el"
+          ],
+          "source": [
+            "ASL"
+          ]
+        },
+        {
+          "pattern": "\\b(?:del|al|(?:de|a|en|con|por|para|sobre|sin)\\s+(?:el|la|los|las))\\s+mism[oa]s?\\b(?=\\s*(?:[.,;:)]|$))",
+          "display": "del mismo, de los mismos",
+          "replace": [
+            "su",
+            "<sustantivo>"
+          ],
+          "note": "\"Reinicie el servicio y compruebe el estado del mismo\" becomes \"Reinicie el servicio y compruebe su estado\".",
+          "source": [
+            "ASL"
+          ]
+        },
+        {
+          "pattern": "\\b(?:antes|anteriormente|arriba|previamente)\\s+(?:mencionad|citad|indicad)[oa]s?\\b|\\bsusodich[oa]s?\\b",
+          "display": "anteriormente mencionado, susodicho",
+          "replace": [
+            "<sustantivo>"
+          ],
+          "source": [
+            "ASL"
+          ]
+        },
+        {
+          "pattern": "(?:^\\s*|[.!?:]\\s+)Es\\s+(?:importante|necesario|recomendable|posible|esencial|fundamental|imprescindible|conveniente|aconsejable)\\s+(?:\\w+(?:ar|er|ir|ír)(?:l[oae]s?|se|te)?|que)\\b",
+          "display": "Es necesario + infinitive",
+          "replace": [
+            "<imperativo>",
+            "Debe",
+            "Recomendamos"
+          ],
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es_instruction_fillers",
+      "title": "Fillers in instructions",
+      "rule": "PRO-01",
+      "description": "Start an instruction with the verb.",
+      "severity": "warning",
+      "entries": [
+        {
+          "term": "por favor",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "se recomienda",
+          "replace": [
+            "recomendamos"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "se aconseja",
+          "replace": [
+            "recomendamos"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b[Uu]sted\\s+(?:debe|puede|tiene que|necesita)\\b",
+          "display": "usted debe",
+          "replace": [
+            "<imperativo>",
+            "debe"
+          ],
+          "note": "The verb form already names the reader.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:no olvide|no olvides|recuerde que|recuerda que|recuerde|recuerda)\\b",
+          "display": "no olvide, recuerde que",
+          "replace": [
+            "<imperativo>"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:solo|sólo|únicamente|simplemente)\\s+(?:tiene|tienes|hay|debe|debes)\\s+(?:que\\s+)?\\w+(?:ar|er|ir|ír)(?:l[oae]s?|se|te)?\\b",
+          "display": "solo tiene que",
+          "replace": [
+            "<imperativo>"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bas[eé]g[uú]r(?:ese|ate|ense)\\s+de\\s+\\w+(?:ar|er|ir|ír)(?:l[oae]s?|se|te)?\\b",
+          "display": "asegúrese de + infinitive",
+          "replace": [
+            "<imperativo>"
+          ],
+          "note": "\"Asegúrese de guardar\" becomes \"Guarde\". \"Asegúrese de que\" is correct for a check.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b[Ee]l\\s+usuario\\s+(?:debe|deberá|tiene que)\\b",
+          "display": "el usuario debe",
+          "replace": [
+            "<imperativo>"
+          ],
+          "note": "If the reader is the user, use the imperative.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b[Ss][ií]rv(?:ase|ete)\\b",
+          "display": "sírvase",
+          "replace": [
+            "<imperativo>"
+          ],
+          "source": [
+            "ASL"
+          ]
+        },
+        {
+          "pattern": "\\b(?:proc[eé]dase|h[aá]gase|ejec[uú]tese|inst[aá]lese|util[ií]cese|[uú]sese|verif[ií]quese|compru[eé]bese|t[eé]ngase|notif[ií]quese|config[uú]rese|p[uú]lsese|selecci[oó]nese)\\b",
+          "display": "ejecútese, instálese",
+          "replace": [
+            "ejecute",
+            "instale"
+          ],
+          "source": [
+            "ASL"
+          ]
+        },
+        {
+          "pattern": "\\b[Vv]éase\\b",
+          "display": "véase",
+          "replace": [
+            "consulte"
+          ],
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es_inclusive",
+      "title": "Neutral and inclusive words",
+      "rule": "VOC-12",
+      "description": "Use a neutral word, or the role. Do not use signs that a screen reader cannot read.",
+      "severity": "warning",
+      "entries": [
+        {
+          "term": "lista negra",
+          "replace": [
+            "lista de bloqueados"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "lista blanca",
+          "replace": [
+            "lista de permitidos"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "listas negras",
+          "replace": [
+            "listas de bloqueados"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "listas blancas",
+          "replace": [
+            "listas de permitidos"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "esclavo",
+          "inflect": "noun",
+          "replace": [
+            "réplica",
+            "secundario"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bmaestro[-/ ]esclavo\\b",
+          "display": "maestro-esclavo",
+          "replace": [
+            "principal-réplica"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "hombres-hora",
+          "replace": [
+            "horas-persona"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "horas-hombre",
+          "replace": [
+            "horas-persona"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "mano de obra",
+          "replace": [
+            "personal"
+          ],
+          "severity": "review",
+          "note": "Correct for the cost of the work.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b[^\\W\\d_]{3,}(?:o/as?|os/as|or/as?|ores/as)\\b",
+          "display": "usuario/a, usuarios/as",
+          "replace": [
+            "<rol>",
+            "quien <verbo>"
+          ],
+          "note": "Use a noun without gender (\"el equipo\", \"la persona\") or \"usted\".",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "(?<![\\w.@-])[^\\W\\d_]{3,}@s?(?![\\w@.])",
+          "display": "usuari@s",
+          "replace": [
+            "<rol>"
+          ],
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es_verb_forms",
+      "title": "Simple verb forms",
+      "rule": "GRM-01",
+      "description": "Use the simple present, the simple past, or the imperative.",
+      "severity": "warning",
+      "profiles": [
+        "strict"
+      ],
+      "entries": [
+        {
+          "pattern": "\\best(?:á|án|aba|aban|ará|arán|é|én|uvo|uvieron|oy|amos)\\s+(?!cuando\\b|comando\\b|mando\\b|bando\\b|contrabando\\b|entiendo\\b|siguiendo\\b)\\w+(?:ando|iendo|yendo)(?:l[oae]s?|se)?\\b",
+          "display": "está + gerund",
+          "replace": [
+            "<presente>"
+          ],
+          "note": "\"El script está leyendo los archivos\" becomes \"El script lee los archivos\".",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:ha|han|había|habían|hemos|habrá|habrán|haya|hayan)\\s+(?:sido\\s+)?(?:\\w+(?:ad|id|íd)[oa]s?|hech[oa]s?|escrit[oa]s?|vist[oa]s?|puest[oa]s?|abiert[oa]s?|cubiert[oa]s?|resuelt[oa]s?|devuelt[oa]s?|rot[oa]s?|impres[oa]s?)\\b",
+          "display": "ha + participle",
+          "replace": [
+            "<pasado simple>"
+          ],
+          "note": "\"El trabajo ha fallado\" becomes \"El trabajo falló\". Follow the project if its variant of Spanish prefers the compound form.",
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es_old_forms",
+      "title": "Old verb forms",
+      "rule": "GRM-01",
+      "description": "Do not use the future subjunctive.",
+      "severity": "warning",
+      "entries": [
+        {
+          "pattern": "\\b(?:fuere|hubiere|procediere|tuviere|existiere|pudiere|debiere|correspondiere)n?\\b",
+          "display": "si procediere, si hubiere",
+          "replace": [
+            "<presente>"
+          ],
+          "note": "\"Si hubiere errores\" becomes \"Si hay errores\".",
+          "source": [
+            "ASL"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es_verb_chains",
+      "title": "Verb chains",
+      "rule": "GRM-03",
+      "description": "Use the imperative, or name the actor.",
+      "severity": "warning",
+      "entries": [
+        {
+          "pattern": "\\b(?:debe|deben|puede|pueden|deberá|deberán|podrá|podrán|tiene que|tienen que|ha de|han de)\\s+ser\\s+(?:\\w+(?:ad|id|íd)[oa]s?|hech[oa]s?|escrit[oa]s?|vist[oa]s?|puest[oa]s?|abiert[oa]s?|cubiert[oa]s?|resuelt[oa]s?|devuelt[oa]s?|rot[oa]s?|impres[oa]s?)\\b",
+          "display": "debe ser instalado",
+          "replace": [
+            "<imperativo>",
+            "<actor> debe <verbo>"
+          ],
+          "note": "\"El token debe ser renovado\" becomes \"Renueve el token\".",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b[Ss]e\\s+(?:debe|deben|deberá|deberán|debería|deberían)\\s+\\w+(?:ar|er|ir|ír)(?:l[oae]s?|se|te)?\\b",
+          "display": "se debe instalar",
+          "replace": [
+            "<imperativo>",
+            "<actor> debe <verbo>"
+          ],
+          "note": "The reader does not know who does the action.",
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es_passive",
+      "title": "Passive voice",
+      "rule": "GRM-04",
+      "description": "Name the actor and use the active voice. If the actor is not known or not important, use \"se\" + verb (\"El archivo se guarda cada hora\").",
+      "severity": "warning",
+      "entries": [
+        {
+          "pattern": "\\b(?:es|son|fue|fueron|será|serán|era|eran|sea|sean|sido|siendo|ser)\\s+(?:\\w+(?:ad|id|íd)[oa]s?|hech[oa]s?|escrit[oa]s?|vist[oa]s?|puest[oa]s?|abiert[oa]s?|cubiert[oa]s?|resuelt[oa]s?|devuelt[oa]s?|rot[oa]s?|impres[oa]s?)\\s+(?:\\w+\\s+){0,3}?por\\s+(?!defecto\\b|ejemplo\\b|separado\\b|completo\\b|lo\\b|eso\\b)",
+          "display": "es validado por",
+          "replace": [
+            "<actor> <verbo>"
+          ],
+          "note": "\"La solicitud es validada por la puerta de enlace\" becomes \"La puerta de enlace valida la solicitud\".",
+          "source": [
+            "ASL"
+          ]
+        },
+        {
+          "pattern": "\\b[Ss]e\\s+\\w+(?:\\s+[\\w-]+){0,4}\\s+por\\s+(?:parte\\s+de\\s+)?(?:el|la|los|las)\\s+(?:usuari[oa]s?|equipos?|administrador(?:es)?|operador(?:es)?|sistemas?|servidor(?:es)?|clientes?|servicios?|aplicación)\\b",
+          "display": "se valida por el sistema",
+          "replace": [
+            "<actor> <verbo>"
+          ],
+          "source": [
+            "ASL"
+          ]
+        },
+        {
+          "pattern": "\\bpor parte de(?:l)?\\b",
+          "display": "por parte de",
+          "replace": [
+            "<actor> <verbo>"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:fue|fueron|será|serán|era|eran)\\s+(?:\\w+(?:ad|id|íd)[oa]s?|hech[oa]s?|escrit[oa]s?|vist[oa]s?|puest[oa]s?|abiert[oa]s?|cubiert[oa]s?|resuelt[oa]s?|devuelt[oa]s?|rot[oa]s?|impres[oa]s?)\\b",
+          "display": "fue creado",
+          "replace": [
+            "se <verbo>",
+            "<actor> <verbo>"
+          ],
+          "profiles": [
+            "strict"
+          ],
+          "source": [
+            "ASL"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es_gerunds",
+      "title": "Gerunds",
+      "rule": "GRM-05",
+      "description": "Use the gerund only for an action at the same time that shows how (\"Inicie sesión usando la clave\"). Else write a second sentence or a clause with \"que\".",
+      "severity": "warning",
+      "entries": [
+        {
+          "pattern": "(?:^\\s*|[.!?:]\\s+)(?!Cuando\\b|Comando\\b|Mando\\b|Siguiendo\\b)[A-ZÁÉÍÓÚ]\\w*(?:ando|iendo|yendo)\\b[^.!?\\n|]{0,80},",
+          "display": "Usando la CLI, puede ...",
+          "replace": [
+            "Con <objeto>, ...",
+            "Puede ... con <objeto>"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": ",\\s+(?!garantizando|asegurando|permitiendo|facilitando|mejorando|ofreciendo|proporcionando|reforzando|contribuyendo|haciendo|brindando|logrando|consiguiendo|optimizando|dependiendo|incluyendo|posibilitando)(?!cuando\\b|comando\\b|mando\\b|bando\\b|contrabando\\b|entiendo\\b|siguiendo\\b)\\w+(?:ando|iendo|yendo)(?:l[oae]s?|se)?\\b",
+          "display": ", siendo ... / , creando ...",
+          "replace": [
+            "y <verbo>",
+            "<frase nueva>"
+          ],
+          "note": "\"El script falló, dejando archivos temporales\" becomes \"El script falló y dejó archivos temporales\".",
+          "source": [
+            "ASL"
+          ]
+        },
+        {
+          "pattern": "\\b(?!(?:y|o|no|se|está|están|estaba|sigue|siguen|va|van|continúa|continúan)\\b)\\w+\\s+(?:conteniendo|indicando|describiendo|mostrando|informando)\\b",
+          "display": "un archivo conteniendo",
+          "replace": [
+            "que contiene",
+            "con"
+          ],
+          "note": "A gerund does not describe a noun: \"un archivo que contiene la lista\".",
+          "source": [
+            "ASL"
+          ]
+        },
+        {
+          "term": "dependiendo de",
+          "replace": [
+            "según",
+            "si"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "incluyendo",
+          "replace": [
+            "como",
+            "por ejemplo",
+            "con"
+          ],
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es_a_infinitive",
+      "title": "\"A\" + infinitive after a noun",
+      "rule": "GRM-13",
+      "description": "Use \"que debe\", \"que hay que\", or \"para\". This form comes from French.",
+      "severity": "warning",
+      "profiles": [
+        "strict"
+      ],
+      "entries": [
+        {
+          "pattern": "\\b(?:[Ee]l|[Ll]a|[Ll]os|[Ll]as|[Uu]na?)\\s+\\w+\\s+a\\s+(?:tratar|resolver|realizar|ejecutar|utilizar|usar|considerar|instalar|configurar|eliminar|crear)\\b",
+          "display": "el problema a resolver",
+          "replace": [
+            "que debe <verbo>",
+            "para <verbo>"
+          ],
+          "source": [
+            "ASL"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es_plural_s",
+      "title": "Plural in parentheses",
+      "rule": "PUN-03",
+      "description": "Write the plural, or \"uno o más\".",
+      "severity": "warning",
+      "entries": [
+        {
+          "pattern": "\\w\\((?:s|es|as?|os?)\\)",
+          "display": "archivo(s), servidor(es)",
+          "replace": [
+            "uno o más archivos",
+            "los archivos"
+          ],
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    }
+  ]
+}

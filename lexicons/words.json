@@ -1,0 +1,3008 @@
+{
+  "schema_version": 1,
+  "lists": [
+    {
+      "id": "plain_words",
+      "title": "Plain words",
+      "rule": "VOC-01",
+      "description": "Use the short, common word. If a replacement does not fit the sentence, rewrite the sentence and keep the meaning.",
+      "severity": "warning",
+      "entries": [
+        {
+          "term": "accomplish",
+          "inflect": "verb",
+          "replace": [
+            "do",
+            "complete"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "adjacent to",
+          "replace": [
+            "next to"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "advantageous",
+          "replace": [
+            "useful",
+            "helpful"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "adversely affect",
+          "inflect": "verb",
+          "replace": [
+            "damage",
+            "decrease"
+          ],
+          "note": "Say what changes.",
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "afford an opportunity",
+          "replace": [
+            "let"
+          ],
+          "severity": "error",
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "agenda",
+          "replace": [
+            "plan"
+          ],
+          "except": [
+            "meeting agenda"
+          ],
+          "note": "Permitted for a meeting.",
+          "source": [
+            "GOV"
+          ]
+        },
+        {
+          "term": "ameliorate",
+          "inflect": "verb",
+          "replace": [
+            "improve"
+          ],
+          "severity": "error",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "amongst",
+          "replace": [
+            "among"
+          ],
+          "severity": "error",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "anticipate",
+          "inflect": "verb",
+          "replace": [
+            "expect"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "as a means of",
+          "replace": [
+            "to"
+          ],
+          "severity": "warning",
+          "source": [
+            "FPL"
+          ],
+          "strict_severity": "error"
+        },
+        {
+          "term": "as per",
+          "replace": [
+            "as specified in",
+            "as given in"
+          ],
+          "severity": "error",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "ascertain",
+          "inflect": "verb",
+          "replace": [
+            "find",
+            "learn"
+          ],
+          "severity": "warning",
+          "source": [
+            "FPL"
+          ],
+          "strict_severity": "error"
+        },
+        {
+          "term": "assist",
+          "inflect": "verb",
+          "replace": [
+            "help"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "assistance",
+          "replace": [
+            "help"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "at the present time",
+          "replace": [
+            "now"
+          ],
+          "severity": "error",
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "at this point in time",
+          "replace": [
+            "now"
+          ],
+          "severity": "error",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "attain",
+          "inflect": "verb",
+          "replace": [
+            "get",
+            "reach"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "attempt",
+          "inflect": "verb",
+          "replace": [
+            "try"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "be advised",
+          "replace": [],
+          "action": "delete",
+          "note": "Delete the phrase. Give the information.",
+          "severity": "error",
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "by means of",
+          "replace": [
+            "with",
+            "by"
+          ],
+          "severity": "warning",
+          "source": [
+            "FPL"
+          ],
+          "strict_severity": "error"
+        },
+        {
+          "term": "collaborate",
+          "inflect": "verb",
+          "replace": [
+            "work with"
+          ],
+          "source": [
+            "GOV"
+          ]
+        },
+        {
+          "term": "commence",
+          "inflect": "verb",
+          "replace": [
+            "start"
+          ],
+          "severity": "warning",
+          "source": [
+            "FPL"
+          ],
+          "strict_severity": "error"
+        },
+        {
+          "term": "comprise",
+          "inflect": "verb",
+          "replace": [
+            "contain",
+            "include"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "concerning",
+          "replace": [
+            "about"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "consolidate",
+          "inflect": "verb",
+          "replace": [
+            "combine",
+            "merge"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "constitute",
+          "inflect": "verb",
+          "replace": [
+            "be",
+            "make"
+          ],
+          "note": "Usually \"is\" or \"are\".",
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "convene",
+          "inflect": "verb",
+          "replace": [
+            "meet"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "currently",
+          "replace": [],
+          "action": "delete",
+          "note": "Usually not necessary. If the time is important, give the date or the version.",
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "deem",
+          "inflect": "verb",
+          "replace": [
+            "consider"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "deliver",
+          "inflect": "verb",
+          "replace": [
+            "make",
+            "create",
+            "give"
+          ],
+          "except": [
+            "deliver a message",
+            "delivery",
+            "message delivery"
+          ],
+          "note": "Permitted for a physical or message delivery. For abstract results, use a specific verb.",
+          "source": [
+            "GOV"
+          ]
+        },
+        {
+          "term": "demonstrate",
+          "inflect": "verb",
+          "replace": [
+            "show"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "depart",
+          "inflect": "verb",
+          "replace": [
+            "leave"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "designate",
+          "inflect": "verb",
+          "replace": [
+            "name",
+            "select"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "desire",
+          "inflect": "verb",
+          "replace": [
+            "want"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "determine",
+          "inflect": "verb",
+          "replace": [
+            "find",
+            "decide",
+            "calculate"
+          ],
+          "note": "Select the verb that gives the exact action.",
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "dialogue",
+          "replace": [
+            "discussion"
+          ],
+          "except": [
+            "dialog box"
+          ],
+          "source": [
+            "GOV"
+          ]
+        },
+        {
+          "term": "discontinue",
+          "inflect": "verb",
+          "replace": [
+            "stop"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "disseminate",
+          "inflect": "verb",
+          "replace": [
+            "send",
+            "distribute"
+          ],
+          "severity": "warning",
+          "source": [
+            "FPL"
+          ],
+          "strict_severity": "error"
+        },
+        {
+          "term": "effect modifications",
+          "replace": [
+            "change"
+          ],
+          "severity": "error",
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "eliminate",
+          "inflect": "verb",
+          "replace": [
+            "remove"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "employ",
+          "inflect": "verb",
+          "replace": [
+            "use"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "encounter",
+          "inflect": "verb",
+          "replace": [
+            "get",
+            "find"
+          ],
+          "note": "\"If you encounter an error\" becomes \"If an error occurs\".",
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "endeavor",
+          "inflect": "verb",
+          "replace": [
+            "try"
+          ],
+          "severity": "warning",
+          "source": [
+            "FPL"
+          ],
+          "strict_severity": "error"
+        },
+        {
+          "term": "endeavour",
+          "inflect": "verb",
+          "replace": [
+            "try"
+          ],
+          "severity": "warning",
+          "source": [
+            "FPL"
+          ],
+          "strict_severity": "error"
+        },
+        {
+          "term": "enhance",
+          "inflect": "verb",
+          "replace": [
+            "improve",
+            "add to"
+          ],
+          "note": "Say what changes.",
+          "source": [
+            "UNS"
+          ]
+        },
+        {
+          "term": "ensure",
+          "inflect": "verb",
+          "replace": [
+            "make sure"
+          ],
+          "severity": "warning",
+          "note": "In an instruction: \"Make sure that ...\". In a description, rewrite with the actor and the result.",
+          "source": [
+            "FPL"
+          ],
+          "strict_severity": "error"
+        },
+        {
+          "term": "equipments",
+          "replace": [
+            "equipment"
+          ],
+          "severity": "error",
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "evident",
+          "replace": [
+            "visible",
+            "clear"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "exhibit",
+          "inflect": "verb",
+          "replace": [
+            "show"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "expedite",
+          "inflect": "verb",
+          "replace": [
+            "make faster"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "expend",
+          "inflect": "verb",
+          "replace": [
+            "spend",
+            "use"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "facilitate",
+          "inflect": "verb",
+          "replace": [
+            "help"
+          ],
+          "severity": "warning",
+          "note": "Better: say exactly what the subject does.",
+          "source": [
+            "FPL",
+            "GOV"
+          ],
+          "strict_severity": "error"
+        },
+        {
+          "term": "feasible",
+          "replace": [
+            "possible"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "finalize",
+          "inflect": "verb",
+          "replace": [
+            "complete",
+            "finish"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "forfeit",
+          "inflect": "verb",
+          "replace": [
+            "lose"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "frequently",
+          "replace": [
+            "often"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "functionality",
+          "replace": [
+            "function",
+            "feature"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "furnish",
+          "inflect": "verb",
+          "replace": [
+            "give"
+          ],
+          "severity": "warning",
+          "source": [
+            "FPL"
+          ],
+          "strict_severity": "error"
+        },
+        {
+          "term": "has the ability to",
+          "replace": [
+            "can"
+          ],
+          "severity": "warning",
+          "source": [
+            "OWN"
+          ],
+          "strict_severity": "error"
+        },
+        {
+          "term": "henceforth",
+          "replace": [
+            "from now on"
+          ],
+          "severity": "error",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "herein",
+          "replace": [
+            "here",
+            "in this document"
+          ],
+          "severity": "error",
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "heretofore",
+          "replace": [
+            "until now"
+          ],
+          "severity": "error",
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "herewith",
+          "replace": [
+            "here"
+          ],
+          "severity": "error",
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "identical",
+          "replace": [
+            "the same"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "pattern": "\\b(to|will|can|may|might|could|would|does|did|not|that|which|directly|negatively|positively)\\s+impact\\b|\\bimpact(ed|ing)\\b",
+          "display": "impact (as a verb)",
+          "replace": [
+            "affect",
+            "change"
+          ],
+          "note": "As a verb. Say what changes and by how much. The noun \"impact\" is correct.",
+          "source": [
+            "FPL",
+            "GOV"
+          ]
+        },
+        {
+          "term": "implement",
+          "inflect": "verb",
+          "replace": [
+            "add",
+            "build",
+            "do"
+          ],
+          "except": [
+            "implement the interface",
+            "implements the interface",
+            "implementation"
+          ],
+          "note": "Permitted for code that implements an interface.",
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "in a timely manner",
+          "replace": [
+            "on time",
+            "quickly"
+          ],
+          "severity": "warning",
+          "note": "Better: give the time limit.",
+          "source": [
+            "FPL"
+          ],
+          "strict_severity": "error"
+        },
+        {
+          "term": "in accordance with",
+          "replace": [
+            "as specified in",
+            "as given in"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "in an effort to",
+          "replace": [
+            "to"
+          ],
+          "severity": "warning",
+          "source": [
+            "FPL"
+          ],
+          "strict_severity": "error"
+        },
+        {
+          "term": "in case of",
+          "replace": [
+            "if"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "in lieu of",
+          "replace": [
+            "instead of"
+          ],
+          "severity": "warning",
+          "source": [
+            "FPL"
+          ],
+          "strict_severity": "error"
+        },
+        {
+          "term": "in regard to",
+          "replace": [
+            "about"
+          ],
+          "severity": "warning",
+          "source": [
+            "FPL"
+          ],
+          "strict_severity": "error"
+        },
+        {
+          "term": "in relation to",
+          "replace": [
+            "about"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "in terms of",
+          "replace": [],
+          "action": "rewrite",
+          "note": "Name the exact relation: \"for\", \"of\", \"about\".",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "in the case of",
+          "replace": [
+            "for",
+            "if"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "in the event of",
+          "replace": [
+            "if"
+          ],
+          "severity": "error",
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "in the event that",
+          "replace": [
+            "if"
+          ],
+          "severity": "error",
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "in the near future",
+          "replace": [],
+          "action": "quantify",
+          "note": "Give the date or the version.",
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "in the process of",
+          "replace": [],
+          "action": "delete",
+          "note": "Delete. Use the simple verb form.",
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "in view of",
+          "replace": [
+            "because of"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "inasmuch as",
+          "replace": [
+            "because"
+          ],
+          "severity": "error",
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "incentivize",
+          "inflect": "verb",
+          "replace": [
+            "encourage"
+          ],
+          "source": [
+            "GOV"
+          ]
+        },
+        {
+          "term": "incentivise",
+          "inflect": "verb",
+          "replace": [
+            "encourage"
+          ],
+          "source": [
+            "GOV"
+          ]
+        },
+        {
+          "term": "inception",
+          "replace": [
+            "start"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "incumbent upon",
+          "replace": [
+            "must"
+          ],
+          "severity": "error",
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "indicate",
+          "inflect": "verb",
+          "replace": [
+            "show"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "initiate",
+          "inflect": "verb",
+          "replace": [
+            "start"
+          ],
+          "severity": "warning",
+          "source": [
+            "FPL",
+            "GOV"
+          ],
+          "strict_severity": "error"
+        },
+        {
+          "term": "inquire",
+          "inflect": "verb",
+          "replace": [
+            "ask"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "is able to",
+          "replace": [
+            "can"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "is applicable to",
+          "replace": [
+            "applies to"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "liaise",
+          "inflect": "verb",
+          "replace": [
+            "work with",
+            "contact"
+          ],
+          "source": [
+            "GOV"
+          ]
+        },
+        {
+          "term": "magnitude",
+          "replace": [
+            "size"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "make use of",
+          "replace": [
+            "use"
+          ],
+          "severity": "warning",
+          "source": [
+            "OWN"
+          ],
+          "strict_severity": "error"
+        },
+        {
+          "term": "methodology",
+          "replace": [
+            "method"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "modify",
+          "inflect": "verb",
+          "replace": [
+            "change"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "necessitate",
+          "inflect": "verb",
+          "replace": [
+            "make necessary"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "notwithstanding",
+          "replace": [
+            "but",
+            "although"
+          ],
+          "severity": "error",
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "objective",
+          "replace": [
+            "goal"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "obtain",
+          "inflect": "verb",
+          "replace": [
+            "get"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "on a daily basis",
+          "replace": [
+            "each day"
+          ],
+          "severity": "warning",
+          "source": [
+            "OWN"
+          ],
+          "strict_severity": "error"
+        },
+        {
+          "term": "on a regular basis",
+          "replace": [],
+          "action": "quantify",
+          "note": "Give the interval.",
+          "severity": "warning",
+          "source": [
+            "FPL"
+          ],
+          "strict_severity": "error"
+        },
+        {
+          "term": "optimal",
+          "replace": [
+            "best"
+          ],
+          "except": [
+            "optimal solution"
+          ],
+          "note": "Better: give the value.",
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "optimum",
+          "replace": [
+            "best"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "overarching",
+          "replace": [
+            "general"
+          ],
+          "action": "delete",
+          "note": "Usually not necessary.",
+          "source": [
+            "GOV"
+          ]
+        },
+        {
+          "term": "participate",
+          "inflect": "verb",
+          "replace": [
+            "take part"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "perform",
+          "inflect": "verb",
+          "replace": [
+            "do",
+            "run"
+          ],
+          "severity": "warning",
+          "note": "Better: use the verb of the action (\"perform a backup\" becomes \"back up\").",
+          "except": [
+            "performance"
+          ],
+          "source": [
+            "FPL"
+          ],
+          "strict_severity": "error"
+        },
+        {
+          "term": "pertaining to",
+          "replace": [
+            "about"
+          ],
+          "severity": "warning",
+          "source": [
+            "FPL"
+          ],
+          "strict_severity": "error"
+        },
+        {
+          "term": "portion",
+          "replace": [
+            "part"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "possess",
+          "inflect": "verb",
+          "replace": [
+            "have"
+          ],
+          "severity": "warning",
+          "source": [
+            "FPL"
+          ],
+          "strict_severity": "error"
+        },
+        {
+          "term": "preclude",
+          "inflect": "verb",
+          "replace": [
+            "prevent"
+          ],
+          "severity": "warning",
+          "source": [
+            "FPL"
+          ],
+          "strict_severity": "error"
+        },
+        {
+          "term": "previously",
+          "replace": [
+            "before",
+            "earlier"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "prior to",
+          "replace": [
+            "before"
+          ],
+          "severity": "warning",
+          "source": [
+            "FPL"
+          ],
+          "strict_severity": "error"
+        },
+        {
+          "term": "proceed",
+          "inflect": "verb",
+          "replace": [
+            "go",
+            "continue"
+          ],
+          "note": "\"Proceed to step 3\" becomes \"Go to step 3\".",
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "procure",
+          "inflect": "verb",
+          "replace": [
+            "get",
+            "buy"
+          ],
+          "severity": "warning",
+          "source": [
+            "FPL"
+          ],
+          "strict_severity": "error"
+        },
+        {
+          "term": "progress",
+          "inflect": "verb",
+          "replace": [
+            "continue",
+            "develop"
+          ],
+          "note": "As a verb only.",
+          "source": [
+            "GOV"
+          ]
+        },
+        {
+          "term": "provide",
+          "inflect": "verb",
+          "replace": [
+            "give",
+            "have",
+            "show"
+          ],
+          "note": "\"The API provides three endpoints\" becomes \"The API has three endpoints\".",
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "provided that",
+          "replace": [
+            "if"
+          ],
+          "severity": "warning",
+          "source": [
+            "FPL"
+          ],
+          "strict_severity": "error"
+        },
+        {
+          "term": "purchase",
+          "inflect": "verb",
+          "replace": [
+            "buy"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "pursuant to",
+          "replace": [
+            "as specified in",
+            "under"
+          ],
+          "severity": "error",
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "rectify",
+          "inflect": "verb",
+          "replace": [
+            "correct"
+          ],
+          "severity": "warning",
+          "source": [
+            "OWN"
+          ],
+          "strict_severity": "error"
+        },
+        {
+          "term": "regarding",
+          "replace": [
+            "about"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "relocate",
+          "inflect": "verb",
+          "replace": [
+            "move"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "remediate",
+          "inflect": "verb",
+          "replace": [
+            "correct",
+            "repair"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "reside",
+          "inflect": "verb",
+          "replace": [
+            "be",
+            "live"
+          ],
+          "note": "\"The file resides in /etc\" becomes \"The file is in /etc\".",
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "retain",
+          "inflect": "verb",
+          "replace": [
+            "keep"
+          ],
+          "except": [
+            "retention"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "solely",
+          "replace": [
+            "only"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "subsequent",
+          "replace": [
+            "next",
+            "later"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "subsequent to",
+          "replace": [
+            "after"
+          ],
+          "severity": "warning",
+          "source": [
+            "OWN"
+          ],
+          "strict_severity": "error"
+        },
+        {
+          "term": "subsequently",
+          "replace": [
+            "then",
+            "later"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "sufficient",
+          "replace": [
+            "enough"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "terminate",
+          "inflect": "verb",
+          "replace": [
+            "stop",
+            "end"
+          ],
+          "except": [
+            "terminate the process",
+            "terminate the instance",
+            "termination signal"
+          ],
+          "note": "Permitted for processes and instances when the platform uses this term.",
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "thereby",
+          "replace": [],
+          "action": "rewrite",
+          "note": "Write two sentences. Use \"As a result\" for the second.",
+          "severity": "error",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "therein",
+          "replace": [
+            "there",
+            "in it"
+          ],
+          "severity": "error",
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "thereof",
+          "replace": [
+            "its",
+            "their"
+          ],
+          "severity": "error",
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "transmit",
+          "inflect": "verb",
+          "replace": [
+            "send"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "utilise",
+          "inflect": "verb",
+          "replace": [
+            "use"
+          ],
+          "severity": "error",
+          "source": [
+            "FPL",
+            "GOV"
+          ]
+        },
+        {
+          "term": "utilization",
+          "replace": [
+            "use"
+          ],
+          "except": [
+            "cpu utilization",
+            "memory utilization",
+            "disk utilization"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "utilize",
+          "inflect": "verb",
+          "replace": [
+            "use"
+          ],
+          "severity": "error",
+          "source": [
+            "FPL",
+            "GOV"
+          ]
+        },
+        {
+          "term": "viable",
+          "replace": [
+            "possible",
+            "practical"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "whereas",
+          "replace": [
+            "but"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "term": "whereby",
+          "replace": [],
+          "action": "rewrite",
+          "note": "Use \"in which\" or write two sentences.",
+          "severity": "error",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "wherein",
+          "replace": [
+            "in which"
+          ],
+          "severity": "error",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "whilst",
+          "replace": [
+            "while"
+          ],
+          "severity": "error",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "with reference to",
+          "replace": [
+            "about"
+          ],
+          "severity": "warning",
+          "source": [
+            "FPL"
+          ],
+          "strict_severity": "error"
+        },
+        {
+          "term": "with regard to",
+          "replace": [
+            "about"
+          ],
+          "severity": "warning",
+          "source": [
+            "FPL"
+          ],
+          "strict_severity": "error"
+        },
+        {
+          "term": "with the exception of",
+          "replace": [
+            "except"
+          ],
+          "severity": "warning",
+          "source": [
+            "FPL"
+          ],
+          "strict_severity": "error"
+        }
+      ]
+    },
+    {
+      "id": "restricted_meanings",
+      "title": "Words with one permitted meaning",
+      "rule": "VOC-02",
+      "description": "Use these words only in the permitted meaning. For the other meaning, use the replacement.",
+      "severity": "warning",
+      "entries": [
+        {
+          "pattern": "\\b(above|over)\\s+\\d",
+          "display": "above / over + number",
+          "replace": [
+            "more than"
+          ],
+          "note": "\"Above\" and \"over\" are positions. For values, use \"more than\".",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(below|under)\\s+\\d",
+          "display": "below / under + number",
+          "replace": [
+            "less than"
+          ],
+          "note": "\"Below\" and \"under\" are positions. For values, use \"less than\".",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bsee\\s+(if|whether)\\b",
+          "display": "see if / see whether",
+          "replace": [
+            "make sure that",
+            "find out if"
+          ],
+          "note": "\"See\" is with the eyes, or a cross-reference (\"see Configuration\").",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bturn(s|ed)?\\s+(red|green|yellow|orange|gray|grey|blue|into)\\b",
+          "display": "turn red / turn into",
+          "replace": [
+            "change to"
+          ],
+          "note": "\"Turn\" means rotate. For a change of state, use \"change to\".",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(go|goes|went)\\s+(up|down)\\b",
+          "display": "go up / go down (values)",
+          "replace": [
+            "increase",
+            "decrease"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bgo(es)?\\s+live\\b",
+          "display": "go live",
+          "replace": [
+            "start production use",
+            "be released"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bkey\\s+(benefit|feature|point|takeaway|factor|aspect|component|role|insight|difference|area|element|concept|consideration)s?\\b",
+          "display": "key + noun (meaning important)",
+          "replace": [
+            "primary",
+            "important"
+          ],
+          "note": "\"Key\" is a noun or part of a term (API key, primary key). Usually you can delete it.",
+          "source": [
+            "GOV",
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bcritical\\s+(role|importance|step|factor|component|part)\\b",
+          "display": "critical + noun (meaning important)",
+          "replace": [
+            "necessary",
+            "very important"
+          ],
+          "note": "Permitted as a severity level or a technical term (critical section).",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bdriv(e|es|ing)\\s+(growth|adoption|change|innovation|value|engagement|efficiency|results|improvements?)\\b",
+          "display": "drive + abstract noun",
+          "replace": [
+            "cause",
+            "increase",
+            "make"
+          ],
+          "note": "\"Drive\" is for vehicles and disk drives.",
+          "source": [
+            "GOV"
+          ]
+        },
+        {
+          "pattern": "\\baddress(es|ed|ing)?\\s+(the|this|these|that|an?)\\s+(issue|problem|bug|concern|gap|need|risk|vulnerability)s?\\b",
+          "display": "address an issue",
+          "replace": [
+            "correct",
+            "solve",
+            "repair"
+          ],
+          "note": "\"Address\" is a noun in IP address and email address.",
+          "source": [
+            "FPL",
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bland(s|ed|ing)?\\s+(a|the|this|that)\\s+(change|feature|fix|pr|pull request|commit)\\b",
+          "display": "land a change",
+          "replace": [
+            "merge",
+            "release"
+          ],
+          "source": [
+            "GOV",
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "(^\\s*|[.;:]\\s+)since\\b(?!\\s+(\\d|version|v\\d|release|january|february|march|april|may|june|july|august|september|october|november|december|yesterday|then|the\\s+(start|release|last|first)))",
+          "display": "since (meaning because)",
+          "replace": [
+            "because"
+          ],
+          "note": "Use \"since\" only for time.",
+          "source": [
+            "MSG",
+            "OWN"
+          ],
+          "profiles": [
+            "strict"
+          ]
+        },
+        {
+          "pattern": "(^\\s*|[.;:]\\s+)once\\b(?!\\s+(a|per|each|every)\\b)",
+          "display": "once (meaning after or when)",
+          "replace": [
+            "after",
+            "when"
+          ],
+          "note": "Use \"once\" only for \"one time\".",
+          "source": [
+            "MSG",
+            "OWN"
+          ],
+          "profiles": [
+            "strict"
+          ]
+        },
+        {
+          "term": "while",
+          "replace": [
+            "but",
+            "although"
+          ],
+          "severity": "review",
+          "note": "Use \"while\" only for \"at the same time\". For a contrast, use \"but\" or \"although\".",
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "part_of_speech",
+      "title": "Words used as the wrong part of speech",
+      "rule": "VOC-07",
+      "description": "Use the standard noun or verb.",
+      "severity": "warning",
+      "entries": [
+        {
+          "pattern": "\\b(an|the|this|that|my|our|your)\\s+ask\\b",
+          "display": "an ask / the ask",
+          "replace": [
+            "a request"
+          ],
+          "source": [
+            "MSG",
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(a|the)\\s+(deploy)\\b",
+          "display": "a deploy",
+          "replace": [
+            "a deployment"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(an|the)\\s+install\\b",
+          "display": "an install",
+          "replace": [
+            "an installation"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(an|the)\\s+invite\\b",
+          "display": "an invite",
+          "replace": [
+            "an invitation"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(a|the)\\s+(solve|spend)\\b",
+          "display": "a solve / a spend",
+          "replace": [
+            "a solution",
+            "the cost"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\blearnings\\b",
+          "display": "learnings",
+          "replace": [
+            "lessons",
+            "results"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(a|the)\\s+repro\\b",
+          "display": "a repro",
+          "replace": [
+            "steps to reproduce"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bconfig(s|ed|ing)?\\s+(the|a|an|this|your)\\b",
+          "display": "config (as a verb)",
+          "replace": [
+            "configure"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(to|will|please|must|can|we|you)\\s+action\\s+(the|this|these|it|them)\\b|\\baction(ed|ing)\\b",
+          "display": "action (as a verb)",
+          "replace": [
+            "do",
+            "process"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\btask(s|ed|ing)?\\s+(him|her|them|me|us|the team)\\b",
+          "display": "task (as a verb)",
+          "replace": [
+            "assign to"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\barchitect(s|ed|ing)?\\s+(the|a|an|this)\\b",
+          "display": "architect (as a verb)",
+          "replace": [
+            "design"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(slack|jira|zoom|teams|google)(ed)?\\s+(me|him|her|them|us|the team|it)\\b",
+          "display": "product name as a verb",
+          "replace": [
+            "send a message in <product> to",
+            "search for"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\boperationali[sz](e|es|ed|ing)\\b",
+          "display": "operationalize",
+          "replace": [
+            "use",
+            "start to use"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bsociali[sz](e|es|ed|ing)\\s+(the|this|an?)\\s+(idea|proposal|plan|change)\\b",
+          "display": "socialize an idea",
+          "replace": [
+            "share",
+            "tell"
+          ],
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slang_jargon",
+      "title": "Slang, idioms, and jargon",
+      "rule": "VOC-08",
+      "description": "Use words that all readers know. Replace idioms with the literal meaning.",
+      "severity": "warning",
+      "entries": [
+        {
+          "term": "spin up",
+          "inflect": "verb",
+          "replace": [
+            "create",
+            "start"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "spin down",
+          "inflect": "verb",
+          "replace": [
+            "stop",
+            "delete"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "nuke",
+          "inflect": "verb",
+          "replace": [
+            "delete"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "bake in",
+          "inflect": "verb",
+          "replace": [
+            "include",
+            "add"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "baked in",
+          "replace": [
+            "included"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "out of the box",
+          "replace": [
+            "by default"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "under the hood",
+          "replace": [
+            "internally"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "sunset",
+          "inflect": "verb",
+          "replace": [
+            "remove",
+            "stop support for"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "low-hanging fruit",
+          "replace": [
+            "tasks that need little work"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "move the needle",
+          "replace": [],
+          "action": "quantify",
+          "note": "Give the change in numbers.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "circle back",
+          "inflect": "verb",
+          "replace": [
+            "return to",
+            "discuss again"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "touch base",
+          "inflect": "verb",
+          "replace": [
+            "contact",
+            "meet"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "deep dive",
+          "replace": [
+            "detailed analysis"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(have|has|no|enough|the)\\s+bandwidth\\s+(to|for)\\b",
+          "display": "bandwidth (meaning time)",
+          "replace": [
+            "time"
+          ],
+          "note": "\"Bandwidth\" is permitted for networks.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "boil the ocean",
+          "replace": [
+            "do too much work"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "heavy lifting",
+          "replace": [
+            "most of the work"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "sweet spot",
+          "replace": [
+            "best value"
+          ],
+          "action": "quantify",
+          "note": "Give the value.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "game plan",
+          "replace": [
+            "plan"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "level set",
+          "inflect": "verb",
+          "replace": [
+            "agree on"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "pain point",
+          "replace": [
+            "problem"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bping(s|ed|ing)?\\s+(me|him|her|them|us|the team|someone|the owner)\\b",
+          "display": "ping a person",
+          "replace": [
+            "contact",
+            "send a message to"
+          ],
+          "note": "\"Ping\" is permitted for the network command.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bhit(s|ting)?\\s+(the|an?|this|that)\\s+(endpoint|api|server|url|service|route)\\b",
+          "display": "hit an endpoint",
+          "replace": [
+            "send a request to",
+            "call"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bsurface(s|d)?\\s+(the|an?|this|these|errors?|warnings?|issues?|problems?)\\b",
+          "display": "surface (as a verb)",
+          "replace": [
+            "show",
+            "report"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bship(s|ped|ping)?\\s+(the|a|an|this|that)\\s+(feature|fix|change|release|update)\\b",
+          "display": "ship a feature",
+          "replace": [
+            "release"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "greenfield",
+          "replace": [
+            "new"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "brownfield",
+          "replace": [
+            "existing"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "slim down",
+          "inflect": "verb",
+          "replace": [
+            "make smaller",
+            "decrease"
+          ],
+          "source": [
+            "GOV"
+          ]
+        },
+        {
+          "term": "tackle",
+          "inflect": "verb",
+          "replace": [
+            "solve",
+            "correct"
+          ],
+          "source": [
+            "GOV"
+          ]
+        },
+        {
+          "term": "going forward",
+          "replace": [
+            "from now on"
+          ],
+          "source": [
+            "GOV"
+          ]
+        },
+        {
+          "term": "moving forward",
+          "replace": [
+            "from now on"
+          ],
+          "source": [
+            "GOV"
+          ]
+        },
+        {
+          "term": "ring-fence",
+          "inflect": "verb",
+          "replace": [
+            "separate",
+            "reserve"
+          ],
+          "source": [
+            "GOV"
+          ]
+        },
+        {
+          "term": "one-stop shop",
+          "replace": [],
+          "action": "rewrite",
+          "note": "Name the service.",
+          "source": [
+            "GOV"
+          ]
+        },
+        {
+          "term": "no-brainer",
+          "replace": [],
+          "action": "delete",
+          "note": "Give the reason for the decision.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "take offline",
+          "inflect": "verb",
+          "replace": [
+            "discuss later",
+            "discuss separately"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "in the weeds",
+          "replace": [
+            "in detail"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b\\d+x\\s+(faster|better|more|improvement|productivity)\\b",
+          "display": "10x faster",
+          "replace": [],
+          "action": "quantify",
+          "note": "Give the measured values: before and after.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "rockstar",
+          "replace": [],
+          "action": "delete",
+          "note": "Name the role.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "ninja",
+          "replace": [],
+          "action": "delete",
+          "note": "Name the role.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "kick off",
+          "inflect": "verb",
+          "replace": [
+            "start"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "reach out",
+          "inflect": "verb",
+          "replace": [
+            "contact"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "wrap up",
+          "inflect": "verb",
+          "replace": [
+            "finish",
+            "complete"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "follow up",
+          "inflect": "verb",
+          "replace": [
+            "contact again",
+            "examine again"
+          ],
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phrasal_verbs",
+      "title": "Multi-word verbs",
+      "rule": "GRM-07",
+      "description": "Use one exact verb. The exceptions are in the list \"Permitted multi-word verbs\".",
+      "severity": "warning",
+      "entries": [
+        {
+          "term": "find out",
+          "inflect": "verb",
+          "replace": [
+            "find",
+            "learn"
+          ],
+          "source": [
+            "GDS",
+            "OWN"
+          ]
+        },
+        {
+          "term": "carry out",
+          "inflect": "verb",
+          "replace": [
+            "do"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "look into",
+          "inflect": "verb",
+          "replace": [
+            "examine"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "look up",
+          "inflect": "verb",
+          "replace": [
+            "find"
+          ],
+          "except": [
+            "dns lookup",
+            "lookup table"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "figure out",
+          "inflect": "verb",
+          "replace": [
+            "find",
+            "calculate"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "come up with",
+          "inflect": "verb",
+          "replace": [
+            "make",
+            "write",
+            "propose"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "get rid of",
+          "inflect": "verb",
+          "replace": [
+            "remove"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "go over",
+          "inflect": "verb",
+          "replace": [
+            "examine"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "go through",
+          "inflect": "verb",
+          "replace": [
+            "examine",
+            "read"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "point out",
+          "inflect": "verb",
+          "replace": [
+            "show",
+            "tell"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "fill out",
+          "inflect": "verb",
+          "replace": [
+            "complete"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "fill in",
+          "inflect": "verb",
+          "replace": [
+            "complete",
+            "enter"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "end up",
+          "inflect": "verb",
+          "replace": [],
+          "action": "rewrite",
+          "note": "Say the result: \"As a result, ...\".",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "run into",
+          "inflect": "verb",
+          "replace": [
+            "get",
+            "find"
+          ],
+          "note": "\"If you run into errors\" becomes \"If errors occur\".",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "bring up",
+          "inflect": "verb",
+          "replace": [
+            "open",
+            "start",
+            "mention"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "pick up",
+          "inflect": "verb",
+          "replace": [
+            "load",
+            "detect",
+            "get"
+          ],
+          "note": "\"The service picks up the new settings\" becomes \"The service loads the new settings\".",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "hold off",
+          "inflect": "verb",
+          "replace": [
+            "wait"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "back out",
+          "inflect": "verb",
+          "replace": [
+            "revert",
+            "cancel"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "roll out",
+          "inflect": "verb",
+          "replace": [
+            "release",
+            "deploy"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "break down",
+          "inflect": "verb",
+          "replace": [
+            "divide",
+            "list"
+          ],
+          "note": "For a failure, use \"fail\".",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "shut off",
+          "inflect": "verb",
+          "replace": [
+            "stop",
+            "close"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "speed up",
+          "inflect": "verb",
+          "replace": [
+            "make faster",
+            "decrease the time of"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "set out",
+          "inflect": "verb",
+          "replace": [
+            "describe",
+            "give"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "leave out",
+          "inflect": "verb",
+          "replace": [
+            "omit",
+            "remove"
+          ],
+          "source": [
+            "RHS",
+            "OWN"
+          ]
+        },
+        {
+          "term": "take place",
+          "inflect": "verb",
+          "replace": [
+            "occur"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "come across",
+          "inflect": "verb",
+          "replace": [
+            "find"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "deal with",
+          "inflect": "verb",
+          "replace": [
+            "solve",
+            "correct",
+            "process"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "account for",
+          "inflect": "verb",
+          "replace": [
+            "include",
+            "explain"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "make up",
+          "inflect": "verb",
+          "replace": [
+            "form",
+            "be"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "give up",
+          "inflect": "verb",
+          "replace": [
+            "stop"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "put off",
+          "inflect": "verb",
+          "replace": [
+            "delay"
+          ],
+          "source": [
+            "OWN"
+          ]
+        }
+      ],
+      "profiles": [
+        "strict"
+      ]
+    },
+    {
+      "id": "phrasal_verb_exceptions",
+      "title": "Permitted multi-word verbs",
+      "rule": "GRM-07",
+      "description": "These multi-word verbs are established terms in computing. Use them. Write the noun as one word (login, backup, setup, rollback, shutdown, checkout, cleanup).",
+      "severity": "allow",
+      "entries": [
+        {
+          "term": "log in",
+          "note": "Noun: login.",
+          "source": [
+            "GDS"
+          ]
+        },
+        {
+          "term": "log out",
+          "note": "Noun: logout.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "sign in",
+          "note": "Noun: sign-in.",
+          "source": [
+            "GDS"
+          ]
+        },
+        {
+          "term": "sign out",
+          "note": "Noun: sign-out.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "sign up",
+          "note": "Noun: sign-up.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "back up",
+          "note": "Noun: backup.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "set up",
+          "note": "Noun: setup.",
+          "source": [
+            "GDS"
+          ]
+        },
+        {
+          "term": "roll back",
+          "note": "Noun: rollback.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "shut down",
+          "note": "Noun: shutdown.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "check out",
+          "note": "Version control only. Noun: checkout.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "check in",
+          "note": "Version control only.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "clean up",
+          "note": "For temporary resources. Noun: cleanup.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "opt in",
+          "note": "Noun: opt-in.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "opt out",
+          "note": "Noun: opt-out.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "plug in",
+          "note": "Noun: plugin or plug-in, as the project writes it.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "make sure",
+          "note": "Always with \"that\" (GRM-10).",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "put on",
+          "note": "For protective equipment.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "turn on",
+          "note": "For switches and toggles, if the project uses this term.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "turn off",
+          "note": "For switches and toggles, if the project uses this term.",
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nominalizations",
+      "title": "Actions hidden in nouns",
+      "rule": "GRM-06",
+      "description": "Use the verb of the action. The patterns find a weak verb with a noun made from a verb.",
+      "severity": "warning",
+      "entries": [
+        {
+          "pattern": "\\b(perform|carry out|conduct|execute|undertake)(s|ed|ing)?\\s+(a|an|the)\\s+\\w+(tion|ment|sis|ance|ence|al)\\b",
+          "display": "perform the installation of",
+          "replace": [
+            "install",
+            "<the verb of the action>"
+          ],
+          "source": [
+            "FPL",
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bmake(s)?\\s+(a|an|the)\\s+(decision|choice|selection|change|modification|reference|recommendation|request|attempt|assumption|comparison|adjustment|payment|contribution)\\b",
+          "display": "make a decision",
+          "replace": [
+            "decide",
+            "select",
+            "change",
+            "refer",
+            "recommend",
+            "ask",
+            "try",
+            "assume",
+            "compare",
+            "adjust",
+            "pay",
+            "contribute"
+          ],
+          "source": [
+            "FPL",
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bgive(s)?\\s+(a|an|the)\\s+(indication|explanation|description|overview|summary)\\b",
+          "display": "give an indication",
+          "replace": [
+            "show",
+            "explain",
+            "describe",
+            "summarize"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bprovide(s|d)?\\s+(a|an|the)\\s+(explanation|description|overview|summary|indication|confirmation|definition)\\s+of\\b",
+          "display": "provide an explanation of",
+          "replace": [
+            "explain",
+            "describe",
+            "summarize",
+            "show",
+            "confirm",
+            "define"
+          ],
+          "source": [
+            "FPL",
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(is|are)\\s+in\\s+(agreement|compliance)\\s+with\\b",
+          "display": "is in agreement with",
+          "replace": [
+            "agrees with",
+            "follows"
+          ],
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "pattern": "\\bha(ve|s)\\s+(a|an)\\s+(impact|effect)\\s+on\\b",
+          "display": "have an effect on",
+          "replace": [
+            "affect",
+            "change"
+          ],
+          "note": "Better: say what changes.",
+          "source": [
+            "GOV",
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\btake(s)?\\s+(action|measures|steps)\\b",
+          "display": "take action",
+          "replace": [],
+          "action": "rewrite",
+          "note": "Name the action.",
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "pattern": "\\b(before|after|during)\\s+the\\s+(removal|installation|creation|deletion|configuration|execution|activation|deactivation|replacement|migration)\\s+of\\b",
+          "display": "before the removal of",
+          "replace": [
+            "before you remove",
+            "after you install",
+            "while you configure"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bthe\\s+(use|usage)\\s+of\\b",
+          "display": "the use of",
+          "replace": [],
+          "action": "rewrite",
+          "note": "\"The use of caching decreases load\" becomes \"Caching decreases the load\".",
+          "source": [
+            "FPL"
+          ]
+        },
+        {
+          "pattern": "\\bfor\\s+the\\s+(installation|configuration|creation|deletion|migration)\\s+of\\b",
+          "display": "for the installation of",
+          "replace": [
+            "to install",
+            "to configure",
+            "to create",
+            "to delete",
+            "to migrate"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(cause|causes|caused|result in|results in|resulted in)\\s+(a|an)\\s+(increase|decrease|reduction|improvement)\\s+(in|of)\\b",
+          "display": "result in an increase in",
+          "replace": [
+            "increase",
+            "decrease",
+            "improve"
+          ],
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    }
+  ]
+}

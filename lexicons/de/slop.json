@@ -1,0 +1,2766 @@
+{
+  "schema_version": 1,
+  "lists": [
+    {
+      "id": "de_slp01_hype",
+      "title": "Hype and promotional words",
+      "rule": "SLP-01",
+      "description": "Delete the word, or replace it with a measured value.",
+      "severity": "error",
+      "entries": [
+        {
+          "term": "revolutionär",
+          "inflect": "adj",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "bahnbrechend",
+          "inflect": "adj",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "wegweisend",
+          "inflect": "adj",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "zukunftsweisend",
+          "inflect": "adj",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "erstklassig",
+          "inflect": "adj",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "unübertroffen",
+          "inflect": "adj",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "unvergleichlich",
+          "inflect": "adj",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "beispiellos",
+          "inflect": "adj",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "disruptiv",
+          "inflect": "adj",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "intuitiv",
+          "inflect": "adj",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "elegant",
+          "inflect": "adj",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "mühelos",
+          "inflect": "adj",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "nahtlos",
+          "inflect": "adj",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "reibungslos",
+          "inflect": "adj",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "leistungsstark",
+          "inflect": "adj",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "kinderleicht",
+          "inflect": "adj",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "atemberaubend",
+          "inflect": "adj",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "innovativ",
+          "inflect": "adj",
+          "replace": [
+            "neu"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "hochmodern",
+          "inflect": "adj",
+          "replace": [
+            "neu"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "einzigartig",
+          "inflect": "adj",
+          "replace": [
+            "eindeutig"
+          ],
+          "note": "\"Unique\" for an ID is \"eindeutig\". Else delete the word.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "robust",
+          "inflect": "adj",
+          "replace": [
+            "zuverlässig"
+          ],
+          "note": "Give the property: \"läuft weiter, wenn ein Knoten ausfällt\".",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "maßgeschneidert",
+          "inflect": "adj",
+          "replace": [
+            "angepasst"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "unschätzbar",
+          "inflect": "adj",
+          "replace": [
+            "nützlich"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "blitzschnell",
+          "inflect": "adj",
+          "action": "quantify",
+          "note": "Give the number or the value.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "rasend schnell",
+          "inflect": "adj",
+          "action": "quantify",
+          "note": "Give the number or the value.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "ultraschnell",
+          "inflect": "adj",
+          "action": "quantify",
+          "note": "Give the number or the value.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "leistungsfähig",
+          "inflect": "adj",
+          "action": "quantify",
+          "severity": "warning",
+          "note": "Give the number or the value.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bmächtige[nrsm]?\\b",
+          "display": "mächtiges Werkzeug",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "spielend leicht",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "state of the art",
+          "replace": [
+            "neu"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "aus einer hand",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "rundum-sorglos",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bauf (?:dem (?:neuesten|neusten) Stand der Technik|höchstem Niveau|Weltklasseniveau)\\b|\\bvon Weltrang\\b|\\bWeltklasse\\b",
+          "display": "auf dem neuesten Stand der Technik",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bauf (?:die|das|ein) (?:nächste|neue|höhere)[ns]?\\s+(?:Level|Stufe|Ebene|Niveau)\\b",
+          "display": "auf das nächste Level",
+          "action": "rewrite",
+          "note": "Give the improvement with a value.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:volle[sn]?|ganze[sn]?|wahre[sn]?|maximale[sn]?|gesamte[sn]?)\\s+Potenziale?\\b|\\bPotenziale?\\s+(?:voll\\s+)?(?:zu\\s+)?(?:entfalten|entfesseln|ausschöpfen|freisetzen|auszuschöpfen|freizusetzen)\\b",
+          "display": "das volle Potenzial ausschöpfen",
+          "action": "rewrite",
+          "note": "Name the function that the reader can use.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bGame[- ]?[Cc]hanger\\b",
+          "display": "Game-Changer",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:neue\\s+)?Maßstäbe\\s+(?:zu\\s+)?(?:setz\\w+|gesetzt)\\b|\\bsetz\\w*\\s+(?:neue\\s+)?Maßstäbe\\b",
+          "display": "neue Maßstäbe setzen",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:höchste[nrsm]?|optimale[nrsm]?|maximale[nrsm]?)\\s+(?:Qualität|Sicherheit|Ansprüche[n]?|Effizienz|Komfort|Zufriedenheit|Zuverlässigkeit|Flexibilität|Leistung)\\b",
+          "display": "höchste Qualität, maximale Sicherheit",
+          "action": "quantify",
+          "note": "Give the number or the value.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:Benutzer|Nutzer|Kunden)(?:erlebnis|erfahrung)\\b",
+          "display": "Benutzererlebnis",
+          "action": "rewrite",
+          "note": "Say what the user can do.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:sag\\w*|sagen Sie)\\s+[^.!?\\n]{1,40}\\b(?:Lebewohl|Adieu|Auf Wiedersehen)\\b|\\bgehör(?:t|en)\\b[^.!?\\n]{0,40}\\bder Vergangenheit an\\b",
+          "display": "gehört der Vergangenheit an",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_slp02_markers",
+      "title": "LLM-marker vocabulary",
+      "rule": "SLP-02",
+      "description": "These words are frequent in generated text and carry no exact meaning. Use the plain word.",
+      "severity": "error",
+      "entries": [
+        {
+          "pattern": "\\b(?:tauch\\w*|eintauch\\w*|eingetaucht)\\b(?=[^.!?\\n]{0,60}\\b(?:ein|Welt)\\b)|\\beinzutauchen\\b|\\beintauchen\\b",
+          "display": "tauchen Sie ein in",
+          "replace": [
+            "lesen",
+            "prüfen"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "entscheidend",
+          "inflect": "adj",
+          "replace": [
+            "notwendig",
+            "wichtig"
+          ],
+          "severity": "warning",
+          "note": "Correct for the person who decides and for the cause that decides.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "unerlässlich",
+          "inflect": "adj",
+          "replace": [
+            "notwendig"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "unverzichtbar",
+          "inflect": "adj",
+          "replace": [
+            "notwendig"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "unabdingbar",
+          "inflect": "adj",
+          "replace": [
+            "notwendig"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "essenziell",
+          "inflect": "adj",
+          "replace": [
+            "notwendig"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "essentiell",
+          "inflect": "adj",
+          "replace": [
+            "notwendig"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "maßgeblich",
+          "inflect": "adj",
+          "replace": [
+            "wichtig"
+          ],
+          "severity": "warning",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "ganzheitlich",
+          "inflect": "adj",
+          "replace": [
+            "vollständig"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "vielschichtig",
+          "inflect": "adj",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "facettenreich",
+          "inflect": "adj",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "vielfältig",
+          "inflect": "adj",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "tiefgreifend",
+          "inflect": "adj",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "umfassend",
+          "inflect": "adj",
+          "replace": [
+            "vollständig"
+          ],
+          "severity": "warning",
+          "note": "Name the parts.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "akribisch",
+          "inflect": "adj",
+          "replace": [
+            "genau"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "nuanciert",
+          "inflect": "adj",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "synergie",
+          "inflect": "noun",
+          "action": "rewrite",
+          "note": "Give the result of the cooperation.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "synergieeffekt",
+          "inflect": "noun",
+          "action": "rewrite",
+          "note": "Give the result of the cooperation.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "paradigma",
+          "replace": [
+            "Modell",
+            "Methode"
+          ],
+          "forms": [
+            "paradigmen",
+            "paradigmas"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "paradigmenwechsel",
+          "inflect": "noun",
+          "replace": [
+            "Änderung"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "befähigen",
+          "inflect": "verb",
+          "replace": [
+            "ermöglichen"
+          ],
+          "note": "\"To empower\". Say what the person can do.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "empowerment",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "empowern",
+          "inflect": "verb",
+          "replace": [
+            "ermöglichen"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:zeug(?:t|en)\\s+von|ist\\s+(?:ein\\s+)?(?:Zeugnis|Beleg|Beweis)\\s+für)\\b",
+          "display": "zeugt von",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:auf|bei)\\s+(?:Ihrer|deiner|unserer|dieser)\\s+(?:Reise|Journey)\\b",
+          "display": "auf Ihrer Reise",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bnavigier\\w*\\b[^.!?\\n]{0,40}\\b(?:Komplexität|Herausforderungen)\\b|\\b(?:Komplexität|Herausforderungen)\\b[^.!?\\n]{0,40}\\b(?:navigier\\w*|zu meistern|meistern|meistert)\\b",
+          "display": "Herausforderungen meistern",
+          "action": "rewrite",
+          "note": "Name the task.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:neue|ungeahnte|völlig neue)\\s+(?:Möglichkeiten|Horizonte|Perspektiven|Chancen)\\b",
+          "display": "neue Möglichkeiten",
+          "action": "rewrite",
+          "severity": "warning",
+          "note": "Name the function.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:Bedrohungs|Tool|IT-|Daten|System|Anbieter|Medien)[Ll]andschaft(?:en)?\\b",
+          "display": "Tool-Landschaft",
+          "replace": [
+            "<Liste der Systeme>"
+          ],
+          "severity": "warning",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "ökosystem",
+          "inflect": "noun",
+          "replace": [
+            "Werkzeuge",
+            "Produkte"
+          ],
+          "severity": "warning",
+          "note": "Correct as the name of a technical ecosystem that the source gives.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "fördern",
+          "inflect": "verb",
+          "replace": [
+            "erhöhen",
+            "helfen"
+          ],
+          "severity": "warning",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "unterstreichen",
+          "inflect": "verb",
+          "replace": [
+            "zeigen"
+          ],
+          "severity": "warning",
+          "forms": [
+            "unterstrichen",
+            "unterstrich"
+          ],
+          "note": "Correct for the text format.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "untermauern",
+          "inflect": "verb",
+          "replace": [
+            "belegen"
+          ],
+          "severity": "warning",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "beleuchten",
+          "inflect": "verb",
+          "replace": [
+            "beschreiben"
+          ],
+          "severity": "warning",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "verdeutlichen",
+          "inflect": "verb",
+          "replace": [
+            "zeigen"
+          ],
+          "severity": "warning",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "nachhaltig",
+          "inflect": "adj",
+          "replace": [
+            "dauerhaft"
+          ],
+          "severity": "warning",
+          "note": "Correct for the environment.",
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_slp02_metaphors",
+      "title": "Metaphor nouns",
+      "rule": "SLP-02",
+      "description": "Name the thing itself.",
+      "severity": "warning",
+      "entries": [
+        {
+          "term": "herzstück",
+          "inflect": "noun",
+          "replace": [
+            "Hauptkomponente"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "rückgrat",
+          "inflect": "noun",
+          "replace": [
+            "Hauptkomponente"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "eckpfeiler",
+          "inflect": "noun",
+          "replace": [
+            "Grundlage"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "grundpfeiler",
+          "inflect": "noun",
+          "replace": [
+            "Grundlage"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "meilenstein",
+          "inflect": "noun",
+          "replace": [
+            "abgeschlossene Phase",
+            "Ergebnis"
+          ],
+          "note": "Correct as a term of a project plan.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "wendepunkt",
+          "inflect": "noun",
+          "replace": [
+            "Änderung"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "speerspitze",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "leuchtturmprojekt",
+          "inflect": "noun",
+          "replace": [
+            "Pilotprojekt"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "werkzeugkasten",
+          "inflect": "noun",
+          "replace": [
+            "Werkzeuge"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "nährboden",
+          "replace": [
+            "Ursache"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "fahrplan",
+          "inflect": "noun",
+          "replace": [
+            "Plan"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "nordstern",
+          "replace": [
+            "Ziel"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bSchlüssel\\s+(?:zum Erfolg|zu[mr]?\\s+(?:erfolgreich|effizient|effektiv|gut|besser|stabil|sicher)\\w*)\\b",
+          "display": "der Schlüssel zum Erfolg",
+          "replace": [
+            "Voraussetzung",
+            "Ursache"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bBrücken?\\s+(?:zu\\s+)?(?:schlag\\w*|schläg\\w*|bau\\w*)\\b|\\bschläg\\w*[^.!?\\n]{0,40}\\bBrücke\\b",
+          "display": "eine Brücke schlagen",
+          "replace": [
+            "verbinden"
+          ],
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_slp03_evaluative",
+      "title": "Evaluative and emotional words",
+      "rule": "SLP-03",
+      "description": "Delete the judgment. Give the fact.",
+      "severity": "warning",
+      "entries": [
+        {
+          "term": "spannend",
+          "inflect": "adj",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "aufregend",
+          "inflect": "adj",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "fantastisch",
+          "inflect": "adj",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "großartig",
+          "inflect": "adj",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "wunderbar",
+          "inflect": "adj",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "hervorragend",
+          "inflect": "adj",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "exzellent",
+          "inflect": "adj",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "ausgezeichnet",
+          "inflect": "adj",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "beeindruckend",
+          "inflect": "adj",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "erstaunlich",
+          "inflect": "adj",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "unglaublich",
+          "inflect": "adj",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "toll",
+          "inflect": "adj",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "genial",
+          "inflect": "adj",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "perfekt",
+          "inflect": "adj",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "stolz",
+          "inflect": "adj",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "problemlos",
+          "inflect": "adj",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "unkompliziert",
+          "inflect": "adj",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "simpel",
+          "inflect": "adj",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "komfortabel",
+          "inflect": "adj",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "leider",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "bedauerlicherweise",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "glücklicherweise",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "erfreulicherweise",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "zum glück",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "ohne probleme",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "im handumdrehen",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "selbstverständlich",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "offensichtlich",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "offenkundig",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "logischerweise",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "schlichtweg",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "mit stolz",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "ein kinderspiel",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:wir freuen uns|ich freue mich|es ist uns eine (?:Freude|Ehre)|wir sind begeistert)\\b",
+          "display": "wir freuen uns",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\beinfach(?:e[nrsm]?|ere[nrsm]?|er|ste[nrsm]?)?\\b(?!\\s+(?:Anführungszeichen|Genauigkeit|Hochkomma\\w*|Buchstabens?))",
+          "display": "einfach",
+          "action": "delete",
+          "note": "Delete. \"Einfache Anführungszeichen\" is correct.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bleicht(?:e[nrsm]?|er)?\\b(?=\\s+(?:zu\\b|verständlich|bedienbar|erlernbar|einzurichten|gemacht))|\\bganz leicht\\b",
+          "display": "leicht zu bedienen",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "(?<!\\bauf )\\bnatürlich\\b(?!e)",
+          "display": "natürlich",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:es\\s+)?genügt(?:\\s+es)?\\b|\\bes\\s+reicht(?:\\s+aus)?\\b|\\breicht es(?:\\s+aus)?\\b",
+          "display": "es genügt, es reicht",
+          "replace": [
+            "<Imperativ>"
+          ],
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_slp04_intensifiers",
+      "title": "Intensifiers and filler adverbs",
+      "rule": "SLP-04",
+      "description": "Delete the word, or give the value.",
+      "severity": "warning",
+      "entries": [
+        {
+          "term": "sehr",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "äußerst",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "extrem",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "überaus",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "besonders",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "insbesondere",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "wirklich",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "tatsächlich",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "absolut",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "vollkommen",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "völlig",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "gänzlich",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "total",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "im grunde",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "im wesentlichen",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "grundsätzlich",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "ziemlich",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "durchaus",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "eigentlich",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "quasi",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "sozusagen",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "regelrecht",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "buchstäblich",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "ohnehin",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "signifikant",
+          "inflect": "adj",
+          "action": "quantify",
+          "note": "Give the number or the value.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "erheblich",
+          "inflect": "adj",
+          "action": "quantify",
+          "note": "Give the number or the value.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "beträchtlich",
+          "inflect": "adj",
+          "action": "quantify",
+          "note": "Give the number or the value.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "deutlich",
+          "inflect": "adj",
+          "action": "quantify",
+          "note": "Give the number or the value.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "drastisch",
+          "inflect": "adj",
+          "action": "quantify",
+          "note": "Give the number or the value.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "enorm",
+          "inflect": "adj",
+          "action": "quantify",
+          "note": "Give the number or the value.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "massiv",
+          "inflect": "adj",
+          "action": "quantify",
+          "note": "Give the number or the value.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "spürbar",
+          "inflect": "adj",
+          "action": "quantify",
+          "note": "Give the number or the value.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "merklich",
+          "inflect": "adj",
+          "action": "quantify",
+          "note": "Give the number or the value.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "bedeutend",
+          "inflect": "adj",
+          "action": "quantify",
+          "note": "Give the number or the value.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "immens",
+          "inflect": "adj",
+          "action": "quantify",
+          "note": "Give the number or the value.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "in hohem maße",
+          "action": "quantify",
+          "note": "Give the number or the value.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "um ein vielfaches",
+          "action": "quantify",
+          "note": "Give the number or the value.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "bei weitem",
+          "action": "quantify",
+          "note": "Give the number or the value.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "weitgehend",
+          "action": "quantify",
+          "note": "Give the number or the value.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "größtenteils",
+          "action": "quantify",
+          "note": "Give the number or the value.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bwesentlich\\s+(?=\\w+er\\b)",
+          "display": "wesentlich schneller",
+          "action": "quantify",
+          "note": "Give the number or the value.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "höchst",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_slp05_hedges",
+      "title": "Hedging and vague quantities",
+      "rule": "SLP-05",
+      "description": "Give the condition, the number, or the exact relation. A hedge that the source gives is a fact: keep it.",
+      "severity": "warning",
+      "entries": [
+        {
+          "term": "möglicherweise",
+          "action": "rewrite",
+          "note": "Give the condition (\"Wenn X, dann Y\"), or say that the fact is not known.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "vielleicht",
+          "action": "rewrite",
+          "note": "Give the condition (\"Wenn X, dann Y\"), or say that the fact is not known.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "womöglich",
+          "action": "rewrite",
+          "note": "Give the condition (\"Wenn X, dann Y\"), or say that the fact is not known.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "vermutlich",
+          "action": "rewrite",
+          "note": "Give the condition (\"Wenn X, dann Y\"), or say that the fact is not known.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "wahrscheinlich",
+          "action": "rewrite",
+          "note": "Give the condition (\"Wenn X, dann Y\"), or say that the fact is not known.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "anscheinend",
+          "action": "rewrite",
+          "note": "Give the condition (\"Wenn X, dann Y\"), or say that the fact is not known.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "scheinbar",
+          "action": "rewrite",
+          "note": "Give the condition (\"Wenn X, dann Y\"), or say that the fact is not known.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "offenbar",
+          "action": "rewrite",
+          "note": "Give the condition (\"Wenn X, dann Y\"), or say that the fact is not known.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "unter umständen",
+          "action": "rewrite",
+          "note": "Give the condition (\"Wenn X, dann Y\"), or say that the fact is not known.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "im prinzip",
+          "action": "rewrite",
+          "note": "Give the condition (\"Wenn X, dann Y\"), or say that the fact is not known.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "gewissermaßen",
+          "action": "rewrite",
+          "note": "Give the condition (\"Wenn X, dann Y\"), or say that the fact is not known.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "potenziell",
+          "inflect": "adj",
+          "action": "rewrite",
+          "note": "Give the condition (\"Wenn X, dann Y\"), or say that the fact is not known.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "potentiell",
+          "inflect": "adj",
+          "action": "rewrite",
+          "note": "Give the condition (\"Wenn X, dann Y\"), or say that the fact is not known.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "in der regel",
+          "action": "quantify",
+          "note": "Give the frequency or the condition.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "normalerweise",
+          "action": "quantify",
+          "note": "Give the frequency or the condition.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "üblicherweise",
+          "action": "quantify",
+          "note": "Give the frequency or the condition.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "typischerweise",
+          "action": "quantify",
+          "note": "Give the frequency or the condition.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "für gewöhnlich",
+          "action": "quantify",
+          "note": "Give the frequency or the condition.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "im allgemeinen",
+          "action": "quantify",
+          "note": "Give the frequency or the condition.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bschein(?:t|en)\\b(?:\\s+[^\\s.!?;:|,]+){0,6}\\s+zu\\b",
+          "display": "scheint zu sein",
+          "action": "rewrite",
+          "note": "State the fact or the observation.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bin\\s+(?:einigen|manchen|bestimmten|gewissen|vielen|den meisten)\\s+Fällen\\b",
+          "display": "in einigen Fällen",
+          "action": "rewrite",
+          "note": "Name the cases.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bbis zu einem gewissen (?:Grad|Punkt|Maße?)\\b|\\bin gewissem (?:Maße|Umfang)\\b",
+          "display": "bis zu einem gewissen Grad",
+          "action": "quantify",
+          "note": "Give the number or the value.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:diverse|zahlreiche|mehrere|etliche|einige|unzählige|mannigfaltige)[nrs]?\\b",
+          "display": "diverse, zahlreiche, mehrere, einige",
+          "action": "quantify",
+          "note": "Give the number if it is known.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:viele[nr]?)\\b(?!\\s+Dank)",
+          "display": "viele",
+          "action": "quantify",
+          "note": "Give the number if it is known.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\beine?\\s+(?:(?:ganze|große|breite|lange)\\s+)?(?:Vielzahl|Reihe|Fülle|Palette|Bandbreite|Menge|Handvoll|Unmenge)\\s+(?:an|von|ver\\w+|unter\\w+|ander\\w+|weiter\\w+|nütz\\w+)",
+          "display": "eine Vielzahl von",
+          "action": "quantify",
+          "note": "Give the number or the value.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "jede menge",
+          "action": "quantify",
+          "note": "Give the number or the value.",
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_slp06_stock",
+      "title": "Stock phrases",
+      "rule": "SLP-06",
+      "description": "Delete the phrase. The sentence keeps its meaning.",
+      "severity": "error",
+      "entries": [
+        {
+          "pattern": "\\bes ist\\s+(?:wichtig|entscheidend|erwähnenswert|hervorzuheben|anzumerken|zu beachten|zu erwähnen|zu betonen|bemerkenswert)(?:,?\\s+(?:zu\\s+(?:beachten|erwähnen|betonen|wissen|verstehen|bedenken|berücksichtigen)|anzumerken|hervorzuheben|festzuhalten))?(?:,\\s+dass)?\\b",
+          "display": "es ist wichtig zu beachten, dass",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:es sei|sei)\\s+(?:darauf hingewiesen|angemerkt|erwähnt|betont)(?:,\\s+dass)?\\b|\\b(?:zu beachten|hervorzuheben|erwähnenswert|anzumerken|bemerkenswert)\\s+ist(?:,\\s+dass)?\\b",
+          "display": "es sei darauf hingewiesen, dass",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:beachten Sie|beachte)(?:\\s+(?:bitte|auch|jedoch|dabei|außerdem))*,?\\s+dass\\b",
+          "display": "beachten Sie, dass",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bes versteht sich von selbst(?:,\\s+dass)?\\b|\\bes lohnt sich,?\\s+(?:zu erwähnen|darauf hinzuweisen)\\b|\\bnicht zuletzt\\b",
+          "display": "es versteht sich von selbst",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bin (?:der|einer|unserer)\\s+(?:heutigen|modernen|digitalen|schnelllebigen|vernetzten)(?:\\s*,?\\s*(?:schnelllebigen|digitalen|modernen|vernetzten))*\\s+(?:Welt|Zeit|Ära|Gesellschaft|Geschäftswelt|Arbeitswelt|Landschaft)\\b|\\bim (?:digitalen|heutigen) Zeitalter\\b|\\bim Zeitalter (?:de[rs]|von)\\b|\\bin einer Welt,\\s+in der\\b",
+          "display": "in der heutigen digitalen Welt",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:sich\\s+)?(?:ständig|stetig|rasant|schnell)\\s+(?:weiter)?(?:entwickelnde|wandelnde|verändernde|wachsende|ändernde)[nrsm]?\\b",
+          "display": "sich ständig wandelnd",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:spiel\\w*|nimmt|nehmen|hat|haben)\\b[^.!?\\n]{0,30}\\b(?:eine|einen|die|ihre)\\s+(?:\\w+\\s+)?(?:(?:Schlüssel|Haupt|Vorreiter)rolle|(?:entscheidende|wichtige|zentrale|wesentliche|große|maßgebliche|tragende)\\s+Rolle|zentralen Stellenwert)\\b",
+          "display": "spielt eine entscheidende Rolle",
+          "action": "rewrite",
+          "note": "Say what the item does.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:aufgrund|wegen|angesichts) der Tatsache,\\s+dass\\b",
+          "display": "aufgrund der Tatsache, dass",
+          "replace": [
+            "weil"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bdie Tatsache,\\s+dass\\b",
+          "display": "die Tatsache, dass",
+          "action": "rewrite",
+          "severity": "warning",
+          "note": "Give the fact in a direct sentence.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bmit dem Ziel,|\\bzum Zwecke?\\s+(?:de[rs]|von)\\b",
+          "display": "mit dem Ziel, zum Zwecke der",
+          "replace": [
+            "um ... zu",
+            "für"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "letzten endes",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "letztendlich",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "schlussendlich",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "letztlich",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "unterm strich",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "zweifellos",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "zweifelsohne",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "ohne zweifel",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "ohne jeden zweifel",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:jede[nrsm]?\\s+einzelne[nrsm]?)\\b",
+          "display": "jeder einzelne",
+          "replace": [
+            "jeder"
+          ],
+          "severity": "warning",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bArt und Weise\\b",
+          "display": "Art und Weise",
+          "replace": [
+            "Art"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:dien(?:t|en)|fungier(?:t|en))\\s+(?:[^\\s.!?;:|,]+\\s+){0,2}?als\\b",
+          "display": "dient als, fungiert als",
+          "replace": [
+            "ist"
+          ],
+          "severity": "warning",
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_slp08_contrast",
+      "title": "Contrast framing",
+      "rule": "SLP-08",
+      "description": "Say what the thing is. Do not start with what it is not.",
+      "severity": "warning",
+      "entries": [
+        {
+          "pattern": "\\bnicht\\s+(?:nur|allein|bloß|lediglich)\\b[^.!?\\n]{1,140}\\bsondern\\b",
+          "display": "nicht nur X, sondern auch Y",
+          "action": "rewrite",
+          "note": "\"X und Y\".",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bes\\s+geht\\s+(?:hier\\s+|dabei\\s+)?nicht\\s+(?:nur\\s+)?(?:um|darum)\\b[^.!?\\n]{1,140}\\bsondern\\b",
+          "display": "es geht nicht um X, sondern um Y",
+          "action": "rewrite",
+          "note": "Give the second part only.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:ist|sind|bietet|bieten)\\s+(?:weit\\s+)?mehr\\s+als\\s+(?:nur\\s+)?(?:eine?|ein\\w*)\\b",
+          "display": "ist mehr als nur ein",
+          "action": "rewrite",
+          "note": "Say what it does.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bgeh(?:t|en)\\s+(?:weit\\s+)?(?:über\\b[^.!?\\n]{1,60}\\bhinaus|darüber hinaus)\\b",
+          "display": "geht über X hinaus",
+          "action": "rewrite",
+          "note": "Say what it does.",
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_slp09_rhythm",
+      "title": "Rule of three and synonym pairs",
+      "rule": "SLP-09",
+      "description": "Keep one word, or give values.",
+      "severity": "warning",
+      "entries": [
+        {
+          "pattern": "\\bklar(?:e[nrsm]?)?\\s+und\\s+(?:deutlich|prägnant|verständlich|präzise?)(?:e[nrsm]?)?\\b",
+          "display": "klar und deutlich",
+          "replace": [
+            "klar"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:schnell|einfach|bequem)(?:e[nrsm]?)?\\s+und\\s+(?:einfach|schnell|unkompliziert|bequem|effizient|sicher)(?:e[nrsm]?)?\\b",
+          "display": "schnell und einfach",
+          "action": "quantify",
+          "note": "Give the number or the value.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:effektiv|effizient)(?:e[nrsm]?)?\\s+und\\s+(?:effizient|effektiv)(?:e[nrsm]?)?\\b",
+          "display": "effektiv und effizient",
+          "action": "quantify",
+          "note": "Give the number or the value.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:sicher|zuverlässig)(?:e[nrsm]?)?\\s+und\\s+(?:zuverlässig|sicher|stabil)(?:e[nrsm]?)?\\b",
+          "display": "sicher und zuverlässig",
+          "action": "rewrite",
+          "note": "Give the property that makes it secure.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "einzig und allein",
+          "replace": [
+            "nur"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "voll und ganz",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "ganz und gar",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:schnell|zuverlässig|sicher|effizient|effektiv|einfach|leistungsstark|leistungsfähig|robust|flexibel|flexible|skalierbar|intuitiv|modern|innovativ|agil|klar|nahtlos|stabil)(?:e[nrsm]?)?,\\s+(?:schnell|zuverlässig|sicher|effizient|effektiv|einfach|leistungsstark|leistungsfähig|robust|flexibel|flexible|skalierbar|intuitiv|modern|innovativ|agil|klar|nahtlos|stabil)(?:e[nrsm]?)?\\s+und\\s+(?:schnell|zuverlässig|sicher|effizient|effektiv|einfach|leistungsstark|leistungsfähig|robust|flexibel|flexible|skalierbar|intuitiv|modern|innovativ|agil|klar|nahtlos|stabil)(?:e[nrsm]?)?\\b",
+          "display": "schnell, zuverlässig und sicher",
+          "action": "quantify",
+          "note": "Give the number or the value.",
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_slp10_significance",
+      "title": "Tails and significance claims",
+      "rule": "SLP-10",
+      "description": "End the sentence before the tail. If the result is a fact, write it in its own sentence.",
+      "severity": "warning",
+      "entries": [
+        {
+          "pattern": ",\\s+(?:was|wodurch)\\s+(?:[^.!?\\n]{1,90}\\s)?(?:ermöglich\\w*|gewährleiste\\w*|sicherstell\\w*|sichergestellt|verbesser\\w*|erleichter\\w*|führ\\w*|mach\\w*|garantier\\w*|bedeute\\w*|erhöh\\w*|reduzier\\w*|sorg\\w*|unterstreich\\w*|optimier\\w*|wird|werden)\\b",
+          "display": ", was ... ermöglicht / , wodurch ... verbessert wird",
+          "action": "rewrite",
+          "note": "Write a second sentence with a clear subject.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bleg(?:t|en|te)\\b[^.!?\\n]{0,30}\\b(?:Grundstein|Fundament|Grundlage)\\b",
+          "display": "legt den Grundstein",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bebne(?:t|n)\\b[^.!?\\n]{0,20}\\bWeg\\b",
+          "display": "ebnet den Weg",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:öffne|eröffne)(?:t|n)\\b[^.!?\\n]{0,30}\\b(?:Türen?|Möglichkeiten|Welt)\\b",
+          "display": "öffnet die Tür",
+          "replace": [
+            "ermöglicht"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:setz|markier)(?:t|en)\\b[^.!?\\n]{0,20}\\bMeilenstein\\b",
+          "display": "setzt einen Meilenstein",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_slp12_human",
+      "title": "Human qualities for software and data",
+      "rule": "SLP-12",
+      "description": "Use the verb of the technical action.",
+      "severity": "warning",
+      "entries": [
+        {
+          "pattern": "\\b(?:die API|das System|der Server|der Dienst|die Anwendung|das Programm|das Skript|das Modell|der Client|der Agent|das Tool)\\s+(?:möchte|will|weiß|denkt|versteht|glaubt|sieht|merkt sich|erinnert sich|kümmert sich|freut sich|entscheidet sich)\\b",
+          "display": "die API möchte",
+          "replace": [
+            "akzeptiert",
+            "benötigt",
+            "gibt zurück",
+            "erkennt"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bdie Daten\\s+(?:uns\\s+)?(?:sagen|erzählen|sprechen|verraten)\\b",
+          "display": "die Daten sagen uns",
+          "replace": [
+            "die Daten zeigen"
+          ],
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_slp14_meta",
+      "title": "Meta-commentary and signposting",
+      "rule": "SLP-14",
+      "description": "Delete. Start with the content.",
+      "severity": "error",
+      "entries": [
+        {
+          "pattern": "\\bin dies(?:em|er)\\s+(?:Artikel|Leitfaden|Dokument|Abschnitt|Tutorial|Kapitel|Beitrag|Handbuch|Anleitung|Seite|Guide)\\s+(?:werden wir|lernen Sie|lernst du|erfahren Sie|erfährst du|zeigen wir|erklären wir|schauen wir|behandeln wir|betrachten wir|gehen wir|möchten wir)\\b",
+          "display": "in diesem Leitfaden erfahren Sie",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bdiese[rs]?\\s+(?:Artikel|Leitfaden|Dokument|Abschnitt|Tutorial|Kapitel|Beitrag|Handbuch|Anleitung|Seite|Guide)\\s+(?:wird|zeigt Ihnen|führt Sie|begleitet Sie|gibt Ihnen)\\b",
+          "display": "dieser Abschnitt wird ... erklären",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:lassen Sie uns|lass uns|schauen wir uns|sehen wir uns|werfen wir|tauchen wir|beginnen wir|fangen wir|legen wir los|los geht['’]?s|packen wir)\\b",
+          "display": "schauen wir uns ... an, los geht's",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "ohne weitere umschweife",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "(?-i:\\b[Ii]m Folgenden\\b)",
+          "display": "im Folgenden",
+          "action": "delete",
+          "severity": "warning",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bwie\\s+(?:bereits\\s+|schon\\s+|oben\\s+|zuvor\\s+|eingangs\\s+|weiter oben\\s+)*(?:erwähnt|gesagt|beschrieben|besprochen|genannt|dargelegt|gesehen)\\b|\\bwie wir\\s+(?:gesehen haben|sehen werden|bereits\\s+\\w+\\s+haben)\\b",
+          "display": "wie bereits erwähnt",
+          "action": "rewrite",
+          "note": "Delete, or link to the section.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:lesen Sie weiter|lies weiter|bleiben Sie dran)\\b",
+          "display": "lesen Sie weiter",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\balles,\\s+was (?:Sie|du|man)\\b[^.!?\\n]{0,40}\\bwissen (?:müssen|musst|muss)\\b",
+          "display": "alles, was Sie wissen müssen",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_slp15_conclusions",
+      "title": "Empty conclusions",
+      "rule": "SLP-15",
+      "description": "Delete a closing paragraph that has no new fact. Put a summary at the start of the document.",
+      "severity": "warning",
+      "entries": [
+        {
+          "pattern": "(^|\\n)\\s*(?:Zusammenfassend|Abschließend|Zusammengefasst|Insgesamt|Alles in allem|Kurz gesagt|Kurzum|Schlussfolgernd|Zum Abschluss|Zum Schluss|Unter dem Strich|Als Fazit)\\b",
+          "display": "Zusammenfassend / Abschließend (at the start of a paragraph)",
+          "action": "delete",
+          "note": "Delete the paragraph if it has no new fact.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:wenn Sie|indem Sie|wenn du)\\s+(?:diese\\s+Schritte\\s+(?:befolgen|ausführen|befolgst)|diesen\\s+(?:Schritten|Tipps)\\s+folgen)\\b",
+          "display": "wenn Sie diese Schritte befolgen",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "(^|\\n)\\s*(?:Abschließende\\s+(?:Gedanken|Worte|Bemerkungen)|Schlussgedanken|Schlusswort|Schlussbemerkung|Fazit und Ausblick|Ausblick|Wichtige Erkenntnisse|Key Takeaways)\\s*$",
+          "display": "Abschließende Gedanken (heading)",
+          "action": "rewrite",
+          "note": "Keep only if the section has specific items, owners, or dates.",
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_slp16_assistant",
+      "title": "Assistant phrases, placeholders, and working notes",
+      "rule": "SLP-16",
+      "description": "Delete. Give only the document.",
+      "severity": "error",
+      "entries": [
+        {
+          "pattern": "\\b(?:gute|tolle|ausgezeichnete|hervorragende|großartige|sehr gute)\\s+Frage\\b",
+          "display": "gute Frage",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "(^|\\n)\\s*(?-i:Natürlich|Gerne?|Selbstverständlich|Klar|Sicher|Perfekt|Verstanden|Absolut|Kein Problem)\\s*[!,.]",
+          "display": "Natürlich!, Gerne!",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bhier\\s+(?:ist|sind|finden Sie|kommt)\\s+(?:die|eine?|Ihre?|der|das|dein\\w*)\\s+(?:\\w+\\s+)?(?:Version|Dokument|Text|Entwurf|Zusammenfassung|Leitfaden|Bericht|Fassung|Übersetzung)\\b",
+          "display": "hier ist die überarbeitete Version",
+          "action": "delete",
+          "note": "Delete. Start with the document.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bich hoffe,?\\s+(?:dass\\s+)?(?:das|dies|diese\\w*|es|ich)\\b[^.!?\\n]{0,50}\\b(?:hilft|helfen|geholfen|hilfreich|nützlich|weiter)\\b",
+          "display": "ich hoffe, das hilft",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:zögern Sie nicht|zögere nicht|scheuen Sie sich nicht)\\b",
+          "display": "zögern Sie nicht",
+          "action": "delete",
+          "note": "Delete. In an instruction, use the imperative.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:lassen Sie|lass|lasst)\\s+(?:es\\s+)?(?:mich|uns)\\s+(?:es\\s+)?(?:gerne?\\s+)?wissen\\b|\\b(?:geben Sie|gib)\\s+(?:mir|uns)\\s+(?:gerne?\\s+)?Bescheid\\b|\\b(?:bei|für)\\s+(?:weiteren?\\s+)?(?:Fragen|Rückfragen)\\s+(?:stehe|stehen|können|melden|wenden)\\b|\\b(?:falls|wenn|sollten)\\s+(?:Sie|du)\\s+(?:weitere|noch)\\s+Fragen\\b",
+          "display": "lassen Sie es mich wissen, bei Fragen",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bals\\s+(?:ein\\s+)?(?:KI|KI-\\w+|künstliche Intelligenz|(?:großes\\s+)?Sprachmodell)\\b(?=\\s*[,.]|\\s+(?:kann|habe|bin))",
+          "display": "als KI-Modell",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:Stand meines|mein(?:em|es)?)\\s+(?:\\w+\\s+)?(?:Wissens(?:stand\\w*)?|Trainings(?:daten|stand)?)\\b|\\bbis zu meinem letzten Update\\b",
+          "display": "Stand meines Wissens",
+          "action": "delete",
+          "note": "Verify the fact, or tell the reader where to find the current value.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\[(?:Ihr|Ihre|dein|deine|Name|Datum|einfügen|hier einfügen|hinzufügen|Firmenname|offen)\\b[^\\]]*\\]|\\[[^\\]]*\\b(?:einfügen|ergänzen)\\]",
+          "display": "[Ihr Name], [hier einfügen]",
+          "action": "rewrite",
+          "note": "Fill in the value, or ask the user before you deliver.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "lorem ipsum",
+          "action": "rewrite",
+          "note": "Write the real text.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bvor (?:der )?Veröffentlichung (?:prüfen|ergänzen|löschen)\\b|\\bnoch zu (?:ergänzen|klären|prüfen)\\b",
+          "display": "vor Veröffentlichung prüfen",
+          "action": "rewrite",
+          "note": "Do the task, or ask the user. Then delete the note.",
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_slp17_attribution",
+      "title": "Unsupported claims and vague attribution",
+      "rule": "SLP-17",
+      "description": "Give the source, or delete the claim.",
+      "severity": "warning",
+      "entries": [
+        {
+          "pattern": "\\b(?:Studien|Untersuchungen|Forschungen|Umfragen|die Forschung)\\s+(?:zeigen|zeigt|belegen|belegt|beweisen|bestätigen|legen nahe|deuten darauf hin)\\b",
+          "display": "Studien zeigen",
+          "action": "rewrite",
+          "note": "Give the source.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:viele\\s+|führende\\s+)?(?:Experten|Fachleute)\\s+(?:sind sich einig|empfehlen|sagen|raten|meinen)\\b|\\blaut\\s+(?:\\w+\\s+)?(?:Experten|Fachleuten)\\b",
+          "display": "Experten empfehlen",
+          "action": "rewrite",
+          "note": "Name the source.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bes ist (?:allgemein |hinlänglich |weithin )?bekannt(?:,\\s+dass)?\\b|\\bbekanntlich\\b|\\bbekanntermaßen\\b|\\bwie (?:jeder weiß|wir alle wissen)\\b",
+          "display": "es ist bekannt, dass",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bweit\\s?verbreitet(?:e[nrsm]?)?\\b|\\bvielfach (?:bewährt|genutzt|eingesetzt)(?:e[nrsm]?)?\\b|\\bbewährte[nrsm]?\\b",
+          "display": "weit verbreitet, bewährt",
+          "action": "quantify",
+          "note": "Give the number or the value.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:branchen|markt|welt)führend(?:e[nrsm]?)?\\b|\\bMarktführer\\w*\\b|\\bführende[nrsm]?\\s+(?:Anbieter|Lösung|Plattform|Unternehmen)\\b",
+          "display": "branchenführend",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:Millionen|Tausende[n]?|Hunderte[n]?)\\s+(?:von\\s+)?(?:Nutzer\\w*|Benutzer\\w*|Kunden|Unternehmen|Entwickler\\w*)\\b",
+          "display": "Millionen von Nutzern",
+          "action": "quantify",
+          "note": "Give the number or the value.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:100\\s?%|hundertprozentig|absolut|vollkommen|völlig|komplett)\\s+sicher\\b",
+          "display": "100 % sicher",
+          "action": "rewrite",
+          "note": "Give the protection and its limit.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bnachweislich\\b|\\bes ist (?:erwiesen|bewiesen|belegt)\\b",
+          "display": "nachweislich",
+          "action": "rewrite",
+          "note": "Give the source.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bgarantier(?:t|en|te|ten)\\b",
+          "display": "garantiert",
+          "action": "rewrite",
+          "note": "Give the behavior and its condition.",
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de_slp18_padding",
+      "title": "Padding and redundancy",
+      "rule": "SLP-18",
+      "description": "Delete the word that repeats the meaning.",
+      "severity": "warning",
+      "entries": [
+        {
+          "pattern": "\\bwie\\s+(?:der|sein|ihr)\\s+Name\\s+(?:schon\\s+|bereits\\s+)?(?:sagt|vermuten lässt|andeutet|nahelegt)\\b",
+          "display": "wie der Name schon sagt",
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "endergebnis",
+          "inflect": "noun",
+          "replace": [
+            "Ergebnis"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "endresultat",
+          "inflect": "noun",
+          "replace": [
+            "Ergebnis"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "zukunftsplan",
+          "replace": [
+            "Plan"
+          ],
+          "forms": [
+            "zukunftspläne",
+            "zukunftsplänen"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "zukünftige pläne",
+          "replace": [
+            "Pläne"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "kurze zusammenfassung",
+          "replace": [
+            "Zusammenfassung"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bbereits schon\\b|\\bschon bereits\\b",
+          "display": "bereits schon",
+          "replace": [
+            "bereits"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "rückantwort",
+          "inflect": "noun",
+          "replace": [
+            "Antwort"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:nochmals|erneut|wieder|noch einmal)\\s+(?:zu\\s+)?wiederhol\\w*",
+          "display": "nochmals wiederholen",
+          "replace": [
+            "wiederholen"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:vollständig|komplett|restlos)\\s+(?:zu\\s+)?(?:entfern|lösch|beseitig|gelösch)\\w*",
+          "display": "vollständig löschen",
+          "replace": [
+            "löschen"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "grundvoraussetzung",
+          "inflect": "noun",
+          "replace": [
+            "Voraussetzung"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:notwendige|erforderliche|zwingende)[nr]?\\s+Voraussetzung(?:en)?\\b",
+          "display": "notwendige Voraussetzung",
+          "replace": [
+            "Voraussetzung"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(?:best|größt|schnellst|höchst)möglichst\\w*\\b|\\b(?:optimalste|idealste|einzigste)[nrsm]?\\b",
+          "display": "bestmöglichst, optimalste",
+          "replace": [
+            "beste",
+            "größte"
+          ],
+          "source": [
+            "BVA"
+          ]
+        },
+        {
+          "term": "vorprogrammiert",
+          "inflect": "adj",
+          "replace": [
+            "programmiert"
+          ],
+          "source": [
+            "BVA"
+          ]
+        },
+        {
+          "pattern": "\\b(?:PIN-Nummer|ISBN-Nummer|RAM-Speicher|LCD-Display|VPN-Netzwerk|DNS-System)(?:n|s)?\\b",
+          "display": "PIN-Nummer, VPN-Netzwerk",
+          "replace": [
+            "PIN",
+            "VPN"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "völlig kostenlos",
+          "replace": [
+            "kostenlos"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "neue innovation",
+          "replace": [
+            "Neuerung"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "einsparen",
+          "inflect": "verb",
+          "replace": [
+            "sparen"
+          ],
+          "source": [
+            "BVA"
+          ]
+        },
+        {
+          "term": "rückerinnerung",
+          "inflect": "noun",
+          "replace": [
+            "Erinnerung"
+          ],
+          "source": [
+            "BVA"
+          ]
+        },
+        {
+          "term": "zusammenaddieren",
+          "inflect": "verb",
+          "replace": [
+            "addieren"
+          ],
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    }
+  ]
+}

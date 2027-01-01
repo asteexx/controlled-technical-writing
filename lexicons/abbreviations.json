@@ -1,0 +1,823 @@
+{
+  "schema_version": 1,
+  "lists": [
+    {
+      "id": "known_abbreviations",
+      "title": "Well-known abbreviations",
+      "rule": "VOC-10",
+      "description": "These abbreviations need no definition in technical documents. Define all other abbreviations at first use. If the project has its own list of permitted abbreviations, the project list replaces this list.",
+      "severity": "allow",
+      "case_sensitive": true,
+      "entries": [
+        {
+          "term": "AGPL",
+          "note": "GNU Affero General Public License",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "AI",
+          "note": "artificial intelligence",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "API",
+          "note": "application programming interface",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "ASCII",
+          "note": "American Standard Code for Information Interchange",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "BSD",
+          "note": "BSD license family",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "CD",
+          "note": "continuous delivery (with CI)",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "CI",
+          "note": "continuous integration",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "CLI",
+          "note": "command-line interface",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "CPU",
+          "note": "central processing unit",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "CSS",
+          "note": "Cascading Style Sheets",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "CSV",
+          "note": "comma-separated values",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "DNS",
+          "note": "Domain Name System",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "EU",
+          "note": "European Union",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "FAQ",
+          "note": "frequently asked questions",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "GB",
+          "note": "gigabyte",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "GIF",
+          "note": "Graphics Interchange Format",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "GPL",
+          "note": "GNU General Public License",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "GPU",
+          "note": "graphics processing unit",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "GUI",
+          "note": "graphical user interface",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "HTML",
+          "note": "HyperText Markup Language",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "HTTP",
+          "note": "Hypertext Transfer Protocol",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "HTTPS",
+          "note": "HTTP Secure",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "ID",
+          "note": "identifier",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "IDE",
+          "note": "integrated development environment",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "IP",
+          "note": "Internet Protocol",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "ISO",
+          "note": "International Organization for Standardization",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "JPEG",
+          "note": "image format",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "JSON",
+          "note": "JavaScript Object Notation",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "JWT",
+          "note": "JSON Web Token",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "KB",
+          "note": "kilobyte",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "LGPL",
+          "note": "GNU Lesser General Public License",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "LLM",
+          "note": "large language model",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "MB",
+          "note": "megabyte",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "MIT",
+          "note": "MIT License (software license)",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "MPL",
+          "note": "Mozilla Public License",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "OS",
+          "note": "operating system",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "PC",
+          "note": "personal computer",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "PDF",
+          "note": "Portable Document Format",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "PIN",
+          "note": "personal identification number",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "PNG",
+          "note": "Portable Network Graphics",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "QR",
+          "note": "quick response (code)",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "RAM",
+          "note": "random-access memory",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "REST",
+          "note": "representational state transfer",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "RFC",
+          "note": "Request for Comments (IETF document)",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "SDK",
+          "note": "software development kit",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "SMS",
+          "note": "short message service",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "SQL",
+          "note": "Structured Query Language",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "SSD",
+          "note": "solid-state drive",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "SSH",
+          "note": "Secure Shell",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "SSL",
+          "note": "Secure Sockets Layer",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "SVG",
+          "note": "Scalable Vector Graphics",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "TB",
+          "note": "terabyte",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "TCP",
+          "note": "Transmission Control Protocol",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "TLS",
+          "note": "Transport Layer Security",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "UDP",
+          "note": "User Datagram Protocol",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "UI",
+          "note": "user interface",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "UK",
+          "note": "United Kingdom",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "URI",
+          "note": "uniform resource identifier",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "URL",
+          "note": "uniform resource locator",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "US",
+          "note": "United States",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "USB",
+          "note": "Universal Serial Bus",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "UTC",
+          "note": "Coordinated Universal Time",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "UTF-8",
+          "note": "Unicode encoding",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "VM",
+          "note": "virtual machine",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "VPN",
+          "note": "virtual private network",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "XML",
+          "note": "Extensible Markup Language",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "YAML",
+          "note": "data serialization language",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "ZIP",
+          "note": "archive format",
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "not_abbreviations",
+      "title": "Uppercase words that are not abbreviations",
+      "rule": "VOC-10",
+      "description": "The linter does not report these words as abbreviations.",
+      "severity": "allow",
+      "case_sensitive": true,
+      "entries": [
+        {
+          "term": "WARNING",
+          "note": "Signal word of a risk notice (SAF-01)",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "CAUTION",
+          "note": "Signal word of a risk notice (SAF-01)",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "NOTE",
+          "note": "Label of a note (PRO-05)",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "IMPORTANT",
+          "note": "Admonition label used by some projects",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "DANGER",
+          "note": "Signal word used by some projects",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "NOTICE",
+          "note": "Signal word used by some projects",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "TIP",
+          "note": "Admonition label used by some projects",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "MUST",
+          "note": "Requirement keyword (TXT-03)",
+          "source": [
+            "RFC"
+          ]
+        },
+        {
+          "term": "SHOULD",
+          "note": "Requirement keyword (TXT-03)",
+          "source": [
+            "RFC"
+          ]
+        },
+        {
+          "term": "MAY",
+          "note": "Requirement keyword (TXT-03)",
+          "source": [
+            "RFC"
+          ]
+        },
+        {
+          "term": "SHALL",
+          "note": "Requirement keyword (TXT-03)",
+          "source": [
+            "RFC"
+          ]
+        },
+        {
+          "term": "REQUIRED",
+          "note": "Requirement keyword (TXT-03)",
+          "source": [
+            "RFC"
+          ]
+        },
+        {
+          "term": "RECOMMENDED",
+          "note": "Requirement keyword (TXT-03)",
+          "source": [
+            "RFC"
+          ]
+        },
+        {
+          "term": "OPTIONAL",
+          "note": "Requirement keyword (TXT-03)",
+          "source": [
+            "RFC"
+          ]
+        },
+        {
+          "term": "NOT",
+          "note": "Part of MUST NOT and SHOULD NOT",
+          "source": [
+            "RFC"
+          ]
+        },
+        {
+          "term": "TODO",
+          "note": "Open-item marker, if the project uses it",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "OK",
+          "note": "Word, not an abbreviation",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "II",
+          "note": "Roman numeral",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "III",
+          "note": "Roman numeral",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "IV",
+          "note": "Roman numeral",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "VI",
+          "note": "Roman numeral",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "README",
+          "note": "File name",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "CHANGELOG",
+          "note": "File name",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "LICENSE",
+          "note": "File name",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "CONTRIBUTING",
+          "note": "File name",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "TXT",
+          "note": "Rule group of this skill",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "VOC",
+          "note": "Rule group of this skill",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "GRM",
+          "note": "Rule group of this skill",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "SEN",
+          "note": "Rule group of this skill",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "PAR",
+          "note": "Rule group of this skill",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "LST",
+          "note": "Rule group of this skill",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "PRO",
+          "note": "Rule group of this skill",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "SAF",
+          "note": "Rule group of this skill",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "PUN",
+          "note": "Rule group of this skill",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "REF",
+          "note": "Rule group of this skill",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "GEN",
+          "note": "Rule group of this skill",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "SLP",
+          "note": "Rule group of this skill",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "GET",
+          "note": "HTTP method",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "POST",
+          "note": "HTTP method",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "PUT",
+          "note": "HTTP method",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "PATCH",
+          "note": "HTTP method",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "DELETE",
+          "note": "HTTP method",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "HEAD",
+          "note": "HTTP method",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "OPTIONS",
+          "note": "HTTP method",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "CONNECT",
+          "note": "HTTP method",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "TRACE",
+          "note": "HTTP method",
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    }
+  ]
+}

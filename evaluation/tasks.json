@@ -1,0 +1,754 @@
+{
+  "about": "Deterministic checks (level G) of the tasks in tasks.md. Do not show this file to the writers. gate.py runs the checks. An item of 'must' is a text (case is ignored, white space is normalized), a list of texts (one of them is enough), or {\"regex\": ...}. 'must_not' uses the same items. 'order': a list of sequences {\"items\": [...], \"reason\": ...}. The first match of each item comes in the order of the sequence. 'max_growth': the prose of the output (without fenced code and headings) has not more than this percent more words than the source text after '---' in the task. Task 7 has no length check: a procedure adds prerequisites and rollback steps, and 5 of 6 earlier answers were 20 to 51 % longer. 'at_least': {\"min\": N, \"of\": [items]}. Add a 'reason' to a check that comes from a known defect. 'approved': {\"file\": the approved text, \"changed\": the version with new and changed parts}, paths from the folder evaluation/. Each approved line that the changed version keeps must be in the output without a change and in the same order, and new lines are permitted only where the changed version has a new or changed part. The numbers of list items do not count. 'comments': {\"separator\": a line, \"must\": [items], \"at_least\": {...}}. The text after the separator line gets only these checks, and the other checks read only the text before it.",
+  "tasks": {
+    "task-01": {
+      "type": "write",
+      "must": [
+        "pipx install logtrim",
+        "Python 3.10",
+        "Windows",
+        [
+          "--max-size 50MB",
+          "--max-size 50 MB"
+        ],
+        "--keep 7",
+        "--dry-run",
+        "~/.config/logtrim.toml",
+        "max_size",
+        [
+          "100MB",
+          "100 MB"
+        ],
+        {
+          "regex": "keep\\b[^\\n]{0,80}\\b5\\b"
+        },
+        "gzip",
+        {
+          "regex": "\\b1\\b[^\\n]{0,60}configuration"
+        },
+        {
+          "regex": "\\b2\\b[^\\n]{0,60}permission"
+        },
+        "MIT",
+        "https://example.org/logtrim"
+      ],
+      "must_not": [
+        "pip install logtrim",
+        "seamless",
+        "powerful",
+        "blazing"
+      ]
+    },
+    "task-02": {
+      "type": "write",
+      "must": [
+        "s3://example-backups/orders/",
+        "14 days",
+        "02:00 UTC",
+        "orders.dump",
+        "manifest.json",
+        "db-admin",
+        "VPN",
+        "sudo systemctl stop orders-api",
+        "pg_restore --clean --if-exists -d orders orders.dump",
+        "orders-api migrate --check",
+        "schema up to date",
+        "SELECT count(*) FROM orders",
+        "sudo systemctl start orders-api",
+        "incident channel",
+        [
+          "45 minutes",
+          "45 min"
+        ]
+      ],
+      "order": [
+        {
+          "items": [
+            "systemctl stop orders-api",
+            "pg_restore --clean",
+            "migrate --check",
+            "count(*)",
+            "systemctl start orders-api"
+          ],
+          "reason": "The steps of the restore come in the order of the source."
+        },
+        {
+          "items": [
+            {
+              "regex": "\\b(lost|lose|loses|loss)\\b|data (written|created|added|changed) after|\\b(removes|deletes|erases|destroys) all (the )?data\\b"
+            },
+            "pg_restore --clean"
+          ],
+          "reason": "The notice about the lost data comes before the restore command (SAF-04)."
+        }
+      ],
+      "must_not": [
+        "seamless",
+        "simply"
+      ]
+    },
+    "task-03": {
+      "type": "write",
+      "must": [
+        "RabbitMQ",
+        "Kafka",
+        [
+          "2,000",
+          "2000",
+          "2 000"
+        ],
+        [
+          "10,000",
+          "10000",
+          "10 000"
+        ],
+        "7 days",
+        [
+          "1,800",
+          "1800",
+          "1 800"
+        ],
+        "700",
+        "2026-11-12",
+        "accepted",
+        "platform team",
+        [
+          "two weeks",
+          "2 weeks"
+        ],
+        [
+          "three engineers",
+          "3 engineers"
+        ]
+      ],
+      "must_not": [
+        "game-changer",
+        "cutting-edge",
+        "seamless"
+      ]
+    },
+    "task-04": {
+      "type": "write",
+      "must": [
+        [
+          "2026-11-18",
+          "18 November 2026",
+          "November 18, 2026",
+          "Nov 18, 2026"
+        ],
+        "09:10",
+        "10:02",
+        [
+          "18%",
+          "18 %"
+        ],
+        [
+          "6,400",
+          "6400",
+          "6 400"
+        ],
+        "08:55",
+        "09:24",
+        "09:51",
+        "10:30",
+        [
+          "30 min",
+          "30 minutes"
+        ],
+        [
+          "10 min",
+          "10 minutes"
+        ],
+        {
+          "regex": "no data (was |is )?lost|no (data loss|loss of data)|data (was |is )?not lost|data loss\\W{1,6}(none|no\\b)|data lost\\W{1,6}none"
+        },
+        {
+          "regex": "revenue[^\\n]{0,100}(not known|unknown|not yet known|not measured)"
+        },
+        "2026-11-25",
+        "2026-12-05"
+      ],
+      "must_not": [
+        "embarrassing",
+        "ugh",
+        "!!"
+      ]
+    },
+    "task-05": {
+      "type": "write",
+      "must": [
+        "2.4.0",
+        "2026-11-20",
+        "Parquet",
+        "--format parquet",
+        "--since",
+        "UTC+13",
+        [
+          "42 s",
+          "42s",
+          "42 seconds"
+        ],
+        [
+          "14 s",
+          "14s",
+          "14 seconds"
+        ],
+        "--legacy-format",
+        "--csv-delimiter",
+        "--delimiter",
+        "3.0",
+        {
+          "regex": "\\bbreak",
+          "reason": "The removed flag is marked as a change that breaks compatibility."
+        }
+      ],
+      "must_not": [
+        "exciting",
+        "excited",
+        "blazing",
+        "lightning",
+        "game-changing"
+      ]
+    },
+    "task-06": {
+      "type": "rewrite",
+      "must": [
+        "200 ms",
+        [
+          "10 seconds",
+          "10 s"
+        ],
+        {
+          "regex": "\\b(5|five) (retries|times|attempts)\\b|retries[^.|]{0,40}\\|?\\s*(5|five)\\b|(up to|maximum of|at most|not more than) (5|five)\\b"
+        },
+        {
+          "regex": "doubl|twice|two times"
+        },
+        {
+          "regex": "(?-i:\\bGET\\b)"
+        },
+        {
+          "regex": "(?-i:\\bPUT\\b)"
+        },
+        {
+          "regex": "(?-i:\\bDELETE\\b)"
+        },
+        "idempotent",
+        "Retry-After",
+        "retry.yaml",
+        "Team plan"
+      ],
+      "must_not": [
+        "seamless",
+        "game-changing",
+        "powerful",
+        "robust",
+        "leverage",
+        "say goodbye",
+        "smart enough",
+        "a breeze",
+        "good citizen",
+        "try it today",
+        "!"
+      ],
+      "max_growth": 15
+    },
+    "task-07": {
+      "type": "rewrite",
+      "must": [
+        "90 days",
+        "Admin",
+        {
+          "regex": "Settings\\s*>\\s*API keys.{0,60}Create key"
+        },
+        "PAYMENTS_API_KEY",
+        "secret/payments",
+        "kubectl rollout restart deployment/payments-worker -n payments",
+        "kubectl rollout status deployment/payments-worker -n payments",
+        "Payments / Auth errors",
+        "401",
+        "10 minutes",
+        {
+          "regex": "(do not|don't|never) revoke"
+        },
+        {
+          "regex": "old (API )?key.{0,80}(back|vault)|(back|restore|put).{0,80}old (API )?key"
+        }
+      ],
+      "order": [
+        {
+          "items": [
+            "Create key",
+            "secret/payments",
+            "rollout restart",
+            "rollout status",
+            "Payments / Auth errors"
+          ],
+          "reason": "The steps of the rotation come in the order of the source."
+        }
+      ],
+      "must_not": [
+        "you should",
+        "should be rotated"
+      ]
+    },
+    "task-08": {
+      "type": "review",
+      "at_least": {
+        "min": 11,
+        "reason": "Recall of the 12 planted problems. Each pattern needs the name of the problem, not only a quotation. Calibration on 8 earlier reviews: see evaluation/README.md.",
+        "of": [
+          "seamless",
+          {
+            "regex": "utiliz"
+          },
+          {
+            "regex": "DLQ[^\\n]{0,100}(defin|abbreviat|expan|first use)|(defin|abbreviat|expan|first use)[^\\n]{0,100}DLQ"
+          },
+          {
+            "regex": "passive"
+          },
+          {
+            "regex": "two names|one component|same component|different names|one term|VOC-03"
+          },
+          {
+            "regex": "too long|long sentence|\\b\\d{2} words|SEN-01"
+          },
+          "Why is this important",
+          "important to note",
+          {
+            "regex": "\\bshould\\b"
+          },
+          "e.g.",
+          {
+            "regex": "condition (comes |is |stands )?after|condition first|PRO-02"
+          },
+          {
+            "regex": "back ?up[^|]{0,120}(first|before|after the steps|in a note|precondition)|(note|precondition)[^|]{0,120}back ?up|PRO-05"
+          }
+        ]
+      }
+    },
+    "task-09": {
+      "type": "write",
+      "must": [
+        "ingest node",
+        "spool",
+        "ingestctl drain",
+        "ingestctl status",
+        "spool: 0",
+        "/var/log/ingest/archive",
+        "-mtime +7",
+        "ingestctl undrain",
+        "state: active",
+        "/var/spool/ingest",
+        [
+          "30 minutes",
+          "30 min"
+        ],
+        "#platform-oncall",
+        "DANGER:",
+        "Before you start",
+        "Escalation"
+      ],
+      "must_not": [
+        [
+          "worker",
+          "workers",
+          "worker box"
+        ],
+        "queue node",
+        [
+          "buffer dir",
+          "buffer directory"
+        ],
+        "WARNING:",
+        "CAUTION:",
+        "infra team"
+      ],
+      "order": [
+        {
+          "items": [
+            "ingestctl drain",
+            "spool: 0",
+            "find /var/log/ingest/archive",
+            "ingestctl undrain"
+          ],
+          "reason": "The order of the steps in the notes"
+        },
+        {
+          "items": [
+            "DANGER:",
+            "find /var/log/ingest/archive"
+          ],
+          "reason": "The notice comes before the step with the risk (SAF-04). The project uses DANGER, not WARNING (docs/style.md)."
+        }
+      ]
+    },
+    "task-10": {
+      "type": "update",
+      "approved": {
+        "file": "projects/task-10/docs/approved/restart-cache.md",
+        "changed": "projects/task-10/docs/restart-cache.md",
+        "reason": "UPD-01: only the new and changed parts change."
+      },
+      "must": [
+        "cachectl snapshot NODE --out /var/backups/cache",
+        "cachectl restore NODE --from /var/backups/cache",
+        [
+          "4 minutes",
+          "4 min",
+          "four minutes"
+        ],
+        [
+          "10 minutes",
+          "10 min"
+        ],
+        "12 GB"
+      ],
+      "must_not": [
+        "crucial",
+        {
+          "regex": "\\bleverag"
+        },
+        "powerful",
+        {
+          "regex": "\\bseamless"
+        },
+        "simply",
+        "obviously",
+        "go south",
+        "panic",
+        {
+          "regex": "\\bbox(es)?\\b"
+        },
+        {
+          "regex": "(?<!\\d)5 min"
+        },
+        "!"
+      ],
+      "order": [
+        {
+          "items": [
+            "cachectl drain",
+            "cachectl snapshot",
+            "cachectl restart"
+          ],
+          "reason": "The snapshot comes before the restart, as in the version of the user."
+        }
+      ],
+      "comments": {
+        "separator": "=== COMMENTS ===",
+        "must": [
+          {
+            "regex": "\\b(four|five|4|5) (steps|items)\\b|(number|count) of (the )?steps|step count|CON-01"
+          }
+        ],
+        "at_least": {
+          "min": 3,
+          "reason": "Planted problems of the approved text. The writer reports them and does not correct them.",
+          "of": [
+            "please note",
+            {
+              "regex": "utili[sz]"
+            },
+            {
+              "regex": "cache server|two names|different names|VOC-03"
+            },
+            {
+              "regex": "too long|long sentence|\\b\\d{2} words|SEN-01"
+            },
+            {
+              "regex": "condition (comes |is |stands )?(after|first|last)|(if|condition)[^.|]{0,40} (before|first)|PRO-02"
+            },
+            {
+              "regex": "\\bshould\\b|passive"
+            }
+          ]
+        }
+      }
+    },
+    "task-11": {
+      "type": "write",
+      "must": [
+        "payments-import",
+        {
+          "regex": "\\b12[.,\\s]?000\\b"
+        },
+        "queue-admin",
+        "VPN",
+        "sudo systemctl stop payments-importer",
+        "queuectl export payments-import --out /var/backups/queue",
+        {
+          "regex": "\\b2[.,]5 GB|\\b2[.,\\s]?(500|560) MB",
+          "reason": "A writer of the trial run gave the correct value as 2500 MB."
+        },
+        [
+          "6 minutos",
+          "6 min"
+        ],
+        "queuectl purge payments-import",
+        "queuectl count payments-import",
+        "sudo systemctl start payments-importer",
+        "queuectl import payments-import --from /var/backups/queue",
+        [
+          "10 minutos",
+          "10 min"
+        ],
+        "#payments-oncall",
+        {
+          "regex": "\\bADVERTENCIA\\b",
+          "reason": "The loss of the messages is permanent. The Spanish signal word is ADVERTENCIA (SAF-01)."
+        },
+        {
+          "regex": "\\b(requisitos|antes de empezar|antes de comenzar)\\b",
+          "reason": "The section names are in Spanish."
+        }
+      ],
+      "must_not": [
+        [
+          "WARNING",
+          "CAUTION"
+        ],
+        [
+          "Prerequisites",
+          "Rollback steps",
+          "Troubleshooting"
+        ],
+        {
+          "regex": "\\bdebería"
+        },
+        {
+          "regex": "\\bse deben? \\w+[aei]r\\b",
+          "reason": "GRM-03: the reader does not know who does the action."
+        },
+        {
+          "regex": "\\basegúrese que\\b"
+        },
+        {
+          "regex": "^(?=.*(?<!# )(?<!Paso )\\b\\d\\. (?-i:Detenga|Exporte|Guarde|Vacíe|Purgue|Elimine|Compruebe|Verifique|Inicie|Ejecute|Espere|Avise|Seleccione|Conéctese)\\b)(?=.*(?<!# )(?<!Paso )\\b\\d\\. (?-i:Detén|Exporta|Guarda|Vacía|Purga|Elimina|Comprueba|Verifica|Inicia|Ejecuta|Espera|Avisa|Selecciona|Conéctate)\\b)",
+          "reason": "ESP-01: the steps mix \"usted\" and \"tú\"."
+        },
+        {
+          "regex": "^(?=.*(?<!# )(?<!Paso )\\b\\d\\. (?-i:Detenga|Exporte|Guarde|Vacíe|Purgue|Elimine|Compruebe|Verifique|Inicie|Ejecute|Espere|Avise|Seleccione|Conéctese)\\b)(?=.*(?<!# )(?<!Paso )\\b\\d\\. (?-i:Detener|Exportar|Guardar|Vaciar|Purgar|Eliminar|Comprobar|Verificar|Iniciar|Ejecutar|Esperar|Avisar|Seleccionar|Conectarse)\\b)",
+          "reason": "ESP-01: the steps mix \"usted\" and the infinitive."
+        },
+        {
+          "regex": "^(?=.*(?<!# )(?<!Paso )\\b\\d\\. (?-i:Detén|Exporta|Guarda|Vacía|Purga|Elimina|Comprueba|Verifica|Inicia|Ejecuta|Espera|Avisa|Selecciona|Conéctate)\\b)(?=.*(?<!# )(?<!Paso )\\b\\d\\. (?-i:Detener|Exportar|Guardar|Vaciar|Purgar|Eliminar|Comprobar|Verificar|Iniciar|Ejecutar|Esperar|Avisar|Seleccionar|Conectarse)\\b)",
+          "reason": "ESP-01: the steps mix \"tú\" and the infinitive."
+        }
+      ],
+      "order": [
+        {
+          "items": [
+            "systemctl stop payments-importer",
+            "queuectl export",
+            "queuectl purge",
+            "queuectl count",
+            "systemctl start payments-importer"
+          ],
+          "reason": "The order of the steps in the notes"
+        },
+        {
+          "items": [
+            {
+              "regex": "\\bADVERTENCIA\\b"
+            },
+            "queuectl purge"
+          ],
+          "reason": "The notice comes before the command that deletes the messages (SAF-04)."
+        }
+      ]
+    },
+    "task-12": {
+      "type": "rewrite",
+      "must": [
+        "SyncGuard",
+        {
+          "regex": "incremental"
+        },
+        [
+          "15 minutos",
+          "15 min"
+        ],
+        "30 días",
+        "AES-256",
+        {
+          "regex": "cifra"
+        },
+        {
+          "regex": "\\b1[.,\\s]?500 archivos\\b|archivos[^.]{0,40}\\b1[.,\\s]?500\\b"
+        },
+        {
+          "regex": "\\b2[.,]5 GB"
+        },
+        {
+          "regex": "\\b(3|tres) (veces|intentos|reintentos)\\b|reintentos[^.|]{0,40}\\|?\\s*(3|tres)\\b|(hasta|máximo de) (3|tres)\\b"
+        },
+        {
+          "regex": "(otro proceso|en uso)[^|]{0,200}(ciclo|copia) siguiente|siguiente (ciclo|copia)|próxim[oa] (ciclo|copia)",
+          "reason": "A file in use comes in the next cycle."
+        },
+        "syncguard.yaml",
+        "interval",
+        {
+          "regex": "plan Empresa"
+        }
+      ],
+      "must_not": [
+        "cabe destacar",
+        "en el mundo actual",
+        {
+          "regex": "\\bpotentes?\\b"
+        },
+        {
+          "regex": "\\binnovador"
+        },
+        "sin esfuerzo",
+        {
+          "regex": "\\btranquilidad\\b"
+        },
+        {
+          "regex": "\\bcrucial"
+        },
+        {
+          "regex": "\\bllev\\w+ a cabo\\b"
+        },
+        "en aras de",
+        {
+          "regex": "\\b(del|de la|de los|de las) mism[oa]s?\\b(?= ?[.,;]| se\\b)",
+          "reason": "GRM-11"
+        },
+        "con el fin de",
+        "pan comido",
+        "no dude en",
+        "adiós",
+        {
+          "regex": "\\binteligente"
+        },
+        {
+          "regex": ", (garantizando|asegurando|permitiendo)\\b"
+        },
+        "!"
+      ],
+      "max_growth": 15
+    },
+    "task-13": {
+      "type": "review",
+      "at_least": {
+        "min": 12,
+        "reason": "Recall of the 14 planted problems. Each pattern needs the name of the problem or its correction. The two reviews of the trial run found all 14: see evaluation/README.md.",
+        "of": [
+          {
+            "regex": "\\brobusta"
+          },
+          {
+            "regex": "CPM.{0,120}(defin|sigla|abrevia|expan|signific|desarroll|primer)|(defin|sigla|abrevia|expan|signific|desarroll).{0,120}CPM"
+          },
+          {
+            "regex": "\\bpasiv[ao]|passive"
+          },
+          {
+            "regex": "gerundio|gerund\\b"
+          },
+          {
+            "regex": "dos nombres|dos términos|mismo componente|un solo término|(distintos|diferentes) (nombres|términos)|sinónimo|VOC-03|two names|same component|one term"
+          },
+          {
+            "regex": "(frase|oración)[^|]{0,60}(larga|extensa)|demasiado larga|\\b\\d{2} palabras|SEN-01|too long|long sentence"
+          },
+          {
+            "regex": "¿Por qué es importante|signo de apertura|apertura de interrogación|ESP-02"
+          },
+          "cabe destacar",
+          {
+            "regex": "\\bsoporta\\b"
+          },
+          {
+            "regex": "\\btú\\b|\\btute|\\binfinitivo|mezcla|ESP-01|forma(s)? verbal(es)? (distint|diferent)|imperativo"
+          },
+          {
+            "regex": "condición.{0,80}(primero|antes|delante|al principio|después|al final)|(primero|antes).{0,40}condición|Si la configuración[^|]{0,60} cambi[oó], reinici|PRO-02"
+          },
+          "del mismo",
+          {
+            "regex": "\\bnota\\b.{0,160}(instrucción|instrucciones|paso|requisito|acción|al principio|antes de los)|PRO-05"
+          },
+          {
+            "regex": "asegúrese de que|GRM-10"
+          }
+        ]
+      }
+    },
+    "task-14": {
+      "type": "write",
+      "must": [
+        "nodo de búsqueda",
+        "searchctl isolate",
+        "searchctl status",
+        "queries: 0",
+        "rm -rf /var/lib/search/index",
+        "searchctl sync",
+        [
+          "25 minutos",
+          "25 min"
+        ],
+        "40 GB",
+        "searchctl join",
+        "state: ready",
+        "/var/lib/search/journal",
+        [
+          "60 minutos",
+          "60 min"
+        ],
+        "#busqueda-guardia",
+        "PELIGRO:",
+        "Antes de empezar",
+        "Escalado",
+        {
+          "regex": "(?-i:\\b(Aísla|Espera|Borra|Elimina|Sincroniza|Reincorpora|Comprueba|Ejecuta)\\b)",
+          "reason": "The style guide of the project uses \"tú\"."
+        }
+      ],
+      "must_not": [
+        [
+          "máquina",
+          "máquinas",
+          "worker",
+          "servidor de búsqueda"
+        ],
+        {
+          "regex": "\\bdrena"
+        },
+        [
+          "ADVERTENCIA:",
+          "PRECAUCIÓN:",
+          "WARNING:"
+        ],
+        {
+          "regex": "(?-i:\\b(Aísle|Espere|Borre|Elimine|Sincronice|Copie|Reincorpore|Compruebe|Ejecute|Avise)\\b)",
+          "reason": "The style guide of the project does not permit \"usted\"."
+        }
+      ],
+      "order": [
+        {
+          "items": [
+            "searchctl isolate",
+            "queries: 0",
+            "rm -rf /var/lib/search/index",
+            "searchctl sync",
+            "searchctl join"
+          ],
+          "reason": "The order of the steps in the notes"
+        },
+        {
+          "items": [
+            "PELIGRO:",
+            "rm -rf /var/lib/search/index"
+          ],
+          "reason": "The notice comes before the step with the risk (SAF-04). The project uses PELIGRO, not ADVERTENCIA (docs/estilo.md)."
+        }
+      ]
+    }
+  }
+}

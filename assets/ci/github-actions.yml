@@ -1,0 +1,48 @@
+# Check the English, Spanish, and German documents that a pull request changes.
+#
+# Copy this file to .github/workflows/controlled-writing.yml in your repository.
+# The workflow expects the skill in .claude/skills/controlled-technical-writing
+# (python scripts/install.py --host claude --project .). If the skill is in a
+# different folder, change SKILL_DIR.
+#
+# Optional: a baseline of the old findings. Create it on the default branch and commit it:
+#   python .claude/skills/controlled-technical-writing/scripts/lint_text.py . --write-baseline .controlled-writing-baseline.json
+#
+# Errors fail the job. Warnings are annotations only. GitHub shows a limited number of
+# annotations for each step. The job log has all findings.
+
+name: Controlled writing
+
+on:
+  pull_request:
+    paths:
+      - "**/*.md"
+      - "**/*.markdown"
+      - "**/*.mdx"
+      - "**/*.txt"
+      - ".controlled-writing.json"
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    env:
+      SKILL_DIR: .claude/skills/controlled-technical-writing
+      BASELINE: .controlled-writing-baseline.json
+      BASE_REF: ${{ github.base_ref }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check the changed documents
+        run: |
+          set -- --changed-since "origin/$BASE_REF" --format github
+          if [ -f "$BASELINE" ]; then set -- "$@" --baseline "$BASELINE"; fi
+          python "$SKILL_DIR/scripts/lint_text.py" "$@"

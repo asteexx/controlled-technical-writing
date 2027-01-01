@@ -1,0 +1,31 @@
+# Check the English, Spanish, and German documents that a merge request changes.
+#
+# Add this job to the .gitlab-ci.yml file of your repository.
+# The job expects the skill in .claude/skills/controlled-technical-writing
+# (python scripts/install.py --host claude --project .). If the skill is in a
+# different folder, change SKILL_DIR.
+#
+# Optional: a baseline of the old findings. Create it on the default branch and commit it:
+#   python .claude/skills/controlled-technical-writing/scripts/lint_text.py . --write-baseline .controlled-writing-baseline.json
+#
+# Errors fail the job. Warnings are in the job log only.
+
+controlled-writing:
+  image: python:3.12
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes:
+        - "**/*.md"
+        - "**/*.markdown"
+        - "**/*.mdx"
+        - "**/*.txt"
+        - .controlled-writing.json
+  variables:
+    GIT_DEPTH: "0"
+    SKILL_DIR: .claude/skills/controlled-technical-writing
+    BASELINE: .controlled-writing-baseline.json
+  script:
+    - |
+      set -- --changed-since "$CI_MERGE_REQUEST_DIFF_BASE_SHA"
+      if [ -f "$BASELINE" ]; then set -- "$@" --baseline "$BASELINE"; fi
+      python "$SKILL_DIR/scripts/lint_text.py" "$@"

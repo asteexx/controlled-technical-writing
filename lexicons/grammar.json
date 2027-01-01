@@ -1,0 +1,1226 @@
+{
+  "schema_version": 1,
+  "lists": [
+    {
+      "id": "modal_verbs",
+      "title": "Modal verbs",
+      "rule": "GRM-08",
+      "description": "Use \"must\" for an obligation, \"can\" for a possibility or a permission, \"do not\" for a prohibition. In specification mode, uppercase MUST, SHOULD, and MAY are keywords (TXT-03).",
+      "severity": "warning",
+      "modes": [
+        "standard"
+      ],
+      "case_sensitive": true,
+      "entries": [
+        {
+          "pattern": "\\b[Ss]hould\\b",
+          "display": "should",
+          "replace": [
+            "must",
+            "<imperative>"
+          ],
+          "note": "For a recommendation: \"We recommend that you ...\".",
+          "source": [
+            "GDS",
+            "OWN"
+          ],
+          "severity": "warning",
+          "strict_severity": "error"
+        },
+        {
+          "pattern": "\\b[Ss]houldn't\\b|\\bshould not\\b",
+          "display": "should not",
+          "replace": [
+            "do not",
+            "must not"
+          ],
+          "source": [
+            "GDS",
+            "OWN"
+          ],
+          "severity": "warning",
+          "strict_severity": "error"
+        },
+        {
+          "pattern": "\\bmay\\b",
+          "display": "may (lowercase)",
+          "replace": [
+            "can"
+          ],
+          "note": "\"May\" with an uppercase M can be the month.",
+          "source": [
+            "MSG",
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b[Mm]ight\\b",
+          "display": "might",
+          "replace": [
+            "can"
+          ],
+          "note": "Better: give the condition (\"If X, Y\").",
+          "source": [
+            "OWN"
+          ],
+          "profiles": [
+            "strict"
+          ]
+        },
+        {
+          "pattern": "\\b[Cc]ould\\b",
+          "display": "could",
+          "replace": [
+            "can"
+          ],
+          "note": "Use \"could\" only for the past tense of \"can\".",
+          "source": [
+            "GDS",
+            "MSG"
+          ],
+          "profiles": [
+            "strict"
+          ]
+        },
+        {
+          "pattern": "\\b[Ww]ould\\b",
+          "display": "would",
+          "replace": [
+            "will",
+            "<simple present>"
+          ],
+          "source": [
+            "GDS"
+          ],
+          "profiles": [
+            "strict"
+          ]
+        },
+        {
+          "pattern": "\\b[Ss]hall\\b",
+          "display": "shall",
+          "replace": [
+            "must",
+            "will"
+          ],
+          "severity": "error",
+          "source": [
+            "GDS",
+            "FPL"
+          ]
+        },
+        {
+          "pattern": "\\b[Oo]ught to\\b",
+          "display": "ought to",
+          "replace": [
+            "must"
+          ],
+          "severity": "error",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\b(need|needs|have|has) to\\b",
+          "display": "need to / have to",
+          "replace": [
+            "must",
+            "<imperative>"
+          ],
+          "source": [
+            "OWN"
+          ],
+          "profiles": [
+            "strict"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spec_keywords",
+      "title": "Requirement keywords in standard mode",
+      "rule": "TXT-03",
+      "description": "Uppercase requirement keywords are permitted only in specification mode.",
+      "severity": "warning",
+      "modes": [
+        "standard"
+      ],
+      "case_sensitive": true,
+      "entries": [
+        {
+          "pattern": "\\b(MUST NOT|SHALL NOT|SHOULD NOT|MUST|SHALL|SHOULD|MAY|REQUIRED|RECOMMENDED|OPTIONAL)\\b",
+          "display": "MUST, SHOULD, MAY (uppercase)",
+          "replace": [
+            "must",
+            "can",
+            "do not"
+          ],
+          "note": "Use lowercase \"must\", \"can\", \"do not\", or switch the document to specification mode.",
+          "source": [
+            "RFC"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spec_lowercase",
+      "title": "Lowercase modal verbs in specification mode",
+      "rule": "TXT-03",
+      "description": "In specification mode, lowercase \"should\" and \"may\" are ambiguous. Use the uppercase keyword or a plain statement.",
+      "severity": "warning",
+      "modes": [
+        "specification"
+      ],
+      "case_sensitive": true,
+      "entries": [
+        {
+          "pattern": "\\b(should|may|shall)\\b",
+          "display": "should, may, shall (lowercase)",
+          "replace": [
+            "SHOULD",
+            "MAY",
+            "<plain statement>"
+          ],
+          "source": [
+            "RFC"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "connectors",
+      "title": "Formal connectors",
+      "rule": "SEN-07",
+      "description": "Connect sentences with and, but, or, then, thus, as a result, because, if, when, at the same time, for example.",
+      "severity": "warning",
+      "entries": [
+        {
+          "term": "moreover",
+          "replace": [
+            "also"
+          ],
+          "action": "delete",
+          "note": "Usually you can delete it.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "furthermore",
+          "replace": [
+            "also"
+          ],
+          "action": "delete",
+          "note": "Usually you can delete it.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "additionally",
+          "replace": [
+            "also"
+          ],
+          "action": "delete",
+          "note": "Usually you can delete it.",
+          "source": [
+            "KBK",
+            "OWN"
+          ]
+        },
+        {
+          "term": "in addition",
+          "replace": [
+            "also"
+          ],
+          "source": [
+            "FPL",
+            "MSG"
+          ],
+          "profiles": [
+            "strict"
+          ]
+        },
+        {
+          "term": "consequently",
+          "replace": [
+            "as a result",
+            "thus"
+          ],
+          "source": [
+            "FPL",
+            "GDS"
+          ],
+          "profiles": [
+            "strict"
+          ]
+        },
+        {
+          "term": "accordingly",
+          "replace": [
+            "thus",
+            "as a result"
+          ],
+          "source": [
+            "FPL"
+          ],
+          "profiles": [
+            "strict"
+          ]
+        },
+        {
+          "term": "hence",
+          "replace": [
+            "thus",
+            "as a result"
+          ],
+          "source": [
+            "OWN"
+          ],
+          "profiles": [
+            "strict"
+          ]
+        },
+        {
+          "term": "therefore",
+          "replace": [
+            "thus",
+            "as a result"
+          ],
+          "source": [
+            "FPL"
+          ],
+          "profiles": [
+            "strict"
+          ]
+        },
+        {
+          "term": "however",
+          "replace": [
+            "but"
+          ],
+          "source": [
+            "FPL"
+          ],
+          "profiles": [
+            "strict"
+          ]
+        },
+        {
+          "term": "nevertheless",
+          "replace": [
+            "but"
+          ],
+          "source": [
+            "OWN"
+          ],
+          "profiles": [
+            "strict"
+          ]
+        },
+        {
+          "term": "nonetheless",
+          "replace": [
+            "but"
+          ],
+          "source": [
+            "OWN"
+          ],
+          "profiles": [
+            "strict"
+          ]
+        },
+        {
+          "term": "conversely",
+          "replace": [
+            "but"
+          ],
+          "source": [
+            "KBK",
+            "OWN"
+          ],
+          "profiles": [
+            "strict"
+          ]
+        },
+        {
+          "term": "likewise",
+          "replace": [
+            "also"
+          ],
+          "source": [
+            "OWN"
+          ],
+          "profiles": [
+            "strict"
+          ]
+        },
+        {
+          "term": "notably",
+          "replace": [],
+          "action": "delete",
+          "note": "Delete. If the item is important, say why.",
+          "source": [
+            "KBK",
+            "OWN"
+          ]
+        },
+        {
+          "term": "importantly",
+          "replace": [],
+          "action": "delete",
+          "note": "Delete. If the item is important, say why.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "that said",
+          "replace": [
+            "but"
+          ],
+          "source": [
+            "OWN"
+          ],
+          "profiles": [
+            "strict"
+          ]
+        },
+        {
+          "term": "with that in mind",
+          "replace": [],
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "latin_abbreviations",
+      "title": "Latin abbreviations and Latin words",
+      "rule": "VOC-13",
+      "description": "Use English words.",
+      "severity": "warning",
+      "entries": [
+        {
+          "pattern": "\\be\\.\\s?g\\.?(?=[\\s,)])",
+          "display": "e.g.",
+          "replace": [
+            "for example"
+          ],
+          "source": [
+            "GDS",
+            "MSG",
+            "GOV",
+            "FPL"
+          ],
+          "severity": "warning",
+          "strict_severity": "error"
+        },
+        {
+          "pattern": "\\bi\\.\\s?e\\.?(?=[\\s,)])",
+          "display": "i.e.",
+          "replace": [
+            "that is"
+          ],
+          "note": "Or rewrite the sentence.",
+          "source": [
+            "GDS",
+            "MSG",
+            "GOV",
+            "FPL"
+          ],
+          "severity": "warning",
+          "strict_severity": "error"
+        },
+        {
+          "pattern": "\\betc\\.?(?=[\\s,)]|$)",
+          "display": "etc.",
+          "replace": [],
+          "action": "rewrite",
+          "note": "Give the full list, or put \"for example\" before the list.",
+          "source": [
+            "GDS",
+            "MSG",
+            "GOV"
+          ],
+          "severity": "warning",
+          "strict_severity": "error"
+        },
+        {
+          "pattern": "\\bvs\\.?(?=\\s)",
+          "display": "vs.",
+          "replace": [
+            "or",
+            "compared with"
+          ],
+          "source": [
+            "OWN"
+          ],
+          "severity": "warning",
+          "strict_severity": "error"
+        },
+        {
+          "term": "versus",
+          "replace": [
+            "or",
+            "compared with"
+          ],
+          "severity": "warning",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "via",
+          "replace": [
+            "through",
+            "with",
+            "by"
+          ],
+          "severity": "warning",
+          "source": [
+            "GDS",
+            "GLD"
+          ]
+        },
+        {
+          "pattern": "\\b(as )?per (the|your|our|this|that|these|those)\\b",
+          "display": "per (meaning according to)",
+          "replace": [
+            "as specified in",
+            "as given in"
+          ],
+          "note": "\"Per\" in a rate (100 requests per second) is permitted.",
+          "severity": "warning",
+          "source": [
+            "GDS",
+            "OWN"
+          ]
+        },
+        {
+          "pattern": "\\bet al\\.?",
+          "display": "et al.",
+          "replace": [
+            "and others"
+          ],
+          "source": [
+            "OWN"
+          ],
+          "severity": "warning",
+          "strict_severity": "error"
+        },
+        {
+          "pattern": "\\bcf\\.",
+          "display": "cf.",
+          "replace": [
+            "compare with",
+            "see"
+          ],
+          "source": [
+            "OWN"
+          ],
+          "severity": "warning",
+          "strict_severity": "error"
+        },
+        {
+          "pattern": "\\bviz\\.",
+          "display": "viz.",
+          "replace": [
+            "namely",
+            "that is"
+          ],
+          "source": [
+            "OWN"
+          ],
+          "severity": "warning",
+          "strict_severity": "error"
+        },
+        {
+          "pattern": "\\bN\\.\\s?B\\.",
+          "display": "N.B.",
+          "replace": [
+            "Note:"
+          ],
+          "source": [
+            "OWN"
+          ],
+          "severity": "warning",
+          "strict_severity": "error"
+        },
+        {
+          "term": "inter alia",
+          "replace": [],
+          "action": "delete",
+          "note": "Delete, or use \"for example\".",
+          "source": [
+            "FPL"
+          ],
+          "severity": "warning",
+          "strict_severity": "error"
+        },
+        {
+          "term": "ad hoc",
+          "replace": [
+            "temporary",
+            "special"
+          ],
+          "severity": "warning",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "de facto",
+          "replace": [
+            "actual",
+            "in practice"
+          ],
+          "severity": "warning",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "a priori",
+          "replace": [
+            "before",
+            "in advance"
+          ],
+          "source": [
+            "OWN"
+          ],
+          "severity": "warning",
+          "strict_severity": "error"
+        },
+        {
+          "term": "vice versa",
+          "replace": [
+            "the opposite"
+          ],
+          "severity": "warning",
+          "note": "Better: write both directions.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "circa",
+          "replace": [
+            "approximately"
+          ],
+          "source": [
+            "OWN"
+          ],
+          "severity": "warning",
+          "strict_severity": "error"
+        },
+        {
+          "term": "ergo",
+          "replace": [
+            "thus"
+          ],
+          "source": [
+            "OWN"
+          ],
+          "severity": "warning",
+          "strict_severity": "error"
+        }
+      ]
+    },
+    {
+      "id": "contractions",
+      "title": "Contractions",
+      "rule": "SEN-05",
+      "description": "Write all words in full: do not, it is, cannot.",
+      "severity": "warning",
+      "entries": [
+        {
+          "pattern": "\\b\\w+n['’]t\\b",
+          "display": "-n't (don't, isn't, can't, won't)",
+          "replace": [
+            "do not",
+            "is not",
+            "cannot",
+            "will not"
+          ],
+          "source": [
+            "RHS",
+            "GOV"
+          ],
+          "severity": "warning",
+          "strict_severity": "error"
+        },
+        {
+          "pattern": "\\b(it|that|there|what|here|who|where|how|let|he|she)['’]s\\b",
+          "display": "it's, that's, there's, let's",
+          "replace": [
+            "it is",
+            "that is",
+            "there is",
+            "<rewrite>"
+          ],
+          "note": "\"Let's\" is also slop (SLP-14).",
+          "source": [
+            "RHS"
+          ],
+          "severity": "warning",
+          "strict_severity": "error"
+        },
+        {
+          "pattern": "\\b\\w+['’](re|ve|ll|d)\\b",
+          "display": "-'re, -'ve, -'ll, -'d",
+          "replace": [
+            "are",
+            "have",
+            "will",
+            "would"
+          ],
+          "source": [
+            "RHS"
+          ],
+          "severity": "warning",
+          "strict_severity": "error"
+        }
+      ]
+    },
+    {
+      "id": "that_verbs",
+      "title": "\"That\" after verbs",
+      "rule": "GRM-10",
+      "description": "Keep \"that\" after these verbs when a clause follows.",
+      "severity": "warning",
+      "entries": [
+        {
+          "pattern": "\\b(make sure|makes sure|made sure)\\s+(?!that\\b)(the|a|an|this|these|those|you|it|all|each|every|your|there|no|none|nothing|only)\\b",
+          "display": "make sure + clause",
+          "replace": [
+            "make sure that"
+          ],
+          "source": [
+            "GDS",
+            "MSG"
+          ]
+        },
+        {
+          "pattern": "\\b(show|shows|showed|mean|means|meant|recommend|recommends|recommended|specify|specifies|specified|confirm|confirms|confirmed|state|states|stated)\\s+(?!that\\b)(the|this|these|you|it|there)\\s+\\w+\\s+(is|are|was|were|has|have|can|must|will|does|did)\\b",
+          "display": "show / mean / recommend + clause",
+          "replace": [
+            "<verb> that"
+          ],
+          "source": [
+            "GDS",
+            "MSG"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pronoun_starters",
+      "title": "Sentences that start with an unclear pronoun",
+      "rule": "GRM-11",
+      "description": "Put a noun after \"this\" or replace the pronoun with the noun.",
+      "severity": "warning",
+      "entries": [
+        {
+          "pattern": "(^\\s*|[.!?]\\s+)This\\s+(is|was|means|allows|enables|ensures|makes|helps|lets|gives|causes|results|can|will|leads|provides|improves|prevents)\\b",
+          "display": "This is / This means / This allows",
+          "replace": [
+            "This <noun> is"
+          ],
+          "source": [
+            "GDS"
+          ]
+        },
+        {
+          "pattern": "(^\\s*|[.!?]\\s+)That\\s+(is|was|means)\\b",
+          "display": "That is / That means",
+          "replace": [
+            "This <noun> is"
+          ],
+          "source": [
+            "GDS"
+          ]
+        },
+        {
+          "pattern": "(^\\s*|[.!?]\\s+)It\\s+is\\s+(important|necessary|recommended|possible|essential|critical|vital|crucial|advisable)\\b",
+          "display": "It is important / necessary / recommended",
+          "replace": [
+            "<imperative>",
+            "You must",
+            "We recommend that you"
+          ],
+          "source": [
+            "FPL",
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "instruction_fillers",
+      "title": "Fillers in instructions",
+      "rule": "PRO-01",
+      "description": "Start an instruction with the imperative verb.",
+      "severity": "warning",
+      "entries": [
+        {
+          "term": "you should",
+          "replace": [
+            "<imperative>"
+          ],
+          "source": [
+            "GDS",
+            "OWN"
+          ]
+        },
+        {
+          "term": "you need to",
+          "replace": [
+            "<imperative>"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "you will need to",
+          "replace": [
+            "<imperative>"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "you will want to",
+          "replace": [
+            "<imperative>"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "you may want to",
+          "replace": [
+            "<imperative>",
+            "We recommend that you"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "you might want to",
+          "replace": [
+            "<imperative>",
+            "We recommend that you"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "please",
+          "replace": [],
+          "action": "delete",
+          "note": "Delete in instructions.",
+          "source": [
+            "GDS"
+          ],
+          "profiles": [
+            "strict"
+          ]
+        },
+        {
+          "term": "make sure to",
+          "replace": [
+            "<imperative>"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "be sure to",
+          "replace": [
+            "<imperative>"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "it is necessary to",
+          "replace": [
+            "<imperative>",
+            "you must"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "it is recommended to",
+          "replace": [
+            "We recommend that you"
+          ],
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "go ahead and",
+          "replace": [],
+          "action": "delete",
+          "note": "Delete.",
+          "source": [
+            "OWN"
+          ]
+        },
+        {
+          "term": "you can now",
+          "replace": [
+            "<imperative>"
+          ],
+          "note": "In a step, use the imperative. In a result sentence, delete \"now\".",
+          "source": [
+            "OWN"
+          ],
+          "profiles": [
+            "strict"
+          ]
+        },
+        {
+          "pattern": "\\bthe user (must|should|needs to|has to)\\b",
+          "display": "the user must",
+          "replace": [
+            "<imperative>"
+          ],
+          "note": "In an instruction, speak to the reader.",
+          "source": [
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inclusive_language",
+      "title": "Inclusive language",
+      "rule": "VOC-12",
+      "description": "Use neutral words for persons and for technical concepts.",
+      "severity": "warning",
+      "entries": [
+        {
+          "pattern": "\\b(he|she|him|his|hers|himself|herself)\\b",
+          "display": "he, she, his, her",
+          "replace": [
+            "they",
+            "you",
+            "<the role>"
+          ],
+          "note": "Permitted when the text refers to a specific person who uses this pronoun.",
+          "source": [
+            "GDS",
+            "MSG",
+            "GOV",
+            "FPL"
+          ]
+        },
+        {
+          "pattern": "\\bher\\b",
+          "display": "her",
+          "replace": [
+            "their",
+            "you",
+            "<the role>"
+          ],
+          "source": [
+            "GDS",
+            "MSG"
+          ]
+        },
+        {
+          "pattern": "\\b(he|she)/(she|he)\\b|\\bs/he\\b|\\bhe or she\\b",
+          "display": "he/she, s/he, he or she",
+          "replace": [
+            "they",
+            "you"
+          ],
+          "source": [
+            "FPL",
+            "GDS"
+          ]
+        },
+        {
+          "term": "guys",
+          "replace": [
+            "everyone",
+            "team"
+          ],
+          "source": [
+            "GDS",
+            "MSG"
+          ]
+        },
+        {
+          "term": "manpower",
+          "replace": [
+            "staff",
+            "people",
+            "work hours"
+          ],
+          "source": [
+            "MSG"
+          ]
+        },
+        {
+          "term": "man-hours",
+          "replace": [
+            "person-hours",
+            "work hours"
+          ],
+          "source": [
+            "MSG"
+          ]
+        },
+        {
+          "term": "chairman",
+          "replace": [
+            "chair",
+            "chairperson"
+          ],
+          "source": [
+            "MSG"
+          ]
+        },
+        {
+          "term": "whitelist",
+          "inflect": "noun",
+          "replace": [
+            "allowlist"
+          ],
+          "note": "Keep the term if it is the name of a setting or a command.",
+          "source": [
+            "GDS"
+          ]
+        },
+        {
+          "term": "blacklist",
+          "inflect": "noun",
+          "replace": [
+            "denylist",
+            "blocklist"
+          ],
+          "note": "Keep the term if it is the name of a setting or a command.",
+          "source": [
+            "GDS"
+          ]
+        },
+        {
+          "term": "slave",
+          "inflect": "noun",
+          "replace": [
+            "replica",
+            "secondary"
+          ],
+          "note": "Keep the term if it is the name of a setting or a command.",
+          "source": [
+            "GDS"
+          ]
+        },
+        {
+          "term": "sanity check",
+          "replace": [
+            "quick check",
+            "basic check"
+          ],
+          "source": [
+            "GDS"
+          ]
+        },
+        {
+          "term": "dummy value",
+          "replace": [
+            "placeholder value",
+            "sample value"
+          ],
+          "source": [
+            "GDS"
+          ]
+        },
+        {
+          "term": "grandfathered",
+          "replace": [
+            "exempt"
+          ],
+          "source": [
+            "GDS"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verb_forms",
+      "title": "Perfect and progressive verb forms",
+      "rule": "GRM-01",
+      "description": "Use the simple present, the simple past, or \"will\" + verb.",
+      "severity": "warning",
+      "entries": [
+        {
+          "pattern": "\\b(am|is|are|was|were|be|been)\\s+(?!(?:missing|pending|remaining|existing|following|matching|outstanding|misleading|ongoing|upcoming|incoming|outgoing|interesting|willing|confusing|corresponding|amazing|boring|surprising|demanding|challenging|exciting|promising|nothing|something|anything|everything|during|being)\\b)[a-z]+ing\\b",
+          "display": "is/are/was/were + -ing (progressive)",
+          "replace": [
+            "<simple present>",
+            "<simple past>"
+          ],
+          "note": "\"The script is checking the files\" becomes \"The script checks the files\".",
+          "source": [
+            "GDS",
+            "FPL"
+          ]
+        },
+        {
+          "pattern": "\\b(has|have|had)\\s+(not\\s+)?(been\\s+)?([a-z]+ed|known|shown|given|taken|done|made|written|seen|run|begun|gone|built|sent|set|put|found|got|gotten|chosen|broken|frozen|spoken|driven|thrown|grown|drawn|held|kept|left|lost|meant|paid|read|said|sold|told|thought|understood|won|become|come)\\b",
+          "display": "has/have/had + past participle (perfect)",
+          "replace": [
+            "<simple past>"
+          ],
+          "note": "\"The job has failed\" becomes \"The job failed\".",
+          "source": [
+            "OWN"
+          ]
+        }
+      ],
+      "profiles": [
+        "strict"
+      ]
+    },
+    {
+      "id": "verb_chains",
+      "title": "Verb chains",
+      "rule": "GRM-03",
+      "description": "Write who does the action, or use the imperative.",
+      "severity": "warning",
+      "entries": [
+        {
+          "pattern": "\\b(must|can|cannot|will|should|may|might|could|would|is to|are to|has to|have to|need to|needs to)\\s+(not\\s+)?be\\s+([a-z]+ed|known|shown|given|taken|done|made|written|seen|run|begun|gone|built|sent|set|put|found|got|gotten|chosen|broken|frozen|spoken|driven|thrown|grown|drawn|held|kept|left|lost|meant|paid|read|said|sold|told|thought|understood|won|become|come)\\b",
+          "display": "must be done / can be changed / is to be done",
+          "replace": [
+            "<imperative>",
+            "<actor> must <verb>",
+            "you can <verb>"
+          ],
+          "note": "\"The token must be rotated\" becomes \"Rotate the token\".",
+          "source": [
+            "GDS",
+            "FPL"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "passive_by",
+      "title": "Passive voice with an actor",
+      "rule": "GRM-04",
+      "description": "The sentence names the actor. Make the actor the subject.",
+      "severity": "warning",
+      "entries": [
+        {
+          "pattern": "\\b(is|are|was|were|be|been|being|gets|got)\\s+([a-z]+ed|known|shown|given|taken|done|made|written|seen|built|sent|set|found|chosen|kept|run|read|held|paid|told|driven|thrown|drawn|broken)\\s+(?:[\\w-]+\\s+){0,5}?by\\s+(?!default\\b|using\\b|hand\\b|name\\b|means\\b|design\\b|itself\\b|themselves\\b|then\\b|now\\b|way\\b)(the|a|an|this|that|these|its|their|our|your|[a-z]+s\\b|[A-Z]\\w*)",
+          "display": "is validated by",
+          "replace": [
+            "<actor> <verb>"
+          ],
+          "note": "\"The request is validated by the gateway\" becomes \"The gateway validates the request\".",
+          "source": [
+            "GDS",
+            "MSG",
+            "GOV",
+            "FPL"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ing_clauses",
+      "title": "Sentences that start with an \"-ing\" clause",
+      "rule": "GRM-05",
+      "description": "Start with the subject or with a condition.",
+      "severity": "warning",
+      "case_sensitive": true,
+      "entries": [
+        {
+          "pattern": "(^\\s*|[.!?]\\s+)(?!(?:During|Something|Nothing|Anything|Everything)\\b)[A-Z][a-z]+ing\\b(?!\\s*:)[^.!?\\n|]{0,80},[ \\t]+(?:you|we|they|it|the|this|these|a|an|users?|[A-Z]\\w*)\\b",
+          "display": "Using the CLI, you can ...",
+          "replace": [
+            "You can <verb> with ..."
+          ],
+          "note": "\"Using the CLI, you can export the data\" becomes \"You can export the data with the CLI\".",
+          "source": [
+            "GDS",
+            "RSH"
+          ]
+        },
+        {
+          "pattern": ",\\s+depending\\s+on\\b",
+          "display": ", depending on ...",
+          "replace": [
+            "If <condition>, ...",
+            "<subject> depends on ..."
+          ],
+          "note": "Give the condition and its result, or write a separate sentence.",
+          "source": [
+            "GDS",
+            "RSH"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "double_possessive",
+      "title": "Two possessives in a row",
+      "rule": "GRM-13",
+      "description": "Use \"of\".",
+      "severity": "warning",
+      "entries": [
+        {
+          "pattern": "\\b\\w+['’]s\\s+(\\w+\\s+){0,2}\\w+['’]s\\b",
+          "display": "the cluster's node's disk",
+          "replace": [
+            "the disk of the node in the cluster"
+          ],
+          "source": [
+            "GDS",
+            "OWN"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plural_s",
+      "title": "Plural in parentheses",
+      "rule": "PUN-03",
+      "description": "Do not write \"(s)\".",
+      "severity": "warning",
+      "entries": [
+        {
+          "pattern": "\\w\\(s\\)",
+          "display": "file(s)",
+          "replace": [
+            "one or more files",
+            "the files"
+          ],
+          "source": [
+            "GDS",
+            "MSG",
+            "GOV"
+          ]
+        }
+      ]
+    }
+  ]
+}
