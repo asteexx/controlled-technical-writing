@@ -1,5 +1,34 @@
 # Change log
 
+## 1.2.0, 2027-01-01
+
+Process diagrams show what changes in each step.
+
+Added:
+
+- `scripts/draw_flow.py` draws a process diagram from a JSON file. The diagram follows one example through the steps, and shows the result of each step in a card. The script writes a light and a dark SVG file.
+- The section "Diagrams of a process" in `references/reader-aids.md` (AID-08). `brief.py --diagram process` prints it.
+- Rules for all diagrams (AID-08): one message, the thing that moves between the boxes, one main path, one meaning for each color, and a look at the drawn diagram.
+- The section "How it works" in `README.md`, with a diagram of the script.
+- `tests/test_draw_flow.py`, and two limits in `references/sentences-and-lists.md`.
+
+Changed:
+
+- New examples for the diagram of statuses and the diagram of a decision.
+
+Evidence:
+
+- Level F: all unit tests pass.
+- Level G: the gate did not run. One sentence of SKILL.md about diagrams changed.
+- The example in `README.md` is the output of the scripts for a note of 25 words. `check.py` found the word without a value and the lost number.
+
+Size: SKILL.md 258 lines (193 not empty), 27,670 bytes. Description: 845 characters.
+
+Known limits:
+
+- No writer agent made a diagram with the script in a test.
+- On a small screen, the reader must enlarge the diagram.
+
 ## 1.1.1, 2027-01-01
 
 Corrections before the first public release. The rules and the word lists did not change.

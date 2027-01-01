@@ -23,6 +23,8 @@ The limits of all rules. Count words with PUN-04. The linter checks the limits o
 | Links in a diagram | 1.2 for each box | 1.2 for each box |
 | Edge label in a diagram | 4 words | 4 words |
 | Participants in a sequence diagram | 6 | 6 |
+| Steps in a diagram of `draw_flow.py` | 8 | 8 |
+| Lines in a card of `draw_flow.py` | 6 | 6 |
 | Length of a rewrite | 115 % of the source words | 115 % of the source words |
 | Level-1 headings | 1 | 1 |
 

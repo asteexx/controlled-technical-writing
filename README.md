@@ -1,6 +1,6 @@
 # Controlled technical writing
 
-Version 1.1.1, 2027-01-01. The changes are in `CHANGELOG.md`.
+Version 1.2.0, 2027-01-01. The changes are in `CHANGELOG.md`.
 
 This skill makes Claude write English, Spanish, and German documents that readers understand at the first reading. The documents have these qualities:
 
@@ -9,6 +9,24 @@ This skill makes Claude write English, Spanish, and German documents that reader
 - Aids for the reader: key facts at the top, option tables, working examples, calculated values, rollback steps, and simple diagrams
 
 A linter checks the result.
+
+## How it works
+
+Claude writes or rewrites a document in four phases. The diagram follows one note about an incident through the phases. It shows what Claude does in each phase, the script that helps, and the result.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/how-it-works-dark.svg">
+  <img src="assets/diagrams/how-it-works-light.svg" width="854" alt="One note goes through four phases. The fact ledger keeps three facts and omits an opinion. The first draft loses the value 18%. The check finds the lost value, and the finished document has all three facts.">
+</picture>
+
+| Phase | What Claude does | Script |
+|---|---|---|
+| 1. Study the task | Lists the requirements, reads the glossary and the style guide of the project, and gets the rules for the document type | `brief.py` |
+| 2. Make the fact ledger | Decides for each fact of the sources if the document uses it, and plans the sections | `make_ledger.py` |
+| 3. Write the document | Writes with the rules for words, grammar, sentences, and structure | None |
+| 4. Check the document | Corrects the problems that the script reports, in not more than three rounds, and examines the result with a checklist | `check.py` |
+
+The example is short, to show the principle. A small task has no fact ledger. A review gives a list of problems and does not change the text. An update of an approved document changes only the new and changed parts.
 
 ## Status of Spanish and German
 
@@ -34,6 +52,7 @@ I am glad to get comments from native speakers of all countries. Open an issue i
 | `scripts/check_facts.py` | Fact check: compares the facts of the sources, the document, and the fact ledger. Reports a rewrite that is too long. |
 | `scripts/make_ledger.py` | Makes a draft fact ledger from the source texts |
 | `scripts/check_consistency.py` | Finds counts that do not match their items, and labels with different numbers in related documents |
+| `scripts/draw_flow.py` | Draws a process diagram that follows one example through the steps (SVG, light and dark) |
 | `scripts/check_graph.py` | Checks the causal links of a fact file and the dependency diagrams of a document |
 | `scripts/brief.py` | Prints only the sections of the reference files that a task needs |
 | `scripts/check.py` | Runs the linter, the consistency check, the fact check, and the diagram check with one command, and prints a short report |
@@ -41,7 +60,7 @@ I am glad to get comments from native speakers of all countries. Open an issue i
 | `scripts/init_project.py` | Project setup: creates `.controlled-writing.json` and adds a block about the skill to `AGENTS.md` |
 | `scripts/install.py` | Installs the skill for Claude Code, Codex, GitHub Copilot, or Cursor |
 | `scripts/build_references.py` | Validates the word lists and generates the word tables |
-| `assets/` | Review checklist, an example of a project configuration, and CI templates (`assets/ci/`) |
+| `assets/` | Review checklist, an example of a project configuration, CI templates (`assets/ci/`), and the diagram of this file (`assets/diagrams/`) |
 | `tests/` | Unit tests and sample texts. `tests/test_skill_structure.py` gives the size ceilings of `SKILL.md`. |
 | `evaluation/` | Rules and scripts for a test of the skill with writer agents and a judge |
 | `SOURCES.md` | Public sources, licenses, and attribution statements |
@@ -229,6 +248,19 @@ The script reports values and statements of the document that are not in the sou
 The first command reports the breaks: chains of causes that stop before the goal. Add a missing link with `--bridge FROM:TO`. The second command gives the arrows between the key events and a draft of the diagram in Mermaid.
 
 The third command checks the flowcharts with the line `%% dependencies`. It reports a goal without an arrow into it, and boxes without a path to the goal. These are errors (exit code 1). The details are in `references/fact-ledger.md`, section "Sources with causal links".
+
+### Draw a process diagram
+
+1. Write the steps, the example, and the marks in a JSON file. The file `assets/diagrams/how-it-works.json` is an example. The option `--help` gives the format.
+2. Draw the diagram:
+
+   ```shell
+   python "$HOME/.claude/skills/controlled-technical-writing/scripts/draw_flow.py" docs/import.json --output docs/import
+   ```
+
+3. Copy the printed `<picture>` element to the document.
+
+The script writes `docs/import-light.svg` and `docs/import-dark.svg`. GitHub shows the file that fits the theme of the reader. The diagram of the section "How it works" comes from this script.
 
 ### Check the consistency of related documents
 

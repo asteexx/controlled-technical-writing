@@ -95,6 +95,7 @@ Mark each item. For each problem, note the location and the rule ID.
 - [ ] Useful values are calculated, with their basis (AID-04).
 - [ ] A change to a system has rollback steps (AID-05).
 - [ ] A process, statuses, or a decision with four or more stages has a simple diagram (AID-08).
+- [ ] If something changes in a process, its diagram shows the result of each step. You looked at the drawn diagram (AID-08).
 - [ ] Each diagram has not more than 15 boxes and not more than 1.2 links for each box. Each edge label has not more than 4 words (AID-08).
 - [ ] No flowchart from left to right has a chain of more than 4 boxes. A change over time has a table of the start and the end, and a timeline or a diagram of statuses for each main change (AID-08).
 - [ ] No diagram has a reference (fact ID, source ID). The text before the diagram or a line "Facts:" under it gives the references (AID-08).

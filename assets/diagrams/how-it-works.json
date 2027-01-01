@@ -1,0 +1,66 @@
+{
+  "title": "How the skill makes a document from notes",
+  "description": "One note goes through four phases. The fact ledger keeps three facts and omits an opinion. The first draft loses the value 18%. The check finds the lost value, and the finished document has all three facts.",
+  "legend": {"key": "Fact", "gone": "No fact", "bad": "Problem", "tool": "Script"},
+  "steps": [
+    {
+      "kind": "start",
+      "name": "Your notes",
+      "text": "Facts, mixed with other text",
+      "card": {
+        "title": "notes.md",
+        "text": "[-Ugh,-] search broke this morning, [-super embarrassing!!-] From [[09:10 to 10:02 UTC]] [[about 18%]] of searches came back empty. [[Probably]] [[the index job]]."
+      }
+    },
+    {
+      "name": "Study the task",
+      "text": "Select the document type and get the rules for it",
+      "tool": "brief.py",
+      "card": {
+        "title": "Sections of an incident report",
+        "items": ["Summary", "Impact", "Timeline", "Cause", "Resolution", "Actions"]
+      }
+    },
+    {
+      "name": "Make the fact ledger",
+      "text": "Decide which facts to use before the writing",
+      "tool": "make_ledger.py",
+      "card": {
+        "title": "Fact ledger",
+        "rows": [
+          ["+used", "[[09:10 to 10:02 UTC]]"],
+          ["+used", "[[about 18% of searches]]"],
+          ["+used", "[[Probably the index job]]"],
+          ["-omitted", "[-super embarrassing-] Reason: no fact"]
+        ]
+      }
+    },
+    {
+      "name": "Write the document",
+      "text": "Use short sentences and one term for each thing",
+      "card": {
+        "title": "Draft",
+        "text": "From [[09:10 to 10:02 UTC]], search was [!significantly!] degraded. The [[probable]] cause is [[the index job]]."
+      }
+    },
+    {
+      "name": "Check the document",
+      "text": "Find lost facts and words without a value",
+      "tool": "check.py",
+      "card": {
+        "title": "Report: two problems",
+        "text": ["[!significantly!] Give the value.", "[!18%!] This number is not in the document."]
+      }
+    },
+    {
+      "kind": "end",
+      "name": "Finished document",
+      "text": "All used facts, and no filler",
+      "card": {
+        "title": "incident.md",
+        "text": "From [[09:10 to 10:02 UTC]], [[about 18%]] of searches returned no results. The [[probable]] cause is [[the index job]]."
+      }
+    }
+  ],
+  "loop": {"from": "Check the document", "to": "Write the document", "label": "Correct", "note": "up to 3 rounds"}
+}

@@ -95,17 +95,46 @@ A diagram helps when the text describes one of these structures:
 
 Rules for all diagrams:
 
-- In Markdown documents, use Mermaid. If the project uses a different tool, use that tool. GitHub, GitLab, and other documentation tools show Mermaid diagrams.
-- Use not more than 15 boxes in a diagram. A diagram with more boxes is too wide or too tall, and the reader sees it scaled down.
-- Draw a chain of more than 4 boxes from top to bottom (`flowchart TD`). In a flowchart from left to right, each box is about 200 px wide. A chain of 5 boxes is wider than the page, and the reader sees small text. A star from left to right is not a chain.
-- Use not more than 1.2 links for each box. A diagram with fewer than 8 links can have more. With more links, the lines cross and the labels lie on other lines. Crossed lines make a diagram hard to read more than other faults do.
-- Use not more than 4 words in an edge label. Long edge labels make the diagram wide. Put the details in the text or in a table under the diagram.
-- Do not put references (fact IDs, source IDs) in a diagram. The reader does not know what "F189" is and reads "mother of (F189)" as one label. Give each relation with its reference in the text before the diagram, or in a line "Facts:" under the diagram.
+- Give each diagram one message. Leave out each element that the message does not need.
+- Show what goes from one box to the next, not only the names of the boxes: "report", "errors".
+- Draw one main path. A way back is a side path with its own label.
+- Give each color one meaning. Show this meaning also with a text or a shape.
+- Look at the drawn diagram before you give the document. If you cannot, say so in your reply.
+- In Markdown documents, use Mermaid, or `scripts/draw_flow.py` for a process in which something changes. If the project uses a different tool, use that tool. GitHub, GitLab, and other documentation tools show Mermaid diagrams.
+- Use not more than 15 boxes in a diagram. The reader sees a larger diagram scaled down.
+- Draw a chain of more than 4 boxes from top to bottom (`flowchart TD`). From left to right, a chain of 5 boxes is wider than the page, and the reader sees small text. A star from left to right is not a chain.
+- Use not more than 1.2 links for each box. A diagram with fewer than 8 links can have more. With more links, the lines cross, and the labels lie on other lines.
+- Use not more than 4 words in an edge label. Put the details in the text or in a table under the diagram.
+- Do not put references (fact IDs, source IDs) in a diagram. Give each relation with its reference in the text before the diagram, or in a line "Facts:" under the diagram.
 - Put a label with parentheses, a colon, or a quotation mark in quotation marks: `A["Start (step 1)"]`. The linter checks the syntax of each Mermaid block, the number of boxes and links, the length of the edge labels, and the references.
 - Use the same names in the diagram and in the text (VOC-03). Write the labels in sentence case.
 - Put one sentence before the diagram that says what it shows.
 - The text must be complete without the diagram. Some readers and translation tools cannot use diagrams.
 - Before you draw, list the items and the relations that the text uses (workflow step 7). Give each item its own box. Do not delete or merge items only to meet a limit: an edge to a merged box points at two items.
+
+### Diagrams of a process
+
+A chain of boxes with only the names of the steps repeats the list of the steps. If something changes from step to step, follow one example, and show the result of each step. `scripts/draw_flow.py` draws this diagram: the steps at the left, and the result of each step in a card at the right. For the order alone, for statuses, or for a decision, use Mermaid (`flowchart TD`).
+
+1. Take the example from the sources. If you can run the commands of the process, use their real output. If you invent the example, say so in the text.
+2. Write the content in a JSON file. The option `--help` gives the format and an example.
+3. Draw the diagram in the folder of the document:
+
+   ```
+   python <skill-directory>/scripts/draw_flow.py diagrams/import.json --output diagrams/import
+   ```
+
+4. Look at the two SVG files (light and dark).
+5. Copy the printed `<picture>` element to the document.
+6. Give the steps in a table or a list under the diagram.
+
+Rules for the content:
+
+- Mark the values that the reader follows with `[[value]]` in each card in which they occur. Use not more than 4 values.
+- If the process finds errors, show one error and its correction. Mark the error with `[!error!]`.
+- Show a way back with `loop`: the action, and the limit in the note ("Correct", "up to 3 rounds").
+- Use not more than 6 lines in a card and not more than 8 steps. Divide a longer process into two diagrams.
+- Keep the JSON file next to the SVG files, for the next change.
 
 ### Diagrams of relations
 
@@ -154,22 +183,22 @@ flowchart LR
 Legend: amber line is money, red line is an investigation, dashed line is an inference.
 Facts: pays and supplies (contract 12), investigates (audit memo 3), shares staff with (staff list), owns (Inferred: the same address).
 
-Example: the statuses of a request in a ticket system. The chain has 9 boxes, so it goes from top to bottom.
+Example: the statuses of a software package. The chain has 7 boxes, so it goes from top to bottom.
 
 ```mermaid
 flowchart TD
-    A[New] --> B[Sized] --> C[Priority assigned] --> D[Ready for refinement] --> E[To do]
-    E --> F[In progress] --> G[Test and review] --> H[External test and review] --> I[Done]
+    A[Created] --> B[In the queue] --> C[Built] --> D[Tested]
+    D --> E[Signed] --> F[Uploaded] --> G[Released]
 ```
 
 Example: a decision with a condition.
 
 ```mermaid
 flowchart TD
-    A[Request received] --> B{Small task?<br/>Less than 3 hours}
-    B -- Yes --> C[Plan for the current sprint]
-    B -- No --> D[Size and prioritize]
-    D --> E[Refine one sprint before the work]
+    A[Alert received] --> B{Do users see errors?}
+    B -- Yes --> C[Call the on-call engineer]
+    B -- No --> D[Create a ticket]
+    D --> E[Examine the ticket on the next workday]
 ```
 
 If the target cannot show Mermaid, use a numbered list of the stages. Do not use ASCII art.

@@ -171,7 +171,7 @@ When the sources support them, add these aids. They are facts, not padding.
 - Give a working example for each main task (AID-03).
 - Calculate useful values from the facts, and show the basis (AID-04).
 - For a change to a system, say how to undo it (AID-05). List known problems with their causes and actions (AID-06).
-- Add a Mermaid diagram for a process, statuses, a decision, components, relations between people or items, or a change over time (AID-08). Use not more than 15 boxes, 1.2 links for each box, and 4 words in an edge label. Draw a chain of more than 4 boxes from top to bottom. Do not put references in a diagram. Give them in the text before the diagram or in a line "Facts:" under it. One diagram answers one question. For a diagram of relations, of change, or of dependencies, follow the rules of AID-08 in `references/reader-aids.md`.
+- Add a diagram for a process, statuses, a decision, components, relations between people or items, or a change over time (AID-08). If something changes from step to step, show one real example after each step: `scripts/draw_flow.py` draws this diagram. For the other diagrams, use Mermaid. Use not more than 15 boxes, 1.2 links for each box, and 4 words in an edge label. Draw a chain of more than 4 boxes from top to bottom. Do not put references in a diagram. Give them in the text before the diagram or in a line "Facts:" under it. One diagram answers one question. For a diagram of relations, of change, or of dependencies, follow the rules of AID-08 in `references/reader-aids.md`.
 - Give the reason for a rule or a step that the reader can doubt (AID-09).
 - In a proposal or a request, say what you want from the reader and by when (AID-10).
 

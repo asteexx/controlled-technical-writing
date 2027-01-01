@@ -17,6 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import draw_flow  # noqa: E402
 import install  # noqa: E402
 import lint_text  # noqa: E402
 
@@ -24,7 +25,7 @@ import lint_text  # noqa: E402
 # CHANGELOG.md. After a diet, lower the ceilings to the new values.
 # lines: line feed characters (wc -l). nonempty_lines: lines with a character that is not white space.
 # bytes: size in UTF-8. description_chars: the description after the folding of the YAML block.
-CEILINGS = {"lines": 258, "nonempty_lines": 193, "bytes": 27519, "description_chars": 845}
+CEILINGS = {"lines": 258, "nonempty_lines": 193, "bytes": 27670, "description_chars": 845}
 BUDGET_LINES = 250  # Budget of SKILL.md (README.md, section "Change a rule")
 REFERENCE_LINES = 300  # Budget of each reference file that is not generated
 SIZE_LINE = re.compile(
@@ -209,6 +210,10 @@ class LimitTest(unittest.TestCase):
         self.assertEqual(self.row("Links in a diagram"), [links, links])
         self.assertEqual(self.row("Edge label in a diagram"), [label, label])
         self.assertEqual(self.row("Participants in a sequence diagram"), [participants, participants])
+        self.assertEqual(self.row("Steps in a diagram of `draw_flow.py`"), [str(draw_flow.MAX_STEPS)] * 2)
+        self.assertEqual(self.row("Lines in a card of `draw_flow.py`"), [str(draw_flow.MAX_LINES)] * 2)
+        self.assertIn(f"not more than {draw_flow.MAX_LINES} lines in a card and not more than {draw_flow.MAX_STEPS} steps",
+                      read("references/reader-aids.md"))
         rule = f"Use not more than {nodes} boxes, {lint_text.MAX_LINKS_PER_NODE:g} links for each box, and {lint_text.MAX_EDGE_LABEL_WORDS} words in an edge label"
         self.assertIn(rule, read("SKILL.md"))
 

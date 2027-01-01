@@ -174,7 +174,7 @@ def selection(args: argparse.Namespace) -> list[tuple[str, str, bool, int]]:
         ]
     if args.diagram:
         chosen.append((AIDS, "AID-08", True, MEDIUM))
-        sections = {"relations": "Diagrams of relations", "change": "Diagrams of change", "dependencies": "Diagrams of dependencies"}
+        sections = {"process": "Diagrams of a process", "relations": "Diagrams of relations", "change": "Diagrams of change", "dependencies": "Diagrams of dependencies"}
         chosen += [(AIDS, sections[kind], False, MEDIUM) for kind in args.diagram if kind in sections]
     chosen += [(CHECKLIST, heading, False, TOP) for heading in (CHECKLIST_REVIEW if args.review else CHECKLIST_WRITE)]
     if args.review:
