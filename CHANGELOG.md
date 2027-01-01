@@ -1,5 +1,37 @@
 # Change log
 
+## 1.2.1, 2027-01-01
+
+Corrections of the scripts, and a new structure of their code. The rules and the word lists did not change.
+
+Corrected:
+
+- All scripts read code blocks by the rules of CommonMark. Before, an example with a code block in a code block gave false findings in the linter, and the fact check ignored the text after it.
+- A line that starts with text between three backticks is not the start of a code block.
+- `scripts/make_ledger.py` makes no records for the lines of a diagram in a quotation. It creates the folder of the output file.
+- `scripts/check_graph.py` finds diagrams in a quotation and diagrams with front matter. Before, it reported that the document has no flowchart.
+- `scripts/check_graph.py` and `scripts/make_ledger.py` write UTF-8 to each console. Before, they stopped on a Windows console with a different encoding.
+- `scripts/check.py` names the file of a finding in a source or in the ledger. Before, its line looked like a line of the document.
+- `scripts/check_consistency.py` uses the language of the project configuration.
+- A value of the wrong type in `.controlled-writing.json` gives a message and exit code 2. Before, some values gave a Python error, and the scripts ignored others.
+- `scripts/build_references.py` writes the word tables with Python 3.9.
+- `evaluation/audit_transcript.py` counts `scripts/draw_flow.py` as a script of the skill.
+
+Changed:
+
+- The scripts share their code in the package `scripts/ctw/`. The commands and their options did not change.
+- Each language has one module. `README.md` describes how to add a language.
+
+Evidence:
+
+- Level F: all unit tests pass with Python 3.9 and 3.13. Each correction has a test that failed before.
+- Level G: the gate did not run. SKILL.md did not change. The report of `check.py` has the file name for findings in other files.
+- After the corrections, the new structure gave the same output as the code before it for 845 recorded commands, 1500 random graphs, and 900 random documents.
+
+Size: SKILL.md 258 lines (193 not empty), 27,670 bytes. Description: 845 characters.
+
+Known limit: the correction for Windows consoles ran only with a simulated encoding on macOS.
+
 ## 1.2.0, 2027-01-01
 
 Process diagrams show what changes in each step.

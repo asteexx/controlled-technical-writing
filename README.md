@@ -1,6 +1,6 @@
 # Controlled technical writing
 
-Version 1.2.0, 2027-01-01. The changes are in `CHANGELOG.md`.
+Version 1.2.1, 2027-01-01. The changes are in `CHANGELOG.md`.
 
 This skill makes Claude write English, Spanish, and German documents that readers understand at the first reading. The documents have these qualities:
 
@@ -30,7 +30,7 @@ The example is short, to show the principle. A small task has no fact ledger. A 
 
 ## Status of Spanish and German
 
-**No native speaker validated the support for Spanish and German.** The rules in `references/es/rules.md` and `references/de/rules.md`, the word lists in `lexicons/es/` and `lexicons/de/`, and the word forms in `scripts/languages.py` can have errors. The tests and the checks on real documentation do not replace a review by a native speaker.
+**No native speaker validated the support for Spanish and German.** The rules in `references/es/rules.md` and `references/de/rules.md`, the word lists in `lexicons/es/` and `lexicons/de/`, and the word forms in `scripts/ctw/languages/` can have errors. The tests and the checks on real documentation do not replace a review by a native speaker.
 
 I am glad to get comments from native speakers of all countries. Open an issue in this repository. Give the word or the rule, what is wrong, a better text, and your country.
 
@@ -47,7 +47,6 @@ I am glad to get comments from native speakers of all countries. Open an issue i
 | `lexicons/` | Word lists as JSON data. The linter and the generated tables use them. |
 | `lexicons/es/`, `references/es/` | Word lists, rules, and word tables for Spanish |
 | `lexicons/de/`, `references/de/` | Word lists, rules, and word tables for German |
-| `scripts/languages.py` | Language detection, and the word forms and numbers of Spanish and German. The other scripts use it. |
 | `scripts/lint_text.py` | Linter for Markdown and text files, with a check of Mermaid diagrams (Python standard library only) |
 | `scripts/check_facts.py` | Fact check: compares the facts of the sources, the document, and the fact ledger. Reports a rewrite that is too long. |
 | `scripts/make_ledger.py` | Makes a draft fact ledger from the source texts |
@@ -60,6 +59,8 @@ I am glad to get comments from native speakers of all countries. Open an issue i
 | `scripts/init_project.py` | Project setup: creates `.controlled-writing.json` and adds a block about the skill to `AGENTS.md` |
 | `scripts/install.py` | Installs the skill for Claude Code, Codex, GitHub Copilot, or Cursor |
 | `scripts/build_references.py` | Validates the word lists and generates the word tables |
+| `scripts/ctw/` | The code that the scripts share. The main parts: Markdown, Mermaid, the project configuration, the rules of the linter, the fact check, and the graph check. |
+| `scripts/ctw/languages/` | One module for each language: word forms, numbers, and the rules of the language. The detection of the language is in `registry.py`. |
 | `assets/` | Review checklist, an example of a project configuration, CI templates (`assets/ci/`), and the diagram of this file (`assets/diagrams/`) |
 | `tests/` | Unit tests and sample texts. `tests/test_skill_structure.py` gives the size ceilings of `SKILL.md`. |
 | `evaluation/` | Rules and scripts for a test of the skill with writer agents and a judge |
@@ -199,7 +200,7 @@ The folder `assets/ci/` has templates for GitHub Actions (`github-actions.yml`) 
 python "$HOME/.claude/skills/controlled-technical-writing/scripts/check.py" docs/guide.md --source notes.md --ledger ledger.json
 ```
 
-The script runs the linter, the consistency check, the fact check (with `--source`), and the check of a dependency diagram (with `--goal-node`). It gives each error with its line, and one line for each group of equal warnings. The last line names the checks that did not run. Exit code 1 means errors.
+The script runs the linter, the consistency check, the fact check (with `--source`), and the check of a dependency diagram (with `--goal-node`). It gives each error with its line, and one line for each group of equal warnings. For a finding in a source or in the ledger, the name of the file is before the line: `notes.md:5`. The last line names the checks that did not run. Exit code 1 means errors.
 
 ### Get the rules for a task
 
@@ -298,6 +299,16 @@ To set the rules for a repository manually, put a file `.controlled-writing.json
 4. Install the new version (see "Install").
 
 A new check script, or a new check of a script, gets a bad sample and a good sample in `tests/test_oracles.py`. The bad sample proves that the check can fire. Without it, a result of zero findings proves nothing.
+
+### Add a language
+
+1. Write the module `scripts/ctw/languages/<language>.py`. Use `spanish.py` as the example. `base.py` describes each field. If a field is missing, Python stops with an error.
+2. Add the language to `ALL` in `scripts/ctw/languages/registry.py`.
+3. Add the word lists in `lexicons/<code>/` and the rules in `references/<code>/rules.md`.
+4. Generate the word tables with `python scripts/build_references.py`.
+5. Add tests. Use `tests/test_spanish.py` as the example.
+
+No other module in `scripts/` has a branch for one language. `tests/test_languages.py` checks this.
 
 ### Change a rule
 

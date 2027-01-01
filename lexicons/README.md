@@ -65,7 +65,7 @@ Entry fields:
 | `term` | One of `term` or `pattern` | Word or phrase, lowercase. The linter matches whole words. |
 | `pattern` | One of `term` or `pattern` | Python regular expression |
 | `display` | Yes, with `pattern` | Readable form of the pattern for the reference table |
-| `inflect` | No | `verb` or `noun`. The linter also matches the regular forms (`-s`, `-es`, `-ed`, `-ing`, `-ies`). For Spanish also `adj`. The Spanish forms come from `scripts/languages.py`: regular verbs, plural, and gender, only for the first word of the term. For German also `adj`, and only for the last word of the term. |
+| `inflect` | No | `verb` or `noun`. The linter also matches the regular forms (`-s`, `-es`, `-ed`, `-ing`, `-ies`). For Spanish also `adj`. The Spanish forms come from `scripts/ctw/languages/spanish.py`: regular verbs, plural, and gender, only for the first word of the term. For German also `adj`, and only for the last word of the term. |
 | `forms` | No | More forms of the term, for example of an irregular Spanish verb |
 | `exclude_forms` | No | Forms that the linter does not report, because they are also another word: "potencia" for "potenciar" |
 | `replace` | No | List of replacements |
