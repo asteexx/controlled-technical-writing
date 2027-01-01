@@ -4,7 +4,7 @@
 Usage:
     python scripts/check.py DOCUMENT [DOCUMENT ...] [--source SOURCE ...] [--ledger LEDGER]
                             [--max-growth PERCENT] [--profile standard|strict] [--mode standard|specification]
-                            [--language auto|en|es] [--goal-node ID] [--format text|json]
+                            [--language auto|en|es|de] [--goal-node ID] [--format text|json]
 
 For each document, the script runs:
     lint_text.py           always
@@ -16,7 +16,8 @@ For each document, the script runs:
 sources, run one command for each document. You can put the commands in one shell call.
 
 The report gives each error with its line. It groups the warnings: one line for each rule and text,
-with all its lines. The last line names the checks that ran and the checks that did not run.
+with all its lines. A finding in a source or in the ledger has the name of the file before the line: "notes.md:5".
+For the ledger, the number is the number of the record. The last line names the checks that ran and the checks that did not run.
 
 Exit codes: 0 = no errors, 1 = errors, 2 = incorrect command or file.
 Only the Python standard library is necessary.
@@ -58,9 +59,11 @@ def check_document(path: Path, args: argparse.Namespace) -> dict:
     result = {"document": str(path), "errors": [], "warnings": [], "ran": [], "not_ran": [], "length": None}
 
     def add(source: str, finding: dict, rule_key: str) -> None:
+        # The linter shortens the path of the document. Only the fact check has findings in other files.
         item = {
             "check": source,
             "rule": finding.get(rule_key, ""),
+            "file": finding["file"] if source == "facts" else str(path),
             "line": finding.get("line", 0),
             "message": finding.get("message", ""),
             "match": finding.get("match", ""),
@@ -109,23 +112,31 @@ def check_document(path: Path, args: argparse.Namespace) -> dict:
 def grouped(warnings: list[dict]) -> list[dict]:
     groups: dict[tuple, list[int]] = defaultdict(list)
     for item in warnings:
-        key = (item["check"], item["rule"], item["message"], item["match"].lower(), item["suggestion"])
+        key = (item["check"], item["rule"], item["file"], item["message"], item["match"].lower(), item["suggestion"])
         groups[key].append(item["line"])
     return [
-        {"check": c, "rule": r, "message": m, "match": t, "suggestion": s, "lines": sorted(set(lines))}
-        for (c, r, m, t, s), lines in groups.items()
+        {"check": c, "rule": r, "file": f, "message": m, "match": t, "suggestion": s, "lines": sorted(set(lines))}
+        for (c, r, f, m, t, s), lines in groups.items()
     ]
+
+
+def places(item: dict, document: str, lines: list[int]) -> str:
+    """The lines of the document: "3, 4". The lines of another file: "notes.md:3, notes.md:4"."""
+    name = "" if item["file"] == document else f"{Path(item['file']).name}:"
+    return ", ".join(f"{name}{line}" for line in lines)
 
 
 def text_report(results: list[dict]) -> str:
     out = []
     for result in results:
-        out.append(f"== {Path(result['document']).name}")
-        for item in sorted(result["errors"], key=lambda i: i["line"]):
-            out.append(f"  E {item['line']}: {item['rule']} {item['message']} | \"{item['match']}\" -> {item['suggestion']}")
+        document = result["document"]
+        out.append(f"== {Path(document).name}")
+        for item in sorted(result["errors"], key=lambda i: (i["file"] != document, i["file"], i["line"])):
+            place = places(item, document, [item["line"]])
+            out.append(f"  E {place}: {item['rule']} {item['message']} | \"{item['match']}\" -> {item['suggestion']}")
         for item in grouped(result["warnings"]):
-            lines = ", ".join(map(str, item["lines"]))
-            out.append(f"  W {item['rule']} {item['message']} | \"{item['match']}\" -> {item['suggestion']} (lines {lines})")
+            lines = ("lines " if item["file"] == document else "") + places(item, document, item["lines"])
+            out.append(f"  W {item['rule']} {item['message']} | \"{item['match']}\" -> {item['suggestion']} ({lines})")
         if result["length"]:
             length = result["length"]
             out.append(f"  Length: {length.get('source_words')} words in the sources, {length.get('output_words')} in the document.")

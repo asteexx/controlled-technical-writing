@@ -257,6 +257,36 @@ class OracleTest(unittest.TestCase):
         very = [item for item in report[0]["warnings"] if item["match"].lower() == "very"]
         self.assertEqual([item["lines"] for item in very], [[3, 5]])
 
+    def test_combined_check_names_the_file_of_a_finding(self) -> None:
+        """A line of a source or a record of the ledger is not a line of the document."""
+        files = {
+            "short.md": "# A\n\nText.\n",
+            "notes.md": "One.\n\nTwo.\n\nThe server has 40 GB.\n\nThree.\n\nThe other server also has 40 GB and 7 disks of 90 GB.\n",
+            "ledger.json": json.dumps({"facts": [
+                {"id": "F1", "text": "The server has 40 GB.", "kind": "number", "values": ["40 GB"], "source": "notes.md:5", "status": "omitted"},
+            ]}),
+        }
+        for name, text in files.items():
+            (self.root / name).write_text(text, encoding="utf-8")
+        _, report = self.run_script("check", "short.md", "--source", "notes.md", "--ledger", "ledger.json")
+        found = {(item["rule"], Path(item["file"]).name) for item in report[0]["errors"] + report[0]["warnings"]}
+        self.assertLessEqual({("ledger", "ledger.json"), ("lost", "notes.md")}, found)
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / "check.py"), "short.md", "--source", "notes.md", "--ledger", "ledger.json"],
+            capture_output=True, text=True, encoding="utf-8", cwd=self.root,
+        )
+        self.assertIn("  E ledger.json:1: ledger Record F1 is omitted but has no reason", result.stdout)
+        self.assertIn("(notes.md:9)", result.stdout)
+        self.assertNotIn("(lines 9)", result.stdout)
+
+    def test_combined_check_does_not_join_the_lines_of_two_files(self) -> None:
+        """The same warning in two sources: each line has its file."""
+        for name, text in {"one.md": "The server has many old disks.\n", "two.md": "# B\n\nThe server has many old disks.\n", "empty.md": "# A\n\nText.\n"}.items():
+            (self.root / name).write_text(text, encoding="utf-8")
+        _, report = self.run_script("check", "empty.md", "--source", "one.md", "two.md")
+        lost = [(Path(item.get("file", "")).name, item["lines"]) for item in report[0]["warnings"] if item["rule"] == "lost-statement"]
+        self.assertEqual([("one.md", [1]), ("two.md", [3])], lost)
+
     def test_event_after_the_goal_is_not_cut_off(self) -> None:
         """An event after the goal without an arrow from the goal is not an error."""
         code, report = self.run_script("check_graph", "--document", "graph-doc-after-goal.md", "--goal", "E04")
